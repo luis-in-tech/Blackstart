@@ -201,7 +201,7 @@ export default function ExecutiveEntryPage() {
               Blackstart
             </h1>
 
-            <p className="max-w-3xl text-base/relaxed text-slate-700">
+            <p className="max-w-3xl text-base/relaxed text-text-primary">
               Blackstart provides feeder loss disaggregation, WESM liquidity stress modeling, and
               performance-gated capital governance for Philippine distribution utilities executing
               rural electric cooperative turnarounds without risking core grid liquidity.
@@ -233,7 +233,7 @@ export default function ExecutiveEntryPage() {
                   className="aspect-video w-full object-cover"
                 />
               </div>
-              <figcaption className="mt-2 text-xs text-text-muted">
+              <figcaption className="mt-2 text-xs text-ink-slate">
                 Distribution substation switchgear and feeder instrumentation — illustrative grid
                 restoration and turnaround operations context.
               </figcaption>
@@ -321,7 +321,7 @@ export default function ExecutiveEntryPage() {
             <h2 className="font-display text-2xl font-bold tracking-tight text-text-primary">
               Governance workflows
             </h2>
-            <p className="max-w-3xl text-sm text-text-muted">
+            <p className="max-w-3xl text-sm text-ink-slate">
               Six integrated modules cover liquidity stress simulation, feeder loss separation,
               tranche gate locks, ERC reporting, offline field auditing, and organization access.
             </p>
@@ -336,7 +336,7 @@ export default function ExecutiveEntryPage() {
                     <span>{item.title}</span>
                     <span aria-hidden="true">›</span>
                   </Link>
-                  <p className="text-sm/relaxed text-text-muted">{item.summary}</p>
+                  <p className="text-sm/relaxed text-ink-slate">{item.summary}</p>
                 </div>
               ))}
             </div>
@@ -349,7 +349,7 @@ export default function ExecutiveEntryPage() {
                 <h2 className="font-display text-2xl font-bold tracking-tight text-text-primary">
                   Target cooperative portfolio
                 </h2>
-                <p className="mt-1 text-sm text-text-muted">
+                <p className="mt-1 text-sm text-ink-slate">
                   Synthetic 45-feeder baseline across three rural electric cooperatives.
                 </p>
               </div>
@@ -418,7 +418,7 @@ export default function ExecutiveEntryPage() {
                   <h3 className="font-display text-base font-semibold text-text-primary">
                     {ctrl.title}
                   </h3>
-                  <p className="mt-2 text-sm/relaxed text-text-muted">{ctrl.detail}</p>
+                  <p className="mt-2 text-sm/relaxed text-ink-slate">{ctrl.detail}</p>
                 </div>
               ))}
             </div>
