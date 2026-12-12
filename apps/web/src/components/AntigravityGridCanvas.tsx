@@ -33,12 +33,10 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-function makeSprite(
+function makeNodeSprite(
   size: number,
   dpr: number,
-  coreColor: string,
-  haloRgba: string,
-  coreRadius: number,
+  drawFn: (ctx: CanvasRenderingContext2D, center: number) => void,
 ): HTMLCanvasElement {
   const offscreen = document.createElement("canvas");
   offscreen.width = Math.round(size * dpr);
@@ -49,30 +47,32 @@ function makeSprite(
   }
 
   ctx.scale(dpr, dpr);
-  const center = size / 2;
-  const grad = ctx.createRadialGradient(center, center, 0, center, center, center);
-  grad.addColorStop(0, haloRgba);
-  grad.addColorStop(0.45, haloRgba.replace(/[\d.]+\)$/, "0.16)"));
-  grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-  ctx.fillStyle = grad;
-  ctx.beginPath();
-  ctx.arc(center, center, center, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = coreColor;
-  ctx.beginPath();
-  ctx.arc(center, center, coreRadius, 0, Math.PI * 2);
-  ctx.fill();
+  drawFn(ctx, size / 2);
 
   return offscreen;
 }
 
 function buildSprites(dpr: number): NodeSprites {
-  const size = 26;
+  const size = 16;
   return {
-    standard: makeSprite(size, dpr, "rgba(148, 163, 184, 0.7)", "rgba(99, 102, 241, 0.22)", 1.55),
-    energized: makeSprite(size, dpr, "#22D3EE", "rgba(34, 211, 238, 0.78)", 2.55),
-    substation: makeSprite(size, dpr, "#10B981", "rgba(16, 185, 129, 0.56)", 2.75),
+    standard: makeNodeSprite(size, dpr, (ctx, center) => {
+      ctx.fillStyle = "rgba(82, 96, 109, 0.38)";
+      ctx.fillRect(center - 1.25, center - 1.25, 2.5, 2.5);
+    }),
+    energized: makeNodeSprite(size, dpr, (ctx, center) => {
+      ctx.strokeStyle = "rgba(0, 108, 168, 0.32)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(center - 4, center - 4, 8, 8);
+      ctx.fillStyle = "#006CA8";
+      ctx.fillRect(center - 1.75, center - 1.75, 3.5, 3.5);
+    }),
+    substation: makeNodeSprite(size, dpr, (ctx, center) => {
+      ctx.strokeStyle = "rgba(15, 123, 79, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(center - 4, center - 4, 8, 8);
+      ctx.fillStyle = "#0F7B4F";
+      ctx.fillRect(center - 1.75, center - 1.75, 3.5, 3.5);
+    }),
     size,
   };
 }
@@ -186,7 +186,7 @@ export function AntigravityGridCanvas({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      // Ambient base glow
+      // Ambient drafting tint
       const baseGlow = ctx.createRadialGradient(
         width * 0.5,
         height * 0.35,
@@ -197,13 +197,13 @@ export function AntigravityGridCanvas({
       );
       baseGlow.addColorStop(
         0,
-        mode === "hero" ? "rgba(34, 211, 238, 0.1)" : "rgba(99, 102, 241, 0.07)",
+        mode === "hero" ? "rgba(0, 108, 168, 0.04)" : "rgba(0, 108, 168, 0.025)",
       );
-      baseGlow.addColorStop(1, "rgba(6, 9, 15, 0)");
+      baseGlow.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = baseGlow;
       ctx.fillRect(0, 0, width, height);
 
-      // Fluid luminous cursor aura
+      // Cursor proximity field
       if (!staticFallback && pointerEnergy > 0.01) {
         const cursorAura = ctx.createRadialGradient(
           smoothPointerX,
@@ -213,27 +213,26 @@ export function AntigravityGridCanvas({
           smoothPointerY,
           230,
         );
-        cursorAura.addColorStop(0, `rgba(34, 211, 238, ${(0.14 * pointerEnergy).toFixed(3)})`);
-        cursorAura.addColorStop(0.5, `rgba(99, 102, 241, ${(0.06 * pointerEnergy).toFixed(3)})`);
-        cursorAura.addColorStop(1, "rgba(6, 9, 15, 0)");
+        cursorAura.addColorStop(0, `rgba(0, 108, 168, ${(0.065 * pointerEnergy).toFixed(3)})`);
+        cursorAura.addColorStop(1, "rgba(255, 255, 255, 0)");
         ctx.fillStyle = cursorAura;
         ctx.fillRect(0, 0, width, height);
       }
 
       const { nodes, cols, rows } = lattice;
       const influenceRadius = 230;
-      ctx.lineWidth = 0.75;
+      ctx.lineWidth = 0.85;
 
       const drawEdge = (a: LatticeNode, b: LatticeNode) => {
         const midX = (a.x + b.x) * 0.5;
         const midY = (a.y + b.y) * 0.5;
         const dist = pointerEnergy > 0.01 ? Math.hypot(midX - smoothPointerX, midY - smoothPointerY) : Infinity;
 
-        let stroke = staticFallback ? "rgba(34, 211, 238, 0.17)" : "rgba(148, 163, 184, 0.11)";
+        let stroke = staticFallback ? "rgba(0, 108, 168, 0.22)" : "rgba(148, 163, 184, 0.30)";
         if (!staticFallback && dist < influenceRadius) {
           const falloff = smoothstep(influenceRadius, 0, dist) * pointerEnergy;
-          const alpha = (0.11 + falloff * 0.62).toFixed(3);
-          stroke = `rgba(34, 211, 238, ${alpha})`;
+          const alpha = (0.28 + falloff * 0.52).toFixed(3);
+          stroke = `rgba(0, 108, 168, ${alpha})`;
         }
 
         ctx.strokeStyle = stroke;
@@ -270,8 +269,8 @@ export function AntigravityGridCanvas({
         if (ping === undefined) {
           continue;
         }
-        ctx.strokeStyle = `rgba(34, 211, 238, ${ping.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(0, 108, 168, ${(ping.alpha * 0.65).toFixed(3)})`;
+        ctx.lineWidth = 1.15;
         ctx.beginPath();
         ctx.arc(ping.x, ping.y, ping.radius, 0, Math.PI * 2);
         ctx.stroke();
@@ -510,19 +509,35 @@ export function AntigravityGridCanvas({
   }, [isUserPaused, mode]);
 
   return (
-    <div ref={containerRef} className="pointer-events-none absolute inset-0 overflow-hidden">
-      <canvas ref={canvasRef} aria-hidden="true" className="block h-full w-full" />
+    <>
+      <div
+        ref={containerRef}
+        className={
+          mode === "backdrop"
+            ? "pointer-events-none fixed inset-0 z-0 overflow-hidden print:hidden"
+            : "pointer-events-none absolute inset-0 z-0 overflow-hidden print:hidden"
+        }
+      >
+        <canvas ref={canvasRef} aria-hidden="true" className="block h-full w-full" />
+      </div>
       {showControls && !reducedMotion && (
-        <div className="pointer-events-auto absolute top-4 right-4 z-20">
+        <div
+          className={
+            mode === "backdrop"
+              ? "fixed right-4 bottom-4 z-40 print:hidden"
+              : "pointer-events-auto absolute top-3 right-3 z-20 print:hidden"
+          }
+        >
           <button
             type="button"
+            aria-pressed={isUserPaused}
             onClick={() => setIsUserPaused((prev) => !prev)}
-            className="rounded-lg border border-[rgba(148,163,184,0.2)] bg-surface/85 px-3 py-1.5 font-mono text-[11px] text-cyan-live backdrop-blur-md transition-colors hover:border-cyan-live/50 hover:bg-surface-elevated"
+            className="border border-border-strong bg-white/95 px-3 py-1.5 font-mono text-[11px] font-medium text-text-primary transition-colors hover:border-cyan-live hover:text-cyan-live"
           >
             {isUserPaused ? "Resume mesh" : "Pause mesh"}
           </button>
         </div>
       )}
-    </div>
+    </>
   );
 }

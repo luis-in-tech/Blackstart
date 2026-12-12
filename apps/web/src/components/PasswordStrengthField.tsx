@@ -90,7 +90,7 @@ export function PasswordStrengthField({
         aria-describedby={helpId}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="min-h-11 rounded-sm border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
+        className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
       />
 
       <div className="flex items-center justify-between gap-3 pt-1">
@@ -98,7 +98,7 @@ export function PasswordStrengthField({
           {[1, 2, 3, 4].map((step) => (
             <span
               key={step}
-              className={`h-1.5 rounded-full ${
+              className={`h-1.5 ${
                 strength.score >= step
                   ? strength.score >= 4
                     ? "bg-emerald-stable"
@@ -115,7 +115,7 @@ export function PasswordStrengthField({
         {rules.map((rule) => (
           <span
             key={rule.label}
-            className={`inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 font-mono text-[10px] ${
+            className={`inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-[10px] ${
               rule.met
                 ? "border-emerald-stable/40 bg-emerald-stable/12 text-emerald-stable"
                 : "border-border-hairline bg-surface text-text-muted"

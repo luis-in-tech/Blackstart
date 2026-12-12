@@ -23,7 +23,7 @@ export function BlackstartLogo({
         aria-hidden="true"
         className={`${iconBoxClass} shrink-0`}
       >
-        <rect x="1" y="1" width="30" height="30" rx="4" fill="#1B2A38" />
+        <rect x="1" y="1" width="30" height="30" fill="#1B2A38" />
         <path
           d="M9 7.5V24.5"
           stroke="#FFFFFF"

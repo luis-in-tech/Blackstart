@@ -14,7 +14,7 @@ export default async function LoginPage({
 
   return (
     <main className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-12">
-      <div className="hidden min-h-115 flex-col justify-between rounded-sm border border-border-hairline bg-surface p-9 lg:col-span-6 lg:flex">
+      <div className="hidden min-h-115 flex-col justify-between border border-border-hairline bg-surface/86 p-9 lg:col-span-6 lg:flex">
         <div className="space-y-4">
           <p className="font-mono text-xs text-cyan-live">Workspace access</p>
           <h2 className="font-display text-3xl font-bold tracking-tight text-text-primary">

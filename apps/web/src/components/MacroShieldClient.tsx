@@ -119,10 +119,10 @@ export function MacroShieldClient() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="tabular-nums-mono rounded-sm border border-border-hairline bg-surface px-3 py-1.5 text-xs text-text-muted">
+          <span className="tabular-nums-mono border border-border-hairline bg-surface/90 px-3 py-1.5 text-xs text-text-muted">
             {loading ? "SIMULATING..." : `${result.iterations.toLocaleString()} MONTE CARLO PATHS`}
           </span>
-          <span className="tabular-nums-mono rounded-sm border border-indigo-sync/35 bg-accent-soft px-3 py-1.5 text-xs text-accent-hover">
+          <span className="tabular-nums-mono border border-indigo-sync/35 bg-accent-soft px-3 py-1.5 text-xs text-accent-hover">
             {result.engine_source ?? "fastapi-monte-carlo"}
           </span>
         </div>
@@ -132,7 +132,7 @@ export function MacroShieldClient() {
       <div
         role="status"
         aria-live="polite"
-        className={`flex flex-col justify-between gap-4 rounded-xl border p-4 sm:flex-row sm:items-center ${alertStyles}`}
+        className={`flex flex-col justify-between gap-4 border p-4 sm:flex-row sm:items-center ${alertStyles}`}
       >
         <div className="flex items-start gap-3">
           {result.grid_alert_status === "NORMAL" ? (
@@ -163,7 +163,7 @@ export function MacroShieldClient() {
           <button
             type="button"
             onClick={() => dialogRef.current?.showModal()}
-            className="shrink-0 rounded-lg border border-current bg-obsidian/70 px-4 py-2 font-mono text-xs font-semibold text-text-primary hover:bg-obsidian"
+            className="shrink-0 border border-current bg-obsidian/70 px-4 py-2 font-mono text-xs font-semibold text-text-primary hover:bg-obsidian"
           >
             Open ILP Dispatch Advisory ({result.ilp_dispatch_advisory_mw} MW)
           </button>
@@ -172,7 +172,7 @@ export function MacroShieldClient() {
 
       {/* Sliders + Safe CAPEX KPI */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-5 rounded-sm border border-border-hairline bg-surface p-5 lg:col-span-5">
+        <div className="space-y-5 border border-border-hairline bg-surface/90 p-5 lg:col-span-5">
           <div className="flex items-center gap-2 border-b border-border-hairline pb-3">
             <Sliders className="h-4 w-4 text-cyan-live" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-text-primary">Macro Stress Parameters</h2>
@@ -267,7 +267,7 @@ export function MacroShieldClient() {
         {/* CAPEX KPI + Monte Carlo Fan Chart */}
         <div className="space-y-5 lg:col-span-7">
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-sm border border-cyan-live/40 bg-accent-soft p-4 sm:col-span-2">
+            <div className="border border-cyan-live/40 bg-accent-soft/94 p-4 sm:col-span-2">
               <div className="font-mono text-xs text-cyan-live">
                 SAFE PROVINCIAL CAPEX CEILING (P50)
               </div>
@@ -281,7 +281,7 @@ export function MacroShieldClient() {
               </div>
             </div>
 
-            <div className="rounded-sm border border-border-hairline bg-surface p-4">
+            <div className="border border-border-hairline bg-surface/90 p-4">
               <div className="font-mono text-xs text-text-muted">ILP DISPATCH STANDBY</div>
               <div className="tabular-nums-mono mt-2 text-2xl font-bold text-amber-alert">
                 {result.ilp_dispatch_advisory_mw} MW
@@ -292,7 +292,7 @@ export function MacroShieldClient() {
             </div>
           </div>
 
-          <div className="rounded-sm border border-border-hairline bg-white p-5">
+          <div className="border border-border-hairline bg-white/94 p-5">
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-semibold text-text-primary">
@@ -327,6 +327,7 @@ export function MacroShieldClient() {
                       contentStyle={{
                         backgroundColor: "#FFFFFF",
                         borderColor: "#CBD5E1",
+                        borderRadius: 0,
                         color: "#182026",
                         fontSize: "12px",
                       }}
@@ -369,7 +370,7 @@ export function MacroShieldClient() {
       <dialog
         ref={dialogRef}
         aria-labelledby={modalTitleId}
-        className="m-auto w-full max-w-lg rounded-sm border border-border-strong bg-white p-6 text-text-primary shadow-xl"
+        className="m-auto w-full max-w-lg border border-border-strong bg-white p-6 text-text-primary shadow-xl"
       >
         <h1 id={modalTitleId} className="text-lg font-bold text-amber-alert">
           NGCP / DU Interruptible Load Program (ILP) Dispatch Advisory
@@ -382,7 +383,7 @@ export function MacroShieldClient() {
           under {paxSilicaTapPct}% Pax Silica grid draw.
         </p>
 
-        <dl className="mt-4 space-y-2 rounded-sm border border-border-hairline bg-surface p-4 text-xs">
+        <dl className="mt-4 space-y-2 border border-border-hairline bg-surface p-4 text-xs">
           <div className="flex justify-between">
             <dt className="text-text-muted">Recommended ILP De-Loading</dt>
             <dd className="tabular-nums-mono font-semibold text-amber-alert">
@@ -408,7 +409,7 @@ export function MacroShieldClient() {
             type="submit"
             value="close"
             autoFocus
-            className="rounded-lg bg-cyan-live px-4 py-2 text-xs font-semibold text-obsidian hover:bg-cyan-live/90"
+            className="bg-cyan-live px-4 py-2 text-xs font-semibold text-obsidian hover:bg-cyan-live/90"
           >
             Acknowledge Advisory
           </button>

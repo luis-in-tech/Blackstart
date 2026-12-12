@@ -53,13 +53,14 @@ h3 {
 }
 
 .glass-panel {
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
   border: 1px solid #D5DCE3;
   box-shadow: 0 1px 2px rgba(24, 32, 38, 0.05);
 }
 
 .glass-card {
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid #D5DCE3;
 }
 
@@ -123,7 +124,7 @@ dialog::backdrop {
   .responsive-grid-table tr {
     margin-block-end: 0.875rem;
     border: 1px solid #D5DCE3;
-    border-radius: 0.25rem;
+    border-radius: 0;
     padding: 0.5rem 0.75rem;
     background: #F4F5F3;
   }

@@ -78,12 +78,12 @@ export default function ExecutiveEntryPage() {
   );
 
   return (
-    <div className="flex flex-1 flex-col bg-white text-text-primary">
+    <div className="flex flex-1 flex-col bg-transparent text-text-primary">
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-10 px-5 py-8 sm:px-8 lg:flex-row">
         {/* Left Section Index Rail (NREL Pattern) */}
         <aside className="hidden w-60 shrink-0 lg:block">
           <nav aria-label="Section index">
-            <ul className="divide-y divide-border-subtle border-y border-border-subtle text-sm">
+            <ul className="divide-y divide-border-subtle border-y border-border-subtle bg-white/85 text-sm">
               <li>
                 <a
                   href="#overview"
@@ -143,7 +143,7 @@ export default function ExecutiveEntryPage() {
             </ul>
           </nav>
 
-          <div className="mt-6 rounded-sm border border-border-hairline bg-surface p-4 text-xs">
+          <div className="mt-6 border border-border-hairline bg-surface/90 p-4 text-xs">
             <div className="font-semibold text-text-primary">Philippine Utility Reference</div>
             <dl className="mt-3 space-y-2 border-t border-border-hairline pt-3">
               <div className="flex justify-between gap-2">
@@ -203,13 +203,13 @@ export default function ExecutiveEntryPage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/signup"
-                className="inline-flex items-center rounded-sm bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+                className="inline-flex items-center bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
               >
                 Create account
               </Link>
               <Link
                 href="/login"
-                className="inline-flex items-center rounded-sm border border-border-strong bg-white px-5 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-surface"
+                className="inline-flex items-center border border-border-strong bg-white px-5 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-surface"
               >
                 Sign in
               </Link>
@@ -242,7 +242,7 @@ export default function ExecutiveEntryPage() {
               <span className="font-mono text-xs text-text-muted">Timezone: Asia/Manila (UTC+8)</span>
             </div>
 
-            <div className="grid divide-y divide-border-hairline border border-border-hairline bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+            <div className="grid divide-y divide-border-hairline border border-border-hairline bg-surface/90 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
               <div className="p-4">
                 <div className="text-xs text-text-muted">Weighted Portfolio DSL</div>
                 <div className="tabular-nums-mono mt-1 text-xl font-bold text-cyan-live">
@@ -269,7 +269,7 @@ export default function ExecutiveEntryPage() {
               </div>
             </div>
 
-            <div className="table-region overflow-x-auto border border-border-hairline bg-white">
+            <div className="table-region overflow-x-auto border border-border-hairline bg-white/94">
               <table className="w-full border-collapse text-left text-xs text-text-primary">
                 <thead>
                   <tr className="border-b border-border-hairline bg-surface-elevated font-mono text-[11px] text-ink-slate">
@@ -351,7 +351,7 @@ export default function ExecutiveEntryPage() {
               </p>
             </div>
 
-            <div className="table-region overflow-x-auto border border-border-hairline bg-white">
+            <div className="table-region overflow-x-auto border border-border-hairline bg-white/94">
               <table className="w-full border-collapse text-left text-xs text-text-primary">
                 <thead>
                   <tr className="border-b border-border-hairline bg-surface-elevated font-mono text-[11px] text-ink-slate">
@@ -405,7 +405,7 @@ export default function ExecutiveEntryPage() {
               Security &amp; RA 10173 controls
             </h2>
 
-            <div className="grid divide-y divide-border-hairline border border-border-hairline bg-surface md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="grid divide-y divide-border-hairline border border-border-hairline bg-surface/90 md:grid-cols-3 md:divide-x md:divide-y-0">
               {CONTROL_ITEMS.map((ctrl) => (
                 <div key={ctrl.title} className="p-5">
                   <h3 className="font-display text-base font-semibold text-text-primary">
@@ -420,7 +420,7 @@ export default function ExecutiveEntryPage() {
       </div>
 
       {/* Institutional Footer */}
-      <footer className="mt-12 border-t border-border-hairline bg-surface-elevated py-8">
+      <footer className="mt-12 border-t border-border-hairline bg-surface-elevated/94 py-8">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-5 text-xs text-text-muted sm:flex-row sm:items-center sm:px-8">
           <div className="flex flex-wrap items-center gap-4">
             <BlackstartLogo size="sm" showSubtitle={false} />

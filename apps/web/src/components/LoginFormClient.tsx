@@ -73,7 +73,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
   }
 
   return (
-    <div className="glass-panel w-full max-w-md rounded-sm p-7 sm:p-9">
+    <div className="glass-panel w-full max-w-md p-7 sm:p-9">
       <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-text-primary">
         Sign in to Blackstart
       </h1>
@@ -112,7 +112,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
               if (errorMessage !== null) setErrorMessage(null);
             }}
             aria-invalid={errorMessage !== null ? "true" : undefined}
-            className="min-h-11 rounded-sm border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
+            className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
           />
         </div>
 
@@ -156,7 +156,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
               setDemoFilled(false);
               if (errorMessage !== null) setErrorMessage(null);
             }}
-            className="min-h-11 rounded-sm border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
+            className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
           />
           <span id={passwordConstraintId} className="text-[11px] text-text-muted">
             Use your corporate credentials, or use the demo account below.
@@ -165,12 +165,12 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
 
         <div role="status" aria-live="polite">
           {errorMessage !== null && (
-            <div className="rounded-xl border border-red-bleed/50 bg-red-bleed/12 px-4 py-2.5 text-xs text-red-bleed">
+            <div className="border border-red-bleed/50 bg-red-bleed/12 px-4 py-2.5 text-xs text-red-bleed">
               {errorMessage}
             </div>
           )}
           {errorMessage === null && demoFilled && (
-            <div className="rounded-lg border border-emerald-stable/40 bg-emerald-stable/10 px-4 py-2.5 text-xs text-emerald-stable">
+            <div className="border border-emerald-stable/40 bg-emerald-stable/10 px-4 py-2.5 text-xs text-emerald-stable">
               Demo credentials filled — click &ldquo;Sign in&rdquo; above, or sign in directly
               below.
             </div>
@@ -180,7 +180,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-sm bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-accent-hover disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-accent-hover disabled:opacity-60"
         >
           <span>{submitting ? "Verifying credentials..." : "Sign in"}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -191,7 +191,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
             type="button"
             disabled={submitting}
             onClick={handleFillDemo}
-            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-sm border border-border-strong bg-white px-3 py-2 font-mono text-[11px] text-text-primary transition-colors hover:bg-surface disabled:opacity-60"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 border border-border-strong bg-white px-3 py-2 font-mono text-[11px] text-text-primary transition-colors hover:bg-surface disabled:opacity-60"
           >
             <KeyRound className="h-3.5 w-3.5 shrink-0 text-cyan-live" aria-hidden="true" />
             <span>Fill demo credentials</span>
@@ -203,7 +203,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
             onClick={() => {
               void handleInstantDemoSignIn();
             }}
-            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-sm border border-emerald-stable/45 bg-emerald-stable/10 px-3 py-2 font-mono text-[11px] font-semibold text-emerald-stable transition-colors hover:bg-emerald-stable/20 disabled:opacity-60"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 border border-emerald-stable/45 bg-emerald-stable/10 px-3 py-2 font-mono text-[11px] font-semibold text-emerald-stable transition-colors hover:bg-emerald-stable/20 disabled:opacity-60"
           >
             <span>Instant demo sign in</span>
           </button>

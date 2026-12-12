@@ -110,13 +110,13 @@ export function ErcSignoffPanel() {
           return (
             <div
               key={spec.slot}
-              className="glass-card rounded-sm p-4 print:rounded-none print:border-gray-400 print:bg-transparent"
+              className="glass-card p-4 print:border-gray-400 print:bg-transparent"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-text-muted print:text-black">
                   {spec.title}
                 </span>
-                <span className="rounded-xs border border-border-hairline bg-surface px-2 py-0.5 font-mono text-[10px] text-cyan-live print:border-gray-400 print:bg-transparent print:text-black">
+                <span className="border border-border-hairline bg-surface px-2 py-0.5 font-mono text-[10px] text-cyan-live print:border-gray-400 print:bg-transparent print:text-black">
                   {spec.role}
                 </span>
               </div>
@@ -133,7 +133,7 @@ export function ErcSignoffPanel() {
                       void handleSign(spec.slot);
                     }}
                     disabled={busySlot !== null}
-                    className="inline-flex items-center gap-1.5 rounded-sm bg-cyan-live px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-50 print:hidden"
+                    className="inline-flex items-center gap-1.5 bg-cyan-live px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-50 print:hidden"
                   >
                     <PenLine className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>
@@ -162,7 +162,7 @@ export function ErcSignoffPanel() {
 
               {signed !== undefined && (
                 <div
-                  className={`mt-2.5 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] print:border-gray-400 print:bg-transparent print:text-black ${
+                  className={`mt-2.5 inline-flex items-center gap-1.5 border px-2.5 py-0.5 font-mono text-[11px] print:border-gray-400 print:bg-transparent print:text-black ${
                     digestMatches
                       ? "border-emerald-stable/35 bg-emerald-stable/10 text-emerald-stable"
                       : "border-amber-alert/40 bg-amber-alert/10 text-amber-alert"
@@ -186,7 +186,7 @@ export function ErcSignoffPanel() {
       </div>
 
       {user !== null && activeRole !== user.role && (
-        <p className="rounded-lg border border-cyan-live/30 bg-cyan-live/10 px-3.5 py-2 text-xs text-cyan-live print:hidden">
+        <p className="border border-cyan-live/30 bg-cyan-live/10 px-3.5 py-2 text-xs text-cyan-live print:hidden">
           Previewing <strong className="font-mono">{activeRole}</strong> view. Digital signatures
           are bound to your authenticated session role (<strong className="font-mono">{user.role}</strong>).
         </p>
@@ -195,13 +195,13 @@ export function ErcSignoffPanel() {
       {error !== null && (
         <p
           role="alert"
-          className="rounded-lg border border-red-bleed/40 bg-red-bleed/10 px-3.5 py-2 text-xs text-red-bleed print:hidden"
+          className="border border-red-bleed/40 bg-red-bleed/10 px-3.5 py-2 text-xs text-red-bleed print:hidden"
         >
           {error}
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-border-hairline bg-surface px-4 py-3 text-xs text-text-muted print:rounded-none print:border-gray-400 print:bg-transparent print:text-black">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-border-hairline bg-surface/90 px-4 py-3 text-xs text-text-muted print:border-gray-400 print:bg-transparent print:text-black">
         {state === null ? (
           <span className="font-mono">Loading append-only sign-off ledger…</span>
         ) : (
@@ -221,7 +221,7 @@ export function ErcSignoffPanel() {
               · Each signatory block accepts one submission per period from its assigned role.
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-white px-2.5 py-1 font-mono text-[11px] text-text-primary print:border-gray-400 print:bg-transparent print:text-black">
+            <span className="inline-flex items-center gap-1.5 border border-border-strong bg-white px-2.5 py-1 font-mono text-[11px] text-text-primary print:border-gray-400 print:bg-transparent print:text-black">
               {state.storage === "postgres" ? (
                 <Database className="h-3.5 w-3.5 text-emerald-stable" aria-hidden="true" />
               ) : (

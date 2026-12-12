@@ -153,7 +153,7 @@ export function FieldPwaClient() {
           <button
             type="button"
             onClick={() => setIsOnline((prev) => !prev)}
-            className={`inline-flex items-center gap-2 rounded-sm border px-3.5 py-2 font-mono text-xs font-semibold ${
+            className={`inline-flex items-center gap-2 border px-3.5 py-2 font-mono text-xs font-semibold ${
               isOnline
                 ? "border-emerald-stable/45 bg-emerald-stable/10 text-emerald-stable"
                 : "border-amber-alert/50 bg-amber-alert/15 text-amber-alert"
@@ -173,7 +173,7 @@ export function FieldPwaClient() {
             onClick={() => {
               void handleSyncQueue();
             }}
-            className="inline-flex items-center gap-2 rounded-sm bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
+            className="inline-flex items-center gap-2 bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Sync Queue ({pendingCount})</span>
@@ -186,7 +186,7 @@ export function FieldPwaClient() {
           onSubmit={(e) => {
             void handleSaveInspection(e);
           }}
-          className="space-y-4 rounded-sm border border-border-hairline bg-surface p-5 lg:col-span-5"
+          className="space-y-4 border border-border-hairline bg-surface/90 p-5 lg:col-span-5"
         >
           <div className="flex flex-col gap-1.5">
             <label htmlFor={feederId} className="text-xs font-medium text-text-primary">
@@ -199,7 +199,7 @@ export function FieldPwaClient() {
               required
               value={feederCode}
               onChange={(e) => setFeederCode(e.target.value)}
-              className="min-h-11 rounded-sm border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
+              className="min-h-11 border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
             />
           </div>
 
@@ -214,7 +214,7 @@ export function FieldPwaClient() {
               required
               value={poleTag}
               onChange={(e) => setPoleTag(e.target.value)}
-              className="min-h-11 rounded-sm border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
+              className="min-h-11 border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
             />
           </div>
 
@@ -227,7 +227,7 @@ export function FieldPwaClient() {
               name="anomaly_category"
               value={category}
               onChange={(e) => setCategory(e.target.value as (typeof ANOMALY_OPTIONS)[number])}
-              className="min-h-11 rounded-sm border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
+              className="min-h-11 border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
             >
               {ANOMALY_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -247,7 +247,7 @@ export function FieldPwaClient() {
                 type="text"
                 value={latitude}
                 onChange={(e) => setLatitude(e.target.value)}
-                className="min-h-11 rounded-sm border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
+                className="min-h-11 border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
               />
             </div>
             <div className="flex flex-col gap-1.5">
@@ -259,7 +259,7 @@ export function FieldPwaClient() {
                 type="text"
                 value={longitude}
                 onChange={(e) => setLongitude(e.target.value)}
-                className="min-h-11 rounded-sm border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
+                className="min-h-11 border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
               />
             </div>
           </div>
@@ -273,13 +273,13 @@ export function FieldPwaClient() {
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="rounded-sm border border-border-strong bg-white px-3 py-2 text-sm text-text-primary focus:border-cyan-live"
+              className="border border-border-strong bg-white px-3 py-2 text-sm text-text-primary focus:border-cyan-live"
             />
           </div>
 
           <button
             type="submit"
-            className="min-h-11 w-full rounded-sm bg-cyan-live px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover"
+            className="min-h-11 w-full bg-cyan-live px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover"
           >
             Log Offline Inspection (IndexedDB)
           </button>
@@ -289,7 +289,7 @@ export function FieldPwaClient() {
           </div>
         </form>
 
-        <div className="space-y-3 rounded-sm border border-border-hairline bg-surface p-5 lg:col-span-7">
+        <div className="space-y-3 border border-border-hairline bg-surface/90 p-5 lg:col-span-7">
           <div className="flex items-center justify-between border-b border-border-hairline pb-3">
             <h2 className="text-sm font-semibold text-text-primary">
               Local IndexedDB Inspection Queue ({records.length})
@@ -309,7 +309,7 @@ export function FieldPwaClient() {
               {records.map((rec) => (
                 <li
                   key={rec.id}
-                  className="rounded-sm border border-border-hairline bg-white p-3.5"
+                  className="border border-border-hairline bg-white/94 p-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs font-semibold text-cyan-live">

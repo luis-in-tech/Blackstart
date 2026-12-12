@@ -82,8 +82,8 @@ export function ResetPasswordClient({ token }: { token: string }) {
   }
 
   return (
-    <div className="glass-panel w-full max-w-md rounded-sm p-7 sm:p-9">
-      <div className="inline-flex items-center gap-2 rounded-sm border border-cyan-live/35 bg-accent-soft px-3 py-1 font-mono text-[11px] text-cyan-live">
+    <div className="glass-panel w-full max-w-md p-7 sm:p-9">
+      <div className="inline-flex items-center gap-2 border border-cyan-live/35 bg-accent-soft px-3 py-1 font-mono text-[11px] text-cyan-live">
         <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
         <span>SINGLE-USE PASSWORD RESET</span>
       </div>
@@ -96,13 +96,13 @@ export function ResetPasswordClient({ token }: { token: string }) {
         <p className="mt-4 font-mono text-xs text-text-muted">Validating reset link...</p>
       ) : completed ? (
         <div className="mt-5 space-y-4">
-          <div className="flex items-start gap-2.5 rounded-xl border border-emerald-stable/40 bg-emerald-stable/12 px-4 py-3 text-xs text-emerald-stable">
+          <div className="flex items-start gap-2.5 border border-emerald-stable/40 bg-emerald-stable/12 px-4 py-3 text-xs text-emerald-stable">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Your password has been updated. You can now sign in with your new credentials.</span>
           </div>
           <Link
             href="/login"
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-sm bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover"
           >
             <span>Sign In with New Password</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -110,7 +110,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
         </div>
       ) : meta === null || !meta.valid ? (
         <div className="mt-5 space-y-4">
-          <div className="rounded-xl border border-red-bleed/50 bg-red-bleed/12 px-4 py-3 text-xs text-red-bleed">
+          <div className="border border-red-bleed/50 bg-red-bleed/12 px-4 py-3 text-xs text-red-bleed">
             {meta?.status === "used"
               ? "This password reset link has already been used."
               : meta?.status === "expired"
@@ -168,13 +168,13 @@ export function ResetPasswordClient({ token }: { token: string }) {
                   setConfirmPassword(e.target.value);
                   if (errorMessage !== null) setErrorMessage(null);
                 }}
-                className="min-h-11 rounded-sm border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
+                className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
               />
             </div>
 
             <div role="status" aria-live="polite">
               {errorMessage !== null && (
-                <div className="rounded-sm border border-red-bleed/50 bg-red-bleed/10 px-4 py-2.5 text-xs text-red-bleed">
+                <div className="border border-red-bleed/50 bg-red-bleed/10 px-4 py-2.5 text-xs text-red-bleed">
                   {errorMessage}
                 </div>
               )}
@@ -183,7 +183,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-sm bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
             >
               <span>{submitting ? "Updating Password..." : "Update Password"}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
