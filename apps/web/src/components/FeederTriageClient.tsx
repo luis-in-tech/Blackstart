@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useId, useState, type DragEvent, type FormEvent } from "react";
+import { useEffect, useId, useState, type DragEvent, type SubmitEvent } from "react";
 import { Download, FileSpreadsheet, Lock, ShieldCheck, Upload } from "lucide-react";
+import { FeederBleedMap } from "@/components/FeederBleedMap";
 import { getCsrfHeaders } from "@/lib/csrf-client";
 import { disaggregateFeedersFallback } from "@/lib/domain-engines";
 import { DEFAULT_ORGANIZATION_ID, formatPHP, MAX_CSV_UPLOAD_BYTES } from "@/lib/ph-format";
@@ -103,7 +104,7 @@ export function FeederTriageClient() {
     URL.revokeObjectURL(url);
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     if (selectedFile === null) {
       setErrorMessage("Select or drop an EC CSV sheet, or run the sample messy EC batch.");
@@ -124,12 +125,12 @@ export function FeederTriageClient() {
 
   return (
     <section aria-labelledby={headingId} className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[rgba(148,163,184,0.14)] pb-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-5 sm:flex-row sm:items-center">
         <div>
           <span className="font-mono text-xs text-cyan-live">
             MODULE C · RURAL EC FEEDER LOSS-TRIAGE &amp; CSV ETL
           </span>
-          <h1 id={headingId} className="mt-1 text-2xl font-bold tracking-tight text-text-primary">
+          <h1 id={headingId} className="mt-1 font-display text-2xl font-bold tracking-tight text-text-primary">
             Isolation Forest Disaggregation &amp; ERC Cap Bleed Triage
           </h1>
           <p className="mt-1 text-sm text-text-muted">
@@ -141,9 +142,9 @@ export function FeederTriageClient() {
         <button
           type="button"
           onClick={handleDownloadTemplate}
-          className="inline-flex items-center gap-2 rounded-lg border border-[rgba(148,163,184,0.22)] bg-surface px-4 py-2 font-mono text-xs text-cyan-live hover:bg-surface-elevated"
+          className="inline-flex items-center gap-2 border border-border-strong bg-panel px-4 py-2 font-mono text-xs text-cyan-live hover:bg-surface"
         >
-          <Download className="h-3.5 w-3.5" aria-hidden="true" />
+          <Download className="size-3.5" aria-hidden="true" />
           <span>Download Sample EC CSV</span>
         </button>
       </div>
@@ -155,7 +156,7 @@ export function FeederTriageClient() {
         onSubmit={(e) => {
           void handleSubmit(e);
         }}
-        className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-surface/90 p-5 backdrop-blur"
+        className="border border-border-hairline bg-surface/90 p-5"
       >
         <div
           onDragOver={(e) => {
@@ -164,13 +165,13 @@ export function FeederTriageClient() {
           }}
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
-          className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
+          className={`flex flex-col items-center justify-center border-2 border-dashed p-6 text-center transition-colors ${
             isDragging
-              ? "border-cyan-live bg-cyan-live/10"
-              : "border-[rgba(148,163,184,0.22)] bg-obsidian/70"
+              ? "border-cyan-live bg-accent-soft"
+              : "border-border-strong bg-panel"
           }`}
         >
-          <Upload className="h-6 w-6 text-cyan-live" aria-hidden="true" />
+          <Upload className="size-6 text-cyan-live" aria-hidden="true" />
           <label htmlFor={fileInputId} className="mt-2 text-sm font-semibold text-text-primary">
             Drag &amp; Drop Rural EC Billing / Substation CSV (Max 10 MB)
           </label>
@@ -188,14 +189,14 @@ export function FeederTriageClient() {
               setSelectedFile(e.target.files?.[0] ?? null);
               setErrorMessage(null);
             }}
-            className="mt-4 block w-full max-w-md text-xs text-text-muted file:mr-3 file:rounded-md file:border-0 file:bg-surface-elevated file:px-3 file:py-1.5 file:font-mono file:text-xs file:text-cyan-live"
+            className="mt-4 block w-full max-w-md text-xs text-text-muted file:mr-3 file:rounded-none file:border-0 file:bg-surface-elevated file:px-3 file:py-1.5 file:font-mono file:text-xs file:text-cyan-live"
           />
 
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-cyan-live px-4 py-2 text-xs font-semibold text-obsidian hover:bg-cyan-live/90 disabled:opacity-60"
+              className="bg-cyan-live px-4 py-2 text-xs font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-60"
             >
               {submitting ? "Running ETL & Isolation Forest..." : "Ingest & Disaggregate CSV"}
             </button>
@@ -209,7 +210,7 @@ export function FeederTriageClient() {
                 setSelectedFile(sample);
                 void uploadCsvFile(sample);
               }}
-              className="rounded-lg border border-amber-alert/45 bg-amber-alert/10 px-4 py-2 font-mono text-xs font-semibold text-amber-alert hover:bg-amber-alert/20 disabled:opacity-60"
+              className="border border-amber-alert/45 bg-amber-alert/10 px-4 py-2 font-mono text-xs font-semibold text-amber-alert hover:bg-amber-alert/20 disabled:opacity-60"
             >
               Test Messy EC Sheet (with Formula Probes)
             </button>
@@ -218,13 +219,13 @@ export function FeederTriageClient() {
 
         <div role="status" aria-live="polite" className="mt-4 space-y-3">
           {errorMessage !== null && (
-            <div className="rounded-lg border border-red-bleed/50 bg-red-bleed/10 px-4 py-2.5 text-xs text-red-bleed">
+            <div className="border border-red-bleed/50 bg-red-bleed/10 px-4 py-2.5 text-xs text-red-bleed">
               {errorMessage}
             </div>
           )}
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-lg border border-[rgba(148,163,184,0.14)] bg-obsidian/80 p-3.5">
+            <div className="border border-border-hairline bg-panel/94 p-3.5">
               <div className="font-mono text-[11px] text-text-muted">DATA CONFIDENCE SCORE</div>
               <div
                 className={`tabular-nums-mono mt-1 text-xl font-bold ${
@@ -234,7 +235,7 @@ export function FeederTriageClient() {
                 {analysis.data_confidence_score.toFixed(1)}%
               </div>
             </div>
-            <div className="rounded-lg border border-[rgba(148,163,184,0.14)] bg-obsidian/80 p-3.5">
+            <div className="border border-border-hairline bg-panel/94 p-3.5">
               <div className="font-mono text-[11px] text-text-muted">
                 MONTHLY BLEED ABOVE ERC CAP
               </div>
@@ -242,23 +243,23 @@ export function FeederTriageClient() {
                 {formatPHP(analysis.total_monthly_bleed_php)}
               </div>
             </div>
-            <div className="rounded-lg border border-[rgba(148,163,184,0.14)] bg-obsidian/80 p-3.5">
+            <div className="border border-border-hairline bg-panel/94 p-3.5">
               <div className="font-mono text-[11px] text-text-muted">TRANCHE GATE STATUS</div>
               <div className="mt-1 flex items-center gap-1.5 font-mono text-sm font-semibold">
                 {analysis.tranche_gate_status === "GATE_LOCKED" ? (
                   <>
-                    <Lock className="h-4 w-4 text-amber-alert" aria-hidden="true" />
+                    <Lock className="size-4 text-amber-alert" aria-hidden="true" />
                     <span className="text-amber-alert">GATE LOCKED</span>
                   </>
                 ) : (
                   <>
-                    <ShieldCheck className="h-4 w-4 text-emerald-stable" aria-hidden="true" />
+                    <ShieldCheck className="size-4 text-emerald-stable" aria-hidden="true" />
                     <span className="text-emerald-stable">ELIGIBLE</span>
                   </>
                 )}
               </div>
             </div>
-            <div className="rounded-lg border border-[rgba(148,163,184,0.14)] bg-obsidian/80 p-3.5">
+            <div className="border border-border-hairline bg-panel/94 p-3.5">
               <div className="font-mono text-[11px] text-text-muted">
                 SANITIZED / HASHED TOKENS
               </div>
@@ -269,9 +270,9 @@ export function FeederTriageClient() {
           </div>
 
           {analysis.hashed_account_previews && analysis.hashed_account_previews.length > 0 && (
-            <div className="rounded-lg border border-emerald-stable/30 bg-emerald-stable/10 p-3">
+            <div className="border border-emerald-stable/30 bg-emerald-stable/10 p-3">
               <div className="mb-2 flex items-center gap-2 font-mono text-[11px] text-emerald-stable">
-                <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
+                <FileSpreadsheet className="size-3.5" aria-hidden="true" />
                 <span>
                   RA 10173 LIVE PRIVACY PROOF — SHA-256 TRUNCATED ACCOUNT TOKENS (RAW PII NEVER
                   EXPOSED)
@@ -281,7 +282,7 @@ export function FeederTriageClient() {
                 {analysis.hashed_account_previews.map((hash) => (
                   <span
                     key={hash}
-                    className="tabular-nums-mono rounded border border-emerald-stable/35 bg-obsidian px-2 py-1 text-[11px] text-cyan-live"
+                    className="tabular-nums-mono border border-emerald-stable/35 bg-obsidian px-2 py-1 text-[11px] text-cyan-live"
                   >
                     {hash}…
                   </span>
@@ -292,8 +293,10 @@ export function FeederTriageClient() {
         </div>
       </form>
 
+      {analysis !== null ? <FeederBleedMap feeders={analysis.feeders} /> : null}
+
       {/* Responsive Feeder Loss Disaggregation Table */}
-      <div className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-surface/90 p-5 backdrop-blur">
+      <div className="border border-border-hairline bg-panel/94 p-5">
         <div
           tabIndex={0}
           role="region"
@@ -309,22 +312,22 @@ export function FeederTriageClient() {
               Unrecovered PHP Bleed above ERC Cap)
             </caption>
             <thead>
-              <tr className="border-b border-[rgba(148,163,184,0.18)] font-mono text-[11px] text-text-muted">
-                <th className="py-2.5 pr-4">FEEDER</th>
+              <tr className="border-b border-border-hairline bg-surface-elevated font-mono text-[11px] text-text-muted">
+                <th className="py-2.5 pl-2 pr-4">FEEDER</th>
                 <th className="py-2.5 pr-4">EC</th>
                 <th className="py-2.5 pr-4">TOTAL DSL</th>
                 <th className="py-2.5 pr-4">TECH LOSS</th>
                 <th className="py-2.5 pr-4">NON-TECH LOSS</th>
                 <th className="py-2.5 pr-4">ERC CAP</th>
                 <th className="py-2.5 pr-4">MONTHLY BLEED (PHP)</th>
-                <th className="py-2.5">PRIMARY DRIVER</th>
+                <th className="py-2.5 pr-2">PRIMARY DRIVER</th>
               </tr>
             </thead>
             <tbody>
               {analysis.feeders.slice(0, 18).map((feeder) => (
                 <tr
                   key={feeder.feeder_code}
-                  className="border-b border-[rgba(148,163,184,0.1)] text-text-primary"
+                  className="border-b border-border-subtle text-text-primary hover:bg-surface/70"
                 >
                   <th
                     scope="row"

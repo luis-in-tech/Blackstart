@@ -135,3 +135,27 @@ def test_macro_stress_pax_silica_0_vs_100_pct_tap() -> None:
     assert high_body["safe_capex_ceiling_php"] < low_body["safe_capex_ceiling_php"]
     assert high_body["grid_alert_status"] in ("YELLOW ALERT", "RED ALERT")
     assert high_body["ilp_dispatch_advisory_mw"] > 0.0
+
+
+def test_root_status_page_and_internal_key_protection() -> None:
+    import app.main as main_module
+
+    original_key = main_module.settings.internal_api_key
+    main_module.settings.internal_api_key = "test-internal-secret-key-2026"
+    try:
+        root_resp = client.get("/")
+        assert root_resp.status_code == 200
+        assert "text/html" in root_resp.headers["content-type"]
+        assert "Blackstart Analytics Engine" in root_resp.text
+        assert "https://blackstart-iota.vercel.app" in root_resp.text
+
+        health_resp = client.get("/health")
+        assert health_resp.status_code == 200
+
+        favicon_resp = client.get("/favicon.ico")
+        assert favicon_resp.status_code == 204
+
+        blocked_resp = client.post("/analyze/feeders", json={})
+        assert blocked_resp.status_code == 401
+    finally:
+        main_module.settings.internal_api_key = original_key

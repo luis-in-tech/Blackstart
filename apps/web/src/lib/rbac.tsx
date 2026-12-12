@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import type { AuthRole } from "@/lib/session-token";
 
@@ -12,6 +13,7 @@ export interface AuthenticatedUser {
   organizationId: string;
   organizationName: string;
   role: BlackstartRole;
+  isOrgAdmin: boolean;
 }
 
 export const BLACKSTART_ROLES: ReadonlyArray<{
@@ -53,6 +55,7 @@ interface RbacContextValue {
 const RbacContext = createContext<RbacContextValue | null>(null);
 
 export function RbacProvider({ children }: { children: ReactNode }) {
+  const router = useRouter();
   const [user, setUser] = useState<AuthenticatedUser | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [activeRole, setActiveRole] = useState<BlackstartRole>("CEO Portfolio View");
@@ -83,9 +86,10 @@ export function RbacProvider({ children }: { children: ReactNode }) {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
       setUser(null);
-      window.location.assign("/login");
+      router.push("/login");
+      router.refresh();
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     let active = true;

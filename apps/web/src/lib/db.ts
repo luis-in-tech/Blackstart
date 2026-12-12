@@ -1,8 +1,29 @@
-import { Pool, type QueryResultRow } from "pg";
+import { Pool, type PoolClient, type QueryResultRow } from "pg";
 import { z } from "zod";
 import { getServerEnv } from "@/lib/env";
 
 let sharedPool: Pool | null = null;
+
+/**
+ * Return true when a Postgres connection string is configured for server persistence.
+ */
+export function isDatabaseConfigured(): boolean {
+  try {
+    const env = getServerEnv();
+    return env.DATABASE_URL !== undefined && env.DATABASE_URL.trim().length > 0;
+  } catch {
+    return false;
+  }
+}
+
+function shouldUseSsl(connectionString: string): boolean {
+  try {
+    const hostname = new URL(connectionString).hostname.toLowerCase();
+    return hostname !== "localhost" && hostname !== "127.0.0.1" && hostname !== "postgres";
+  } catch {
+    return false;
+  }
+}
 
 function getPool(): Pool {
   if (sharedPool !== null) {
@@ -17,8 +38,22 @@ function getPool(): Pool {
     max: 10,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 5_000,
+    ...(shouldUseSsl(env.DATABASE_URL) ? { ssl: { rejectUnauthorized: false } } : {}),
   });
   return sharedPool;
+}
+
+/**
+ * Borrow a pooled PostgreSQL client and ensure clean release.
+ */
+export async function withDbClient<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
+  const pool = getPool();
+  const client = await pool.connect();
+  try {
+    return await fn(client);
+  } finally {
+    client.release();
+  }
 }
 
 const OrgIdSchema = z.uuid();

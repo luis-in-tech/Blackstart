@@ -14,6 +14,7 @@ class AnalyticsSettings(BaseModel):
     tenant_salt: str = Field(default="blackstart-local-dev-salt", min_length=8)
     internal_api_key: str = Field(default="")
     posture: str = Field(default="read-only-air-gapped")
+    web_console_url: str = Field(default="https://blackstart-iota.vercel.app", min_length=1)
 
 
 def load_settings() -> AnalyticsSettings:
@@ -22,4 +23,8 @@ def load_settings() -> AnalyticsSettings:
         tz=os.environ.get("TZ", "Asia/Manila"),
         tenant_salt=os.environ.get("BLACKSTART_TENANT_SALT", "blackstart-local-dev-salt"),
         internal_api_key=os.environ.get("BLACKSTART_INTERNAL_API_KEY", ""),
+        web_console_url=os.environ.get(
+            "WEB_CONSOLE_URL", "https://blackstart-iota.vercel.app"
+        ).rstrip("/")
+        or "https://blackstart-iota.vercel.app",
     )

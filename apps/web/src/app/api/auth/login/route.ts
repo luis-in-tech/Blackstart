@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { attachSessionCookies, verifyCsrfAndOrigin } from "@/lib/auth";
-import { authenticateUser } from "@/lib/auth-store";
+import {
+  AccountDeactivatedError,
+  authenticateUser,
+  recordSecurityAuditEvent,
+} from "@/lib/auth-store";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { signSessionToken } from "@/lib/session-token";
 
@@ -25,22 +29,25 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
 
+  let rawBody: unknown;
   try {
-    const rawBody: unknown = await request.json();
-    const parsed = LoginPayloadSchema.safeParse(rawBody);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Please provide a valid corporate email and password." },
-        { status: 400 },
-      );
-    }
+    rawBody = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+  }
 
-    const user = authenticateUser(parsed.data.email, parsed.data.password);
+  const parsed = LoginPayloadSchema.safeParse(rawBody);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Please provide a valid corporate email and password." },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const user = await authenticateUser(parsed.data.email, parsed.data.password);
     if (user === null) {
-      return NextResponse.json(
-        { error: "Invalid email or password." },
-        { status: 401 },
-      );
+      return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
     }
 
     const token = await signSessionToken({
@@ -50,12 +57,27 @@ export async function POST(request: Request): Promise<NextResponse> {
       organizationId: user.organizationId,
       organizationName: user.organizationName,
       role: user.role,
+      isOrgAdmin: user.isOrgAdmin,
+    });
+
+    await recordSecurityAuditEvent({
+      organizationId: user.organizationId,
+      actorUserId: user.id,
+      eventType: "login_success",
+      ipAddress: clientIp,
     });
 
     const response = NextResponse.json({ user }, { status: 200 });
     attachSessionCookies(response, token);
     return response;
-  } catch {
-    return NextResponse.json({ error: "Authentication failed." }, { status: 400 });
+  } catch (error: unknown) {
+    if (error instanceof AccountDeactivatedError) {
+      return NextResponse.json({ error: error.message }, { status: 403 });
+    }
+    console.error("Login error:", error);
+    return NextResponse.json(
+      { error: "Authentication service error. Please try again." },
+      { status: 500 },
+    );
   }
 }

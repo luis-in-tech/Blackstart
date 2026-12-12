@@ -1,24 +1,89 @@
 @import "tailwindcss";
 
-@theme {
-  --color-obsidian: #06090F;
-  --color-surface: #0D131F;
-  --color-surface-elevated: #121B2D;
-  --color-border-hairline: rgba(148, 163, 184, 0.14);
-  --color-cyan-live: #22D3EE;
-  --color-indigo-sync: #6366F1;
-  --color-emerald-stable: #10B981;
-  --color-amber-alert: #F59E0B;
-  --color-red-bleed: #EF4444;
-  --color-text-primary: #F1F5F9;
-  --color-text-muted: #94A3B8;
-
-  --font-sans: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bs-obsidian: #050505;
+  --bs-panel: #0B0D10;
+  --bs-panel-glass: rgba(11, 13, 16, 0.92);
+  --bs-surface: #111418;
+  --bs-surface-elevated: #171B21;
+  --bs-border-hairline: #242A32;
+  --bs-border-strong: #39424E;
+  --bs-border-subtle: #1B2027;
+  --bs-cyan-live: #2CA9E1;
+  --bs-accent-hover: #58C4F6;
+  --bs-accent-soft: #0C2433;
+  --bs-on-accent: #040A0F;
+  --bs-indigo-sync: #7AA2D4;
+  --bs-emerald-stable: #23C184;
+  --bs-amber-alert: #F0A92D;
+  --bs-red-bleed: #F25F5C;
+  --bs-red-soft: #2A1215;
+  --bs-text-primary: #FFFFFF;
+  --bs-text-muted: #B8C4D0;
+  --bs-ink-slate: #F1F5F9;
+  --bs-tab-active: #F3F5F7;
+  --bs-tab-active-text: #050505;
+  --bs-tab-hover: #1E242C;
+  --bs-backdrop: rgba(0, 0, 0, 0.72);
 }
 
-:root {
-  color-scheme: dark;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bs-obsidian: #FFFFFF;
+  --bs-panel: #FFFFFF;
+  --bs-panel-glass: rgba(255, 255, 255, 0.92);
+  --bs-surface: #F4F5F3;
+  --bs-surface-elevated: #ECEEEB;
+  --bs-border-hairline: #D5DCE3;
+  --bs-border-strong: #BFC8D1;
+  --bs-border-subtle: #E6EBF0;
+  --bs-cyan-live: #006CA8;
+  --bs-accent-hover: #00588A;
+  --bs-accent-soft: #EAF4FB;
+  --bs-on-accent: #FFFFFF;
+  --bs-indigo-sync: #3B5B8A;
+  --bs-emerald-stable: #0F7B4F;
+  --bs-amber-alert: #B45309;
+  --bs-red-bleed: #C4322B;
+  --bs-red-soft: #FDF2F2;
+  --bs-text-primary: #182026;
+  --bs-text-muted: #52606D;
+  --bs-ink-slate: #2B3640;
+  --bs-tab-active: #5B6770;
+  --bs-tab-active-text: #FFFFFF;
+  --bs-tab-hover: #DFE3E7;
+  --bs-backdrop: rgba(24, 32, 38, 0.45);
+}
+
+@theme inline {
+  --color-obsidian: var(--bs-obsidian);
+  --color-panel: var(--bs-panel);
+  --color-surface: var(--bs-surface);
+  --color-surface-elevated: var(--bs-surface-elevated);
+  --color-border-hairline: var(--bs-border-hairline);
+  --color-border-strong: var(--bs-border-strong);
+  --color-border-subtle: var(--bs-border-subtle);
+  --color-cyan-live: var(--bs-cyan-live);
+  --color-accent-hover: var(--bs-accent-hover);
+  --color-accent-soft: var(--bs-accent-soft);
+  --color-on-accent: var(--bs-on-accent);
+  --color-indigo-sync: var(--bs-indigo-sync);
+  --color-emerald-stable: var(--bs-emerald-stable);
+  --color-amber-alert: var(--bs-amber-alert);
+  --color-red-bleed: var(--bs-red-bleed);
+  --color-red-soft: var(--bs-red-soft);
+  --color-text-primary: var(--bs-text-primary);
+  --color-text-muted: var(--bs-text-muted);
+  --color-ink-slate: var(--bs-ink-slate);
+  --color-tab-active: var(--bs-tab-active);
+  --color-tab-active-text: var(--bs-tab-active-text);
+  --color-tab-hover: var(--bs-tab-hover);
+
+  --font-display: var(--font-barlow), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
@@ -32,24 +97,27 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
 .tabular-nums-mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
 .glass-panel {
-  background: linear-gradient(180deg, rgba(18, 27, 45, 0.72) 0%, rgba(13, 19, 31, 0.88) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.15);
-  box-shadow:
-    inset 0 1px 0 rgba(241, 245, 249, 0.05),
-    0 20px 45px -24px rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(14px);
+  background: var(--bs-panel-glass);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--bs-border-hairline);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .glass-card {
-  background: rgba(13, 19, 31, 0.82);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  backdrop-filter: blur(12px);
+  background: var(--bs-panel-glass);
+  border: 1px solid var(--bs-border-hairline);
 }
 
 .visually-hidden {
@@ -75,42 +143,16 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(6, 9, 15, 0.78);
-  backdrop-filter: blur(6px);
+  background: var(--bs-backdrop);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-.signal-dot {
-  opacity: 0.95;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes telemetry-breathe {
-    0%,
-    100% {
-      opacity: 0.55;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.18);
-    }
-  }
-
-  .signal-dot {
-    animation: telemetry-breathe 2.4s ease-in-out infinite;
-  }
-
   .interactive-lift {
     transition:
-      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 220ms ease,
-      background-color 220ms ease;
-  }
-
-  .interactive-lift:hover {
-    transform: translateY(-2px);
+      border-color 180ms ease,
+      background-color 180ms ease;
   }
 }
 
@@ -137,16 +179,48 @@ dialog::backdrop {
 
   .responsive-grid-table tr {
     margin-block-end: 0.875rem;
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 0.5rem;
+    border: 1px solid var(--bs-border-hairline);
+    border-radius: 0;
     padding: 0.5rem 0.75rem;
-    background: rgba(13, 19, 31, 0.75);
+    background: var(--bs-surface);
   }
 
   .responsive-grid-table td[data-label]::before {
     content: attr(data-label) ": ";
-    color: #94a3b8;
+    color: var(--bs-text-muted);
     font-weight: 500;
     margin-inline-end: 0.35rem;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bs-obsidian: #FFFFFF;
+    --bs-panel: #FFFFFF;
+    --bs-surface: #FFFFFF;
+    --bs-border-hairline: #94a3b8;
+    --bs-text-primary: #0f172a;
+    --bs-text-muted: #475569;
+  }
+
+  body {
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  .glass-panel,
+  .glass-card {
+    background: transparent;
+    border-color: #94a3b8;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .table-region {
+    overflow: visible;
+    container-type: normal;
   }
 }

@@ -1,30 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, type FormEvent } from "react";
-import { ArrowRight, Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useId, useState, type SubmitEvent } from "react";
+import { ArrowRight, Check, Eye, EyeOff } from "lucide-react";
 import { BLACKSTART_ROLES, useBlackstartRbac, type BlackstartRole } from "@/lib/rbac";
 
-function evaluatePasswordStrength(password: string): {
+function evaluatePasswordRules(password: string): {
+  minLength: boolean;
+  mixedCase: boolean;
+  hasNumber: boolean;
+  hasSymbol: boolean;
   score: number;
   label: string;
 } {
-  let score = 0;
-  if (password.length >= 10) score += 1;
-  if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score += 1;
-  if (/[0-9]/.test(password)) score += 1;
-  if (/[^A-Za-z0-9]/.test(password)) score += 1;
+  const minLength = password.length >= 10;
+  const mixedCase = /[A-Z]/.test(password) && /[a-z]/.test(password);
+  const hasNumber = /[0-9]/.test(password);
+  const hasSymbol = /[^A-Za-z0-9]/.test(password);
 
+  const score = [minLength, mixedCase, hasNumber, hasSymbol].filter(Boolean).length;
   const labels = ["Weak", "Fair", "Good", "Strong", "Hardened"] as const;
-  return { score, label: labels[score] ?? "Weak" };
+
+  return {
+    minLength,
+    mixedCase,
+    hasNumber,
+    hasSymbol,
+    score,
+    label: labels[score] ?? "Weak",
+  };
 }
 
 export function SignupFormClient() {
+  const router = useRouter();
   const headingId = useId();
   const fullNameId = useId();
   const emailId = useId();
   const orgId = useId();
   const roleId = useId();
+  const roleHelpId = useId();
   const passwordId = useId();
   const passwordHelpId = useId();
   const toggleWarningId = useId();
@@ -40,9 +55,10 @@ export function SignupFormClient() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const strength = evaluatePasswordStrength(password);
+  const strength = evaluatePasswordRules(password);
+  const selectedRoleMeta = BLACKSTART_ROLES.find((item) => item.role === role);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     setSubmitting(true);
     setErrorMessage(null);
@@ -67,7 +83,8 @@ export function SignupFormClient() {
       }
 
       await refreshSession();
-      window.location.assign("/dashboard/macro-shield");
+      router.push("/dashboard/macro-shield");
+      router.refresh();
     } catch {
       setErrorMessage("Network error during registration. Please retry.");
     } finally {
@@ -75,18 +92,20 @@ export function SignupFormClient() {
     }
   }
 
-  return (
-    <div className="glass-panel w-full max-w-lg rounded-2xl p-7 sm:p-9">
-      <div className="inline-flex items-center gap-2 rounded-full border border-cyan-live/35 bg-cyan-live/10 px-3 py-1 font-mono text-[11px] text-cyan-live">
-        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>SCRYPT + MULTI-TENANT RLS PROVISIONING</span>
-      </div>
+  const passwordRules = [
+    { label: "10+ chars", met: strength.minLength },
+    { label: "Upper & lower", met: strength.mixedCase },
+    { label: "Number", met: strength.hasNumber },
+    { label: "Symbol", met: strength.hasSymbol },
+  ] as const;
 
-      <h1 id={headingId} className="mt-4 text-2xl font-bold tracking-tight text-text-primary">
-        Create Blackstart Operator Account
+  return (
+    <div className="glass-panel w-full max-w-lg p-7 sm:p-9">
+      <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-text-primary">
+        Create account
       </h1>
       <p className="mt-1.5 text-sm text-text-muted">
-        Provision scoped access for Distribution Utility executives, EC managers, or ERC auditors.
+        Provision scoped workspace access for distribution utility, cooperative, or regulatory staff.
       </p>
 
       <form
@@ -107,12 +126,16 @@ export function SignupFormClient() {
             name="fullName"
             type="text"
             required
+            placeholder="Juan Dela Cruz"
             autoComplete="name"
             maxLength={120}
             enterKeyHint="next"
             value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
+            onChange={(e) => {
+              setFullName(e.target.value);
+              if (errorMessage !== null) setErrorMessage(null);
+            }}
+            className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
           />
         </div>
 
@@ -126,14 +149,18 @@ export function SignupFormClient() {
               name="email"
               type="email"
               required
+              placeholder="juan@ec-partner.ph"
               autoComplete="email"
               autoCorrect="off"
               autoCapitalize="none"
               spellCheck={false}
               enterKeyHint="next"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (errorMessage !== null) setErrorMessage(null);
+              }}
+              className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
             />
           </div>
 
@@ -149,8 +176,11 @@ export function SignupFormClient() {
               autoComplete="organization"
               enterKeyHint="next"
               value={organizationName}
-              onChange={(e) => setOrganizationName(e.target.value)}
-              className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
+              onChange={(e) => {
+                setOrganizationName(e.target.value);
+                if (errorMessage !== null) setErrorMessage(null);
+              }}
+              className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary focus:border-cyan-live"
             />
           </div>
         </div>
@@ -162,9 +192,10 @@ export function SignupFormClient() {
           <select
             id={roleId}
             name="role"
+            aria-describedby={roleHelpId}
             value={role}
             onChange={(e) => setRole(e.target.value as BlackstartRole)}
-            className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
+            className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary focus:border-cyan-live"
           >
             {BLACKSTART_ROLES.map((item) => (
               <option key={item.role} value={item.role}>
@@ -172,6 +203,11 @@ export function SignupFormClient() {
               </option>
             ))}
           </select>
+          {selectedRoleMeta !== undefined && (
+            <p id={roleHelpId} className="text-[11px] text-text-muted">
+              {selectedRoleMeta.scopeSummary}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -188,9 +224,9 @@ export function SignupFormClient() {
               className="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-live hover:underline"
             >
               {showPassword ? (
-                <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                <EyeOff className="size-3.5" aria-hidden="true" />
               ) : (
-                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                <Eye className="size-3.5" aria-hidden="true" />
               )}
               <span>{showPassword ? "Hide" : "Show"}</span>
             </button>
@@ -204,6 +240,7 @@ export function SignupFormClient() {
             type={showPassword ? "text" : "password"}
             required
             minLength={10}
+            placeholder="Create a strong password"
             autoComplete="new-password"
             enterKeyHint="done"
             aria-describedby={passwordHelpId}
@@ -213,7 +250,7 @@ export function SignupFormClient() {
               setPassword(e.target.value);
               if (errorMessage !== null) setErrorMessage(null);
             }}
-            className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
+            className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
           />
 
           <div className="flex items-center justify-between gap-3 pt-1">
@@ -221,12 +258,12 @@ export function SignupFormClient() {
               {[1, 2, 3, 4].map((step) => (
                 <span
                   key={step}
-                  className={`h-1.5 rounded-full ${
+                  className={`h-1.5 ${
                     strength.score >= step
                       ? strength.score >= 4
                         ? "bg-emerald-stable"
                         : "bg-cyan-live"
-                      : "bg-[rgba(148,163,184,0.18)]"
+                      : "bg-border-strong"
                   }`}
                 />
               ))}
@@ -234,14 +271,26 @@ export function SignupFormClient() {
             <span className="font-mono text-[11px] text-text-muted">{strength.label}</span>
           </div>
 
-          <span id={passwordHelpId} className="text-[11px] text-text-muted">
-            Minimum 10 characters with uppercase, lowercase, number, and symbol.
-          </span>
+          <div id={passwordHelpId} className="flex flex-wrap gap-1.5 pt-0.5">
+            {passwordRules.map((rule) => (
+              <span
+                key={rule.label}
+                className={`inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-[10px] ${
+                  rule.met
+                    ? "border-emerald-stable/40 bg-emerald-stable/12 text-emerald-stable"
+                    : "border-border-hairline bg-surface text-text-muted"
+                }`}
+              >
+                {rule.met && <Check className="size-2.5" aria-hidden="true" />}
+                <span>{rule.label}</span>
+              </span>
+            ))}
+          </div>
         </div>
 
         <div role="status" aria-live="polite">
           {errorMessage !== null && (
-            <div className="rounded-xl border border-red-bleed/50 bg-red-bleed/12 px-4 py-2.5 text-xs text-red-bleed">
+            <div className="border border-red-bleed/50 bg-red-bleed/10 px-4 py-2.5 text-xs text-red-bleed">
               {errorMessage}
             </div>
           )}
@@ -250,14 +299,14 @@ export function SignupFormClient() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-cyan-live px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-live/90 disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
         >
-          <span>{submitting ? "Provisioning Account..." : "Create Account & Launch"}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <span>{submitting ? "Creating account..." : "Create account"}</span>
+          <ArrowRight className="size-4" aria-hidden="true" />
         </button>
       </form>
 
-      <p className="mt-6 border-t border-[rgba(148,163,184,0.12)] pt-5 text-center text-xs text-text-muted">
+      <p className="mt-6 border-t border-border-hairline pt-5 text-center text-xs text-text-muted">
         Already provisioned?{" "}
         <Link href="/login" className="font-semibold text-cyan-live hover:underline">
           Sign in to your workspace

@@ -241,6 +241,10 @@ export function evaluateTrancheGate(
   rolling3MoDslPct: number,
   targetDslPct: number,
   minConfidenceScore = 95.0,
+  options?: {
+    collectionEfficiencyPct?: number;
+    minCollectionEfficiencyPct?: number;
+  },
 ): TrancheGateEvaluation {
   const reasons: string[] = [];
   if (dataConfidenceScore < minConfidenceScore) {
@@ -252,6 +256,14 @@ export function evaluateTrancheGate(
     reasons.push(
       `3-Mo Rolling DSL ${rolling3MoDslPct.toFixed(2)}% > ${targetDslPct.toFixed(2)}% milestone target`,
     );
+  }
+  if (options?.collectionEfficiencyPct !== undefined) {
+    const minCollection = options.minCollectionEfficiencyPct ?? 95.0;
+    if (options.collectionEfficiencyPct < minCollection) {
+      reasons.push(
+        `Collection Efficiency ${options.collectionEfficiencyPct.toFixed(1)}% < ${minCollection.toFixed(1)}% threshold`,
+      );
+    }
   }
   return {
     status: reasons.length === 0 ? "RELEASED" : "GATE_LOCKED",
