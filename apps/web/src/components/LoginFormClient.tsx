@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
-import { ArrowRight, Eye, EyeOff, KeyRound, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, KeyRound } from "lucide-react";
 import { useBlackstartRbac } from "@/lib/rbac";
 
 const DEMO_EMAIL = "ceo@meralco-blackstart.ph";
@@ -70,17 +70,12 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
   }
 
   return (
-    <div className="glass-panel w-full max-w-md rounded-2xl p-7 sm:p-9">
-      <div className="inline-flex items-center gap-2 rounded-full border border-emerald-stable/35 bg-emerald-stable/10 px-3 py-1 font-mono text-[11px] text-emerald-stable">
-        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>SECURE EXECUTIVE SESSION</span>
-      </div>
-
-      <h1 id={headingId} className="mt-4 text-2xl font-bold tracking-tight text-text-primary">
-        Sign In to Blackstart
+    <div className="glass-panel w-full max-w-md rounded-xl p-7 sm:p-9">
+      <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-text-primary">
+        Sign in to Blackstart
       </h1>
       <p className="mt-1.5 text-sm text-text-muted">
-        Access executive liquidity stress simulations, feeder loss triage, and tranche gates.
+        Access liquidity stress simulations, feeder loss triage, and tranche gates.
       </p>
 
       <form
@@ -172,9 +167,9 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
             </div>
           )}
           {errorMessage === null && demoFilled && (
-            <div className="rounded-xl border border-emerald-stable/40 bg-emerald-stable/10 px-4 py-2.5 text-xs text-emerald-stable">
-              Demo credentials filled — click &ldquo;Sign In to Console&rdquo; above, or sign in
-              instantly below.
+            <div className="rounded-lg border border-emerald-stable/40 bg-emerald-stable/10 px-4 py-2.5 text-xs text-emerald-stable">
+              Demo credentials filled — click &ldquo;Sign in&rdquo; above, or sign in directly
+              below.
             </div>
           )}
         </div>
@@ -182,9 +177,9 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-cyan-live px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-live/90 disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-live/90 disabled:opacity-60"
         >
-          <span>{submitting ? "Verifying Credentials..." : "Sign In to Console"}</span>
+          <span>{submitting ? "Verifying credentials..." : "Sign in"}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
 
@@ -193,10 +188,10 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
             type="button"
             disabled={submitting}
             onClick={handleFillDemo}
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[rgba(148,163,184,0.22)] bg-surface/80 px-3 py-2.5 font-mono text-[11px] text-cyan-live transition-colors hover:border-cyan-live/45 disabled:opacity-60"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[rgba(148,163,184,0.22)] bg-surface px-3 py-2 font-mono text-[11px] text-text-primary transition-colors hover:border-cyan-live/45 disabled:opacity-60"
           >
-            <KeyRound className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Fill Demo Executive Credentials</span>
+            <KeyRound className="h-3.5 w-3.5 shrink-0 text-cyan-live" aria-hidden="true" />
+            <span>Fill demo credentials</span>
           </button>
 
           <button
@@ -205,18 +200,17 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
             onClick={() => {
               void handleInstantDemoSignIn();
             }}
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-emerald-stable/45 bg-emerald-stable/12 px-3 py-2.5 font-mono text-[11px] font-semibold text-emerald-stable transition-colors hover:bg-emerald-stable/20 disabled:opacity-60"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-emerald-stable/40 bg-emerald-stable/10 px-3 py-2 font-mono text-[11px] font-semibold text-emerald-stable transition-colors hover:bg-emerald-stable/20 disabled:opacity-60"
           >
-            <Zap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Instant Demo Sign In</span>
+            <span>Instant demo sign in</span>
           </button>
         </div>
       </form>
 
       <p className="mt-6 border-t border-[rgba(148,163,184,0.12)] pt-5 text-center text-xs text-text-muted">
-        Need tenant operator credentials?{" "}
+        Need operator credentials?{" "}
         <Link href="/signup" className="font-semibold text-cyan-live hover:underline">
-          Create an executive account
+          Create an account
         </Link>
       </p>
     </div>

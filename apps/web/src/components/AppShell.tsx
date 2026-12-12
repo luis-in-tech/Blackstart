@@ -9,17 +9,14 @@ import {
   Compass,
   FileCheck2,
   GitBranch,
-  Layers,
   LogOut,
   Menu,
   ShieldAlert,
-  ShieldCheck,
-  UserCheck,
   Users,
   WifiOff,
   X,
 } from "lucide-react";
-import { AntigravityGridCanvas } from "@/components/AntigravityGridCanvas";
+import { BlackstartLogo } from "@/components/BlackstartLogo";
 import { formatManilaTimestamp } from "@/lib/ph-format";
 import { BLACKSTART_ROLES, useBlackstartRbac, type BlackstartRole } from "@/lib/rbac";
 
@@ -61,49 +58,32 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (isPublicRoute) {
     return (
       <div className="relative min-h-screen bg-obsidian text-text-primary">
-        <div className="fixed inset-0 z-0 opacity-75">
-          <AntigravityGridCanvas mode="backdrop" showControls={false} />
-        </div>
-
-        <header className="sticky top-0 z-30 border-b border-[rgba(148,163,184,0.12)] bg-obsidian/75 backdrop-blur-xl">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-            <Link href="/" className="flex items-center gap-3 text-text-primary">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-live/45 bg-cyan-live/12 text-cyan-live shadow-sm">
-                <Layers className="h-4.5 w-4.5" aria-hidden="true" />
-              </span>
-              <div>
-                <div className="text-sm font-bold tracking-wider">BLACKSTART</div>
-                <div className="font-mono text-[10px] tracking-widest text-text-muted">
-                  PH GRID CAPITAL DSS
-                </div>
-              </div>
+        <header className="sticky top-0 z-30 border-b border-[rgba(148,163,184,0.12)] bg-obsidian/92 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+            <Link href="/" className="inline-flex items-center">
+              <BlackstartLogo size="md" />
             </Link>
 
             <nav aria-label="Public navigation" className="hidden items-center gap-7 text-sm md:flex">
               <Link href="/#architecture" className="text-text-muted transition-colors hover:text-text-primary">
-                Architecture
+                Workflows
               </Link>
               <Link href="/#ec-portfolio" className="text-text-muted transition-colors hover:text-text-primary">
-                EC Portfolio
+                Portfolio
               </Link>
               <Link href="/#security" className="text-text-muted transition-colors hover:text-text-primary">
-                Security &amp; RA 10173
+                Controls
               </Link>
             </nav>
 
             <div className="flex items-center gap-2.5">
-              <span className="hidden items-center gap-1.5 rounded-full border border-emerald-stable/35 bg-emerald-stable/10 px-3 py-1 font-mono text-[11px] text-emerald-stable lg:inline-flex">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                OT READ-ONLY
-              </span>
-
               {user !== null ? (
                 <>
                   <Link
                     href="/dashboard/macro-shield"
                     className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-live px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-cyan-live/90"
                   >
-                    <span>Open Console</span>
+                    <span>Open console</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                   <button
@@ -113,22 +93,22 @@ export function AppShell({ children }: { children: ReactNode }) {
                     }}
                     className="rounded-lg border border-[rgba(148,163,184,0.22)] bg-surface px-3 py-2 text-xs font-medium text-text-muted hover:text-text-primary"
                   >
-                    Sign Out
+                    Sign out
                   </button>
                 </>
               ) : (
                 <>
                   <Link
                     href="/login"
-                    className="rounded-lg border border-[rgba(148,163,184,0.2)] bg-surface/80 px-4 py-2 text-xs font-semibold text-text-primary transition-colors hover:border-cyan-live/45"
+                    className="rounded-lg border border-[rgba(148,163,184,0.22)] bg-surface px-4 py-2 text-xs font-semibold text-text-primary transition-colors hover:border-cyan-live/45"
                   >
-                    Sign In
+                    Sign in
                   </Link>
                   <Link
                     href="/signup"
                     className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-live px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-cyan-live/90"
                   >
-                    <span>Create Account</span>
+                    <span>Create account</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </>
@@ -137,7 +117,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <div className="relative z-10">{children}</div>
+        <div>{children}</div>
       </div>
     );
   }
@@ -146,26 +126,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative flex min-h-screen bg-obsidian text-text-primary">
-      <div className="fixed inset-0 z-0 opacity-45 print:hidden">
-        <AntigravityGridCanvas mode="backdrop" showControls={false} />
-      </div>
-
       {/* Desktop Left Sidebar Rail */}
-      <aside className="relative z-20 hidden w-68 shrink-0 flex-col justify-between border-r border-[rgba(148,163,184,0.14)] bg-obsidian/88 p-5 backdrop-blur-xl lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto print:hidden lg:print:hidden">
+      <aside className="relative z-20 hidden w-68 shrink-0 flex-col justify-between border-r border-[rgba(148,163,184,0.14)] bg-obsidian p-5 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto print:hidden lg:print:hidden">
         <div className="space-y-7">
-          <Link href="/" className="flex items-center gap-3 px-1">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-live/45 bg-cyan-live/12 text-cyan-live">
-              <Layers className="h-4.5 w-4.5" aria-hidden="true" />
-            </span>
-            <div>
-              <div className="text-sm font-bold tracking-wider text-text-primary">BLACKSTART</div>
-              <div className="font-mono text-[10px] text-text-muted">EXECUTIVE COMMAND</div>
-            </div>
+          <Link href="/" className="inline-flex items-center px-1">
+            <BlackstartLogo size="sm" subtitle="Governance Console" />
           </Link>
 
           <nav aria-label="Workspace modules" className="space-y-1.5">
             <div className="px-2 pb-1 font-mono text-[10px] tracking-widest text-text-muted">
-              GOVERNANCE MODULES
+              MODULES
             </div>
             {WORKSPACE_LINKS.map((item) => {
               const Icon = item.icon;
@@ -205,14 +175,11 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <div className="space-y-3 border-t border-[rgba(148,163,184,0.12)] pt-4">
           <div className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-surface/85 p-3.5">
-            <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-emerald-stable">
-              <span className="inline-flex items-center gap-2">
-                <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>VERIFIED SESSION</span>
-              </span>
+            <div className="flex items-center justify-between gap-2 text-[11px] text-text-muted">
+              <span>Signed in</span>
               {user?.isOrgAdmin === true && (
-                <span className="rounded border border-cyan-live/45 bg-cyan-live/12 px-1.5 py-0.5 text-[9px] font-semibold text-cyan-live">
-                  ADMIN
+                <span className="rounded border border-cyan-live/35 bg-cyan-live/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-live">
+                  Admin
                 </span>
               )}
             </div>
@@ -256,12 +223,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 )}
               </button>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-stable/40 bg-emerald-stable/10 px-3 py-1 font-mono text-[11px] text-emerald-stable">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                AIR-GAPPED OT READ-ONLY
-              </span>
-
-              <span className="tabular-nums-mono hidden text-xs text-text-muted sm:inline">
+              <span className="tabular-nums-mono text-xs text-text-muted">
                 {manilaClock}
               </span>
             </div>

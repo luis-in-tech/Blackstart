@@ -5,9 +5,12 @@ import { RbacProvider } from "@/lib/rbac";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Blackstart — Philippine Grid Resilience & Capital Governance DSS",
+  title: {
+    default: "Blackstart — Grid Capital Governance",
+    template: "%s | Blackstart",
+  },
   description:
-    "Executive B2B Decision Support System for performance-gated rural Electric Cooperative turnarounds, ERC DSL compliance, and Pax Silica macro stress modeling.",
+    "Loss disaggregation, liquidity stress modeling, and performance-gated capital governance for Philippine rural electric cooperatives.",
 };
 
 export default function RootLayout({

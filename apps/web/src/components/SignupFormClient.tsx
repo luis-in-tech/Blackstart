@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
-import { ArrowRight, Check, Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Eye, EyeOff } from "lucide-react";
 import { BLACKSTART_ROLES, useBlackstartRbac, type BlackstartRole } from "@/lib/rbac";
 
 function evaluatePasswordRules(password: string): {
@@ -97,17 +97,12 @@ export function SignupFormClient() {
   ] as const;
 
   return (
-    <div className="glass-panel w-full max-w-lg rounded-2xl p-7 sm:p-9">
-      <div className="inline-flex items-center gap-2 rounded-full border border-cyan-live/35 bg-cyan-live/10 px-3 py-1 font-mono text-[11px] text-cyan-live">
-        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>NEW OPERATOR ACCOUNT</span>
-      </div>
-
-      <h1 id={headingId} className="mt-4 text-2xl font-bold tracking-tight text-text-primary">
-        Create Blackstart Operator Account
+    <div className="glass-panel w-full max-w-lg rounded-xl p-7 sm:p-9">
+      <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-text-primary">
+        Create account
       </h1>
       <p className="mt-1.5 text-sm text-text-muted">
-        Provision scoped access for Distribution Utility executives, EC managers, or ERC auditors.
+        Provision scoped workspace access for distribution utility, cooperative, or regulatory staff.
       </p>
 
       <form
