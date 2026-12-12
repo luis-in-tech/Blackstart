@@ -116,7 +116,7 @@ export function ErcReportClient() {
             onClick={() => window.print()}
             className="inline-flex items-center gap-1.5 bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
           >
-            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+            <Printer className="size-3.5" aria-hidden="true" />
             <span>Save as PDF / Print</span>
           </button>
           <button
@@ -124,7 +124,7 @@ export function ErcReportClient() {
             onClick={handleExportFilingJson}
             className="inline-flex items-center gap-1.5 border border-border-strong bg-white px-3.5 py-2 font-mono text-xs font-medium text-text-primary transition-colors hover:bg-surface"
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <Download className="size-3.5" aria-hidden="true" />
             <span>Export ERC Filing JSON</span>
           </button>
         </div>
@@ -161,7 +161,7 @@ export function ErcReportClient() {
             Posture
           </dt>
           <dd className="mt-1 inline-flex items-center gap-1.5 font-mono font-medium text-emerald-stable print:text-black">
-            <ShieldCheck className="h-3.5 w-3.5 print:hidden" aria-hidden="true" />
+            <ShieldCheck className="size-3.5 print:hidden" aria-hidden="true" />
             <span>Read-only, air-gapped from OT</span>
           </dd>
         </div>
@@ -364,7 +364,7 @@ export function ErcReportClient() {
                       }`}
                     >
                       {t.gate.status === "GATE_LOCKED" && (
-                        <Lock className="h-3 w-3 print:hidden" aria-hidden="true" />
+                        <Lock className="size-3 print:hidden" aria-hidden="true" />
                       )}
                       <span>{t.gate.status}</span>
                     </span>
@@ -407,7 +407,7 @@ export function ErcReportClient() {
           id={`${headingId}-sign`}
           className="flex items-center gap-2 text-lg font-semibold text-text-primary print:text-black"
         >
-          <FileText className="h-4 w-4 text-cyan-live print:hidden" aria-hidden="true" />
+          <FileText className="size-4 text-cyan-live print:hidden" aria-hidden="true" />
           <span>5. Executive sign-off</span>
         </h2>
         <ErcSignoffPanel />

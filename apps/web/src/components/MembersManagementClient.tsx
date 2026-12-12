@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useId, useState, type SubmitEvent } from "react";
 import {
   Ban,
   Check,
@@ -108,7 +108,7 @@ export function MembersManagementClient() {
     }
   }
 
-  async function handleCreateInvitation(event: FormEvent<HTMLFormElement>): Promise<void> {
+  async function handleCreateInvitation(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     setSubmittingInvite(true);
     setErrorMessage(null);
@@ -259,7 +259,7 @@ export function MembersManagementClient() {
                 : "border-cyan-live/35 bg-accent-soft text-accent-hover"
             }`}
           >
-            <Database className="h-3.5 w-3.5" aria-hidden="true" />
+            <Database className="size-3.5" aria-hidden="true" />
             <span>{storageMode === "postgres" ? "POSTGRES CONNECTED" : "IN-MEMORY STORE"}</span>
           </span>
           <span className="tabular-nums-mono border border-border-hairline bg-surface/90 px-3 py-1.5 text-xs text-text-muted">
@@ -285,7 +285,7 @@ export function MembersManagementClient() {
               onClick={() => setErrorMessage(null)}
               className="p-1 hover:bg-red-bleed/15"
             >
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              <X className="size-3.5" aria-hidden="true" />
             </button>
           </div>
         )}
@@ -311,12 +311,12 @@ export function MembersManagementClient() {
                 >
                   {copiedUrl ? (
                     <>
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Check className="size-3.5" aria-hidden="true" />
                       <span>Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Copy className="size-3.5" aria-hidden="true" />
                       <span>Copy Link</span>
                     </>
                   )}
@@ -327,7 +327,7 @@ export function MembersManagementClient() {
                   onClick={() => setIssuedBanner(null)}
                   className="border border-border-strong bg-white p-1.5 text-text-muted hover:text-text-primary"
                 >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  <X className="size-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -353,7 +353,7 @@ export function MembersManagementClient() {
               invite link to send directly.
             </p>
           </div>
-          <Mail className="h-4 w-4 shrink-0 text-cyan-live" aria-hidden="true" />
+          <Mail className="size-4 shrink-0 text-cyan-live" aria-hidden="true" />
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-12 sm:items-end">
@@ -398,7 +398,7 @@ export function MembersManagementClient() {
               disabled={!isOrgAdmin || submittingInvite}
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-cyan-live/90 disabled:opacity-50"
             >
-              <UserPlus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <UserPlus className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{submittingInvite ? "Creating..." : "Create Invitation"}</span>
             </button>
           </div>
@@ -480,7 +480,7 @@ export function MembersManagementClient() {
 
                           {member.isOrgAdmin && (
                             <span className="inline-flex items-center gap-1 border border-cyan-live/40 bg-cyan-live/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-cyan-live">
-                              <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                              <ShieldCheck className="size-3" aria-hidden="true" />
                               <span>Admin</span>
                             </span>
                           )}
@@ -523,7 +523,7 @@ export function MembersManagementClient() {
                               }}
                               className="inline-flex items-center gap-1.5 border border-border-strong bg-white px-2.5 py-1.5 font-mono text-[11px] text-text-primary transition-colors hover:border-cyan-live disabled:opacity-50"
                             >
-                              <ShieldCheck className="h-3.5 w-3.5 text-cyan-live" aria-hidden="true" />
+                              <ShieldCheck className="size-3.5 text-cyan-live" aria-hidden="true" />
                               <span>{member.isOrgAdmin ? "Remove admin" : "Make admin"}</span>
                             </button>
 
@@ -535,7 +535,7 @@ export function MembersManagementClient() {
                               }}
                               className="inline-flex items-center gap-1.5 border border-border-strong bg-white px-2.5 py-1.5 font-mono text-[11px] text-text-primary transition-colors hover:border-cyan-live disabled:opacity-50"
                             >
-                              <KeyRound className="h-3.5 w-3.5 text-cyan-live" aria-hidden="true" />
+                              <KeyRound className="size-3.5 text-cyan-live" aria-hidden="true" />
                               <span>Reset link</span>
                             </button>
 
@@ -555,12 +555,12 @@ export function MembersManagementClient() {
                             >
                               {isDeactivated ? (
                                 <>
-                                  <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <UserCheck className="size-3.5" aria-hidden="true" />
                                   <span>Reactivate</span>
                                 </>
                               ) : (
                                 <>
-                                  <UserX className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <UserX className="size-3.5" aria-hidden="true" />
                                   <span>Deactivate</span>
                                 </>
                               )}
@@ -619,7 +619,7 @@ export function MembersManagementClient() {
                       }}
                       className="inline-flex items-center gap-1 border border-red-bleed/45 bg-red-bleed/10 px-2.5 py-1 font-mono text-[11px] text-red-bleed hover:bg-red-bleed/20 disabled:opacity-50"
                     >
-                      <Ban className="h-3 w-3" aria-hidden="true" />
+                      <Ban className="size-3" aria-hidden="true" />
                       <span>Revoke</span>
                     </button>
                   )}

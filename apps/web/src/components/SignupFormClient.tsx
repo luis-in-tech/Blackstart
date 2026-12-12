@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, type SubmitEvent } from "react";
 import { ArrowRight, Check, Eye, EyeOff } from "lucide-react";
 import { BLACKSTART_ROLES, useBlackstartRbac, type BlackstartRole } from "@/lib/rbac";
 
@@ -58,7 +58,7 @@ export function SignupFormClient() {
   const strength = evaluatePasswordRules(password);
   const selectedRoleMeta = BLACKSTART_ROLES.find((item) => item.role === role);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     setSubmitting(true);
     setErrorMessage(null);
@@ -224,9 +224,9 @@ export function SignupFormClient() {
               className="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-live hover:underline"
             >
               {showPassword ? (
-                <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                <EyeOff className="size-3.5" aria-hidden="true" />
               ) : (
-                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                <Eye className="size-3.5" aria-hidden="true" />
               )}
               <span>{showPassword ? "Hide" : "Show"}</span>
             </button>
@@ -281,7 +281,7 @@ export function SignupFormClient() {
                     : "border-border-hairline bg-surface text-text-muted"
                 }`}
               >
-                {rule.met && <Check className="h-2.5 w-2.5" aria-hidden="true" />}
+                {rule.met && <Check className="size-2.5" aria-hidden="true" />}
                 <span>{rule.label}</span>
               </span>
             ))}
@@ -302,7 +302,7 @@ export function SignupFormClient() {
           className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-accent-hover disabled:opacity-60"
         >
           <span>{submitting ? "Creating account..." : "Create account"}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="size-4" aria-hidden="true" />
         </button>
       </form>
 

@@ -85,7 +85,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       className="inline-flex items-center gap-1.5 bg-cyan-live px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
                     >
                       <span>Open console</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
                     </Link>
                     <button
                       type="button"
@@ -110,7 +110,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       className="inline-flex items-center gap-1.5 bg-cyan-live px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
                     >
                       <span>Create account</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
                     </Link>
                   </>
                 )}
@@ -187,7 +187,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     }
                   >
                     <Icon
-                      className={`mt-0.5 h-4 w-4 shrink-0 ${
+                      className={`mt-0.5 size-4 shrink-0 ${
                         isActive ? "text-cyan-live" : "text-text-muted"
                       }`}
                       aria-hidden="true"
@@ -207,7 +207,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               href="/"
               className="mt-4 flex items-center gap-2.5 px-2.5 py-2 text-xs text-text-muted transition-colors hover:text-cyan-live"
             >
-              <Compass className="h-4 w-4" aria-hidden="true" />
+              <Compass className="size-4" aria-hidden="true" />
               <span>Public Overview</span>
             </Link>
           </nav>
@@ -238,7 +238,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             }}
             className="flex w-full items-center justify-center gap-2 border border-border-strong bg-white px-3.5 py-2 text-xs font-medium text-text-muted transition-colors hover:border-red-bleed/50 hover:text-red-bleed"
           >
-            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+            <LogOut className="size-3.5" aria-hidden="true" />
             <span>Sign out</span>
           </button>
         </div>
@@ -254,12 +254,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                 aria-label="Toggle workspace menu"
                 aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="inline-flex h-9 w-9 items-center justify-center border border-border-strong bg-white text-text-primary lg:hidden"
+                className="inline-flex size-9 items-center justify-center border border-border-strong bg-white text-text-primary lg:hidden"
               >
                 {mobileMenuOpen ? (
-                  <X className="h-4 w-4" aria-hidden="true" />
+                  <X className="size-4" aria-hidden="true" />
                 ) : (
-                  <Menu className="h-4 w-4" aria-hidden="true" />
+                  <Menu className="size-4" aria-hidden="true" />
                 )}
               </button>
 
@@ -335,7 +335,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                           : "flex items-center gap-2.5 border border-border-hairline bg-surface px-3 py-2.5 text-xs text-text-primary"
                       }
                     >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      <Icon className="size-4" aria-hidden="true" />
                       <span>{item.label}</span>
                     </Link>
                   );
@@ -373,7 +373,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     }}
                     className="inline-flex items-center gap-1.5 border border-red-bleed/45 bg-red-soft px-3 py-2 text-xs font-medium text-red-bleed"
                   >
-                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    <LogOut className="size-3.5" aria-hidden="true" />
                     <span>Sign out</span>
                   </button>
                 </div>

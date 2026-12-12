@@ -135,7 +135,7 @@ export function ErcSignoffPanel() {
                     disabled={busySlot !== null}
                     className="inline-flex items-center gap-1.5 bg-cyan-live px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-50 print:hidden"
                   >
-                    <PenLine className="h-3.5 w-3.5" aria-hidden="true" />
+                    <PenLine className="size-3.5" aria-hidden="true" />
                     <span>
                       {busySlot === spec.slot
                         ? "Signing…"
@@ -169,9 +169,9 @@ export function ErcSignoffPanel() {
                   }`}
                 >
                   {digestMatches ? (
-                    <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                    <BadgeCheck className="size-3.5" aria-hidden="true" />
                   ) : (
-                    <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                    <AlertTriangle className="size-3.5" aria-hidden="true" />
                   )}
                   <span>
                     {digestMatches
@@ -223,9 +223,9 @@ export function ErcSignoffPanel() {
 
             <span className="inline-flex items-center gap-1.5 border border-border-strong bg-white px-2.5 py-1 font-mono text-[11px] text-text-primary print:border-gray-400 print:bg-transparent print:text-black">
               {state.storage === "postgres" ? (
-                <Database className="h-3.5 w-3.5 text-emerald-stable" aria-hidden="true" />
+                <Database className="size-3.5 text-emerald-stable" aria-hidden="true" />
               ) : (
-                <HardDrive className="h-3.5 w-3.5 text-cyan-live" aria-hidden="true" />
+                <HardDrive className="size-3.5 text-cyan-live" aria-hidden="true" />
               )}
               <span>
                 {state.storage === "postgres"

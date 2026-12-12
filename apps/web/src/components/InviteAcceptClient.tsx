@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type SubmitEvent } from "react";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { PasswordStrengthField } from "@/components/PasswordStrengthField";
 import { BLACKSTART_ROLES, useBlackstartRbac, type BlackstartRole } from "@/lib/rbac";
@@ -63,7 +63,7 @@ export function InviteAcceptClient({ token }: { token: string }) {
     };
   }, [token]);
 
-  async function handleAccept(event: FormEvent<HTMLFormElement>): Promise<void> {
+  async function handleAccept(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     setSubmitting(true);
     setSubmitError(null);
@@ -98,7 +98,7 @@ export function InviteAcceptClient({ token }: { token: string }) {
   return (
     <div className="glass-panel w-full max-w-md p-7 sm:p-9">
       <div className="inline-flex items-center gap-2 border border-cyan-live/35 bg-accent-soft px-3 py-1 font-mono text-[11px] text-cyan-live">
-        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+        <ShieldCheck className="size-3.5" aria-hidden="true" />
         <span>ORGANIZATION INVITATION</span>
       </div>
 
@@ -118,7 +118,7 @@ export function InviteAcceptClient({ token }: { token: string }) {
             className="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-live hover:underline"
           >
             <span>Return to Sign In</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
         </div>
       ) : invite.status !== "pending" ? (
@@ -132,7 +132,7 @@ export function InviteAcceptClient({ token }: { token: string }) {
             className="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-live hover:underline"
           >
             <span>Go to Sign In</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
         </div>
       ) : (
@@ -205,7 +205,7 @@ export function InviteAcceptClient({ token }: { token: string }) {
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
             >
               <span>{submitting ? "Activating Account..." : "Accept Invitation & Sign In"}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           </form>
         </>

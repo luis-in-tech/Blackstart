@@ -136,9 +136,9 @@ export function MacroShieldClient() {
       >
         <div className="flex items-start gap-3">
           {result.grid_alert_status === "NORMAL" ? (
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
           ) : (
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+            <AlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
           )}
           <div>
             <div className="font-mono text-xs font-semibold">
@@ -174,7 +174,7 @@ export function MacroShieldClient() {
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-5 border border-border-hairline bg-surface/90 p-5 lg:col-span-5">
           <div className="flex items-center gap-2 border-b border-border-hairline pb-3">
-            <Sliders className="h-4 w-4 text-cyan-live" aria-hidden="true" />
+            <Sliders className="size-4 text-cyan-live" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-text-primary">Macro Stress Parameters</h2>
           </div>
 
@@ -302,7 +302,7 @@ export function MacroShieldClient() {
                   P10 / P50 / P90 DU working-capital reserve trajectories (Asia/Manila horizon).
                 </p>
               </div>
-              <ShieldAlert className="h-4 w-4 text-indigo-sync" aria-hidden="true" />
+              <ShieldAlert className="size-4 text-indigo-sync" aria-hidden="true" />
             </div>
 
             <div className="h-72 w-full">

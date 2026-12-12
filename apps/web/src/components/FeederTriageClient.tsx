@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type DragEvent, type FormEvent } from "react";
+import { useEffect, useId, useState, type DragEvent, type SubmitEvent } from "react";
 import { Download, FileSpreadsheet, Lock, ShieldCheck, Upload } from "lucide-react";
 import { getCsrfHeaders } from "@/lib/csrf-client";
 import { disaggregateFeedersFallback } from "@/lib/domain-engines";
@@ -103,7 +103,7 @@ export function FeederTriageClient() {
     URL.revokeObjectURL(url);
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     if (selectedFile === null) {
       setErrorMessage("Select or drop an EC CSV sheet, or run the sample messy EC batch.");
@@ -143,7 +143,7 @@ export function FeederTriageClient() {
           onClick={handleDownloadTemplate}
           className="inline-flex items-center gap-2 border border-border-strong bg-white px-4 py-2 font-mono text-xs text-cyan-live hover:bg-surface"
         >
-          <Download className="h-3.5 w-3.5" aria-hidden="true" />
+          <Download className="size-3.5" aria-hidden="true" />
           <span>Download Sample EC CSV</span>
         </button>
       </div>
@@ -170,7 +170,7 @@ export function FeederTriageClient() {
               : "border-border-strong bg-white"
           }`}
         >
-          <Upload className="h-6 w-6 text-cyan-live" aria-hidden="true" />
+          <Upload className="size-6 text-cyan-live" aria-hidden="true" />
           <label htmlFor={fileInputId} className="mt-2 text-sm font-semibold text-text-primary">
             Drag &amp; Drop Rural EC Billing / Substation CSV (Max 10 MB)
           </label>
@@ -247,12 +247,12 @@ export function FeederTriageClient() {
               <div className="mt-1 flex items-center gap-1.5 font-mono text-sm font-semibold">
                 {analysis.tranche_gate_status === "GATE_LOCKED" ? (
                   <>
-                    <Lock className="h-4 w-4 text-amber-alert" aria-hidden="true" />
+                    <Lock className="size-4 text-amber-alert" aria-hidden="true" />
                     <span className="text-amber-alert">GATE LOCKED</span>
                   </>
                 ) : (
                   <>
-                    <ShieldCheck className="h-4 w-4 text-emerald-stable" aria-hidden="true" />
+                    <ShieldCheck className="size-4 text-emerald-stable" aria-hidden="true" />
                     <span className="text-emerald-stable">ELIGIBLE</span>
                   </>
                 )}
@@ -271,7 +271,7 @@ export function FeederTriageClient() {
           {analysis.hashed_account_previews && analysis.hashed_account_previews.length > 0 && (
             <div className="border border-emerald-stable/30 bg-emerald-stable/10 p-3">
               <div className="mb-2 flex items-center gap-2 font-mono text-[11px] text-emerald-stable">
-                <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
+                <FileSpreadsheet className="size-3.5" aria-hidden="true" />
                 <span>
                   RA 10173 LIVE PRIVACY PROOF — SHA-256 TRUNCATED ACCOUNT TOKENS (RAW PII NEVER
                   EXPOSED)

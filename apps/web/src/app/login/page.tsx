@@ -20,7 +20,7 @@ export default async function LoginPage({
           <h2 className="font-display text-3xl font-bold tracking-tight text-text-primary">
             Sign in to review portfolio stress models, feeder loss triage, and tranche gates.
           </h2>
-          <p className="text-sm leading-relaxed text-text-muted">
+          <p className="text-sm/relaxed text-text-muted">
             Sessions enforce tenant-scoped JWT claims, double-submit CSRF tokens, and server-side
             SHA-256 consumer pseudonymization.
           </p>

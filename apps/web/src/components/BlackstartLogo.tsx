@@ -9,7 +9,7 @@ export function BlackstartLogo({
   showSubtitle = true,
   subtitle = "Grid Capital Governance",
 }: BlackstartLogoProps) {
-  const iconBoxClass = size === "sm" ? "h-8 w-8" : "h-9 w-9";
+  const iconBoxClass = size === "sm" ? "size-8" : "size-9";
   const wordmarkClass =
     size === "sm"
       ? "font-display text-sm font-bold tracking-wider text-text-primary"

@@ -194,7 +194,7 @@ export default function ExecutiveEntryPage() {
               Blackstart
             </h1>
 
-            <p className="max-w-3xl text-base leading-relaxed text-slate-700">
+            <p className="max-w-3xl text-base/relaxed text-slate-700">
               Blackstart provides feeder loss disaggregation, WESM liquidity stress modeling, and
               performance-gated capital governance for Philippine distribution utilities executing
               rural electric cooperative turnarounds without risking core grid liquidity.
@@ -329,7 +329,7 @@ export default function ExecutiveEntryPage() {
                     <span>{item.title}</span>
                     <span aria-hidden="true">›</span>
                   </Link>
-                  <p className="text-sm leading-relaxed text-text-muted">{item.summary}</p>
+                  <p className="text-sm/relaxed text-text-muted">{item.summary}</p>
                 </div>
               ))}
             </div>
@@ -411,7 +411,7 @@ export default function ExecutiveEntryPage() {
                   <h3 className="font-display text-base font-semibold text-text-primary">
                     {ctrl.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text-muted">{ctrl.detail}</p>
+                  <p className="mt-2 text-sm/relaxed text-text-muted">{ctrl.detail}</p>
                 </div>
               ))}
             </div>

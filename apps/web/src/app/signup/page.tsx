@@ -9,7 +9,7 @@ export default function SignupPage() {
           <h2 className="font-display text-3xl font-bold tracking-tight text-text-primary">
             Create a workspace account for your distribution utility or cooperative team.
           </h2>
-          <p className="text-sm leading-relaxed text-text-muted">
+          <p className="text-sm/relaxed text-text-muted">
             Accounts use per-user scrypt password salts, signed HttpOnly session cookies, and
             role-scoped mutation permissions.
           </p>

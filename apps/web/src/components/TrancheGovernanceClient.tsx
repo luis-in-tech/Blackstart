@@ -89,7 +89,7 @@ export function TrancheGovernanceClient() {
             onClick={handleExportErcReport}
             className="inline-flex items-center gap-1.5 border border-cyan-live bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-accent-hover"
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <Download className="size-3.5" aria-hidden="true" />
             <span>Export ERC Audit JSON</span>
           </button>
           <button
@@ -97,7 +97,7 @@ export function TrancheGovernanceClient() {
             onClick={() => window.print()}
             className="inline-flex items-center gap-1.5 border border-border-strong bg-white px-3.5 py-2 font-mono text-xs text-text-primary hover:bg-surface"
           >
-            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+            <Printer className="size-3.5" aria-hidden="true" />
             <span>Print Summary</span>
           </button>
         </div>
@@ -235,12 +235,12 @@ export function TrancheGovernanceClient() {
                   <td data-label="Gate" className="py-2.5 pr-4 font-mono">
                     {row.gate.status === "RELEASED" ? (
                       <span className="inline-flex items-center gap-1 text-emerald-stable">
-                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ShieldCheck className="size-3.5" aria-hidden="true" />
                         RELEASED
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 text-amber-alert">
-                        <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Lock className="size-3.5" aria-hidden="true" />
                         GATE_LOCKED
                       </span>
                     )}

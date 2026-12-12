@@ -518,7 +518,7 @@ export function AntigravityGridCanvas({
             : "pointer-events-none absolute inset-0 z-0 overflow-hidden print:hidden"
         }
       >
-        <canvas ref={canvasRef} aria-hidden="true" className="block h-full w-full" />
+        <canvas ref={canvasRef} aria-hidden="true" className="block size-full" />
       </div>
       {showControls && !reducedMotion && (
         <div

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, type SubmitEvent } from "react";
 import { ArrowRight, Eye, EyeOff, KeyRound } from "lucide-react";
 import { useBlackstartRbac } from "@/lib/rbac";
 
@@ -53,7 +53,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
     }
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     await submitCredentials(email, password);
   }
@@ -130,9 +130,9 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
               className="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-live hover:underline"
             >
               {showPassword ? (
-                <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                <EyeOff className="size-3.5" aria-hidden="true" />
               ) : (
-                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                <Eye className="size-3.5" aria-hidden="true" />
               )}
               <span>{showPassword ? "Hide" : "Show"}</span>
             </button>
@@ -183,7 +183,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
           className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-accent-hover disabled:opacity-60"
         >
           <span>{submitting ? "Verifying credentials..." : "Sign in"}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="size-4" aria-hidden="true" />
         </button>
 
         <div className="grid gap-2.5 sm:grid-cols-2">
@@ -193,7 +193,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
             onClick={handleFillDemo}
             className="inline-flex min-h-10 w-full items-center justify-center gap-2 border border-border-strong bg-white px-3 py-2 font-mono text-[11px] text-text-primary transition-colors hover:bg-surface disabled:opacity-60"
           >
-            <KeyRound className="h-3.5 w-3.5 shrink-0 text-cyan-live" aria-hidden="true" />
+            <KeyRound className="size-3.5 shrink-0 text-cyan-live" aria-hidden="true" />
             <span>Fill demo credentials</span>
           </button>
 

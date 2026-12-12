@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type SubmitEvent } from "react";
 import { CheckCircle2, MapPin, RefreshCw, Wifi, WifiOff } from "lucide-react";
 import { getCsrfHeaders } from "@/lib/csrf-client";
 import { getFieldDb, type LocalFieldInspection } from "@/lib/field-db";
@@ -53,7 +53,7 @@ export function FieldPwaClient() {
     };
   }, []);
 
-  async function handleSaveInspection(event: FormEvent<HTMLFormElement>): Promise<void> {
+  async function handleSaveInspection(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     const db = getFieldDb();
     const newRecord: LocalFieldInspection = {
@@ -160,9 +160,9 @@ export function FieldPwaClient() {
             }`}
           >
             {isOnline ? (
-              <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
+              <Wifi className="size-3.5" aria-hidden="true" />
             ) : (
-              <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
+              <WifiOff className="size-3.5" aria-hidden="true" />
             )}
             <span>{isOnline ? "Connectivity: ONLINE" : "Connectivity: OFFLINE SIM"}</span>
           </button>
@@ -175,7 +175,7 @@ export function FieldPwaClient() {
             }}
             className="inline-flex items-center gap-2 bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
           >
-            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            <RefreshCw className="size-3.5" aria-hidden="true" />
             <span>Sync Queue ({pendingCount})</span>
           </button>
         </div>
@@ -321,7 +321,7 @@ export function FieldPwaClient() {
                       }`}
                     >
                       {rec.sync_status === "SYNCED" && (
-                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <CheckCircle2 className="size-3.5" aria-hidden="true" />
                       )}
                       {rec.sync_status}
                     </span>
@@ -329,7 +329,7 @@ export function FieldPwaClient() {
                   <p className="mt-1 text-xs text-text-primary">{rec.notes}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-3 font-mono text-[11px] text-text-muted">
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="h-3 w-3" aria-hidden="true" />
+                      <MapPin className="size-3" aria-hidden="true" />
                       {rec.latitude.toFixed(4)}, {rec.longitude.toFixed(4)}
                     </span>
                     <span>{rec.anomaly_category}</span>

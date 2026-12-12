@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type SubmitEvent } from "react";
 import { ArrowRight, CheckCircle2, KeyRound } from "lucide-react";
 import { PasswordStrengthField } from "@/components/PasswordStrengthField";
 import { formatManilaTimestamp } from "@/lib/ph-format";
@@ -53,7 +53,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
     };
   }, [token]);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     if (password !== confirmPassword) {
       setErrorMessage("Passwords do not match.");
@@ -84,7 +84,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
   return (
     <div className="glass-panel w-full max-w-md p-7 sm:p-9">
       <div className="inline-flex items-center gap-2 border border-cyan-live/35 bg-accent-soft px-3 py-1 font-mono text-[11px] text-cyan-live">
-        <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+        <KeyRound className="size-3.5" aria-hidden="true" />
         <span>SINGLE-USE PASSWORD RESET</span>
       </div>
 
@@ -97,7 +97,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
       ) : completed ? (
         <div className="mt-5 space-y-4">
           <div className="flex items-start gap-2.5 border border-emerald-stable/40 bg-emerald-stable/12 px-4 py-3 text-xs text-emerald-stable">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <span>Your password has been updated. You can now sign in with your new credentials.</span>
           </div>
           <Link
@@ -105,7 +105,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover"
           >
             <span>Sign In with New Password</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
       ) : meta === null || !meta.valid ? (
@@ -123,7 +123,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
             className="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-live hover:underline"
           >
             <span>Back to Sign In</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
         </div>
       ) : (
@@ -186,7 +186,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
             >
               <span>{submitting ? "Updating Password..." : "Update Password"}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           </form>
         </>
