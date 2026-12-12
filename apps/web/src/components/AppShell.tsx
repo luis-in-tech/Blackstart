@@ -14,6 +14,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   UserCheck,
+  Users,
   WifiOff,
   X,
 } from "lucide-react";
@@ -26,6 +27,7 @@ const WORKSPACE_LINKS = [
   { href: "/dashboard/feeders", label: "Feeder Triage", sub: "Isolation Forest & CSV ETL", icon: Activity },
   { href: "/dashboard/tranches", label: "Capital Tranches", sub: "Gate Locks & ROI", icon: GitBranch },
   { href: "/field", label: "Field PWA", sub: "Offline IndexedDB Sync", icon: WifiOff },
+  { href: "/dashboard/members", label: "Members", sub: "Invitations & Roles", icon: Users },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -34,7 +36,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [manilaClock, setManilaClock] = useState<string>("--:--:-- PHT");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const isPublicRoute = pathname === "/" || pathname === "/login" || pathname === "/signup";
+  const isPublicRoute =
+    pathname === "/" ||
+    pathname === "/login" ||
+    pathname === "/signup" ||
+    pathname.startsWith("/invite/") ||
+    pathname.startsWith("/reset-password/");
 
   useEffect(() => {
     const initialTimer = window.setTimeout(() => {
@@ -142,7 +149,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
 
       {/* Desktop Left Sidebar Rail */}
-      <aside className="relative z-20 hidden w-68 shrink-0 flex-col justify-between border-r border-[rgba(148,163,184,0.14)] bg-obsidian/88 p-5 backdrop-blur-xl lg:flex">
+      <aside className="relative z-20 hidden w-68 shrink-0 flex-col justify-between border-r border-[rgba(148,163,184,0.14)] bg-obsidian/88 p-5 backdrop-blur-xl lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto">
         <div className="space-y-7">
           <Link href="/" className="flex items-center gap-3 px-1">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-live/45 bg-cyan-live/12 text-cyan-live">
@@ -196,9 +203,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <div className="space-y-3 border-t border-[rgba(148,163,184,0.12)] pt-4">
           <div className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-surface/85 p-3.5">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-emerald-stable">
-              <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>VERIFIED SESSION</span>
+            <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-emerald-stable">
+              <span className="inline-flex items-center gap-2">
+                <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>VERIFIED SESSION</span>
+              </span>
+              {user?.isOrgAdmin === true && (
+                <span className="rounded border border-cyan-live/45 bg-cyan-live/12 px-1.5 py-0.5 text-[9px] font-semibold text-cyan-live">
+                  ADMIN
+                </span>
+              )}
             </div>
             <div className="mt-1.5 truncate text-xs font-semibold text-text-primary">
               {user?.fullName ?? "Executive Session"}
@@ -308,6 +322,43 @@ export function AppShell({ children }: { children: ReactNode }) {
                     </Link>
                   );
                 })}
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(148,163,184,0.14)] pt-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-text-primary">
+                    <span className="truncate">{user?.fullName ?? "Executive Session"}</span>
+                    {user?.isOrgAdmin === true && (
+                      <span className="rounded border border-cyan-live/45 bg-cyan-live/12 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-cyan-live">
+                        ADMIN
+                      </span>
+                    )}
+                  </div>
+                  <div className="truncate font-mono text-[11px] text-text-muted">
+                    {user?.email ?? "Authenticated Tenant"}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <Link
+                    href="/"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-lg border border-[rgba(148,163,184,0.18)] bg-obsidian px-3 py-2 text-xs text-text-muted hover:text-text-primary"
+                  >
+                    Overview
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      void logout();
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-red-bleed/45 bg-red-bleed/10 px-3 py-2 text-xs font-medium text-red-bleed"
+                  >
+                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
               </div>
             </nav>
           )}

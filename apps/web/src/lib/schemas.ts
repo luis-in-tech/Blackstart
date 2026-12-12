@@ -105,6 +105,15 @@ export const FieldInspectionPayloadSchema = z.object({
   captured_at: z.string(),
 });
 
+export const HardenedPasswordSchema = z
+  .string()
+  .min(10, "Password must be at least 10 characters.")
+  .max(128)
+  .regex(/[A-Z]/, "Password must include an uppercase letter.")
+  .regex(/[a-z]/, "Password must include a lowercase letter.")
+  .regex(/[0-9]/, "Password must include a number.")
+  .regex(/[^A-Za-z0-9]/, "Password must include a symbol.");
+
 export type GridAlertStatus = z.infer<typeof GridAlertStatusSchema>;
 export type FeederTelemetryInput = z.infer<typeof FeederTelemetryInputSchema>;
 export type HashedMeteringRecord = z.infer<typeof HashedMeteringRecordSchema>;

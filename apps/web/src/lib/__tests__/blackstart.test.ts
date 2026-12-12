@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { hashPassword, verifyPassword } from "@/lib/auth";
+import { AccountDeactivatedError, authenticateUser } from "@/lib/auth-store";
 import {
   calculateExcessLossBleedPhp,
   evaluateTrancheGate,
@@ -7,6 +8,15 @@ import {
   runDeterministicMacroStress,
   sanitizeCell,
 } from "@/lib/domain-engines";
+import {
+  acceptInvitationByToken,
+  consumePasswordResetToken,
+  createOrganizationInvitation,
+  createPasswordResetToken,
+  hashOneTimeToken,
+  lookupInvitationByToken,
+  updateOrganizationMember,
+} from "@/lib/members-store";
 import { DEFAULT_ORGANIZATION_ID } from "@/lib/ph-format";
 import { SAMPLE_MESSY_EC_CSV } from "@/lib/ph-grid-data";
 import { hashConsumerAccount } from "@/lib/privacy";
@@ -101,5 +111,102 @@ describe("Blackstart Domain & Security Engines", () => {
     const blocked = checkRateLimit(key, 2, 10_000, 3000);
     expect(blocked.allowed).toBe(false);
     expect(blocked.retryAfterSeconds).toBeGreaterThan(0);
+  });
+
+  it("hashes one-time invitation and reset tokens as 64-char SHA-256 hex", () => {
+    const digest = hashOneTimeToken("sample-blackstart-invite-token");
+    expect(digest).toMatch(/^[0-9a-f]{64}$/);
+    expect(digest).toBe(hashOneTimeToken("sample-blackstart-invite-token"));
+    expect(digest).not.toBe(hashOneTimeToken("other-token"));
+  });
+
+  it("manages invitations, member roles, deactivation, and single-use password resets", async () => {
+    const adminId = "8b1e3c44-91a1-4f5b-b0f4-2135a4b10001";
+    const inviteeEmail = "lineman-qa@meralco-blackstart.ph";
+
+    const created = await createOrganizationInvitation({
+      organizationId: DEFAULT_ORGANIZATION_ID,
+      invitedByUserId: adminId,
+      email: inviteeEmail,
+      role: "Field Auditor",
+    });
+    expect(created.invitation.status).toBe("pending");
+
+    const lookedUp = await lookupInvitationByToken(created.rawToken);
+    expect(lookedUp?.invitation.email).toBe(inviteeEmail);
+    expect(lookedUp?.invitation.status).toBe("pending");
+
+    const acceptedUser = await acceptInvitationByToken({
+      rawToken: created.rawToken,
+      fullName: "QA Field Lineman",
+      password: "FieldUser!2026",
+    });
+    expect(acceptedUser.email).toBe(inviteeEmail);
+    expect(acceptedUser.emailVerifiedAt).not.toBeNull();
+
+    // Duplicate invitation for active member must fail
+    await expect(
+      createOrganizationInvitation({
+        organizationId: DEFAULT_ORGANIZATION_ID,
+        invitedByUserId: adminId,
+        email: inviteeEmail,
+        role: "EC General Manager",
+      }),
+    ).rejects.toThrow(/already exists/i);
+
+    // Self-modification guard
+    await expect(
+      updateOrganizationMember({
+        organizationId: DEFAULT_ORGANIZATION_ID,
+        actorUserId: adminId,
+        targetUserId: adminId,
+        isOrgAdmin: false,
+      }),
+    ).rejects.toThrow(/Another admin must change your access/i);
+
+    // Role & admin toggle + deactivation blocks login
+    const promoted = await updateOrganizationMember({
+      organizationId: DEFAULT_ORGANIZATION_ID,
+      actorUserId: adminId,
+      targetUserId: acceptedUser.id,
+      role: "EC General Manager",
+      isOrgAdmin: true,
+    });
+    expect(promoted.role).toBe("EC General Manager");
+    expect(promoted.isOrgAdmin).toBe(true);
+
+    const deactivated = await updateOrganizationMember({
+      organizationId: DEFAULT_ORGANIZATION_ID,
+      actorUserId: adminId,
+      targetUserId: acceptedUser.id,
+      deactivated: true,
+    });
+    expect(deactivated.deactivatedAt).not.toBeNull();
+
+    await expect(authenticateUser(inviteeEmail, "FieldUser!2026")).rejects.toBeInstanceOf(
+      AccountDeactivatedError,
+    );
+
+    // Reactivate, issue reset link, consume it, and verify new password authenticates
+    await updateOrganizationMember({
+      organizationId: DEFAULT_ORGANIZATION_ID,
+      actorUserId: adminId,
+      targetUserId: acceptedUser.id,
+      deactivated: false,
+    });
+
+    const reset = await createPasswordResetToken({
+      organizationId: DEFAULT_ORGANIZATION_ID,
+      actorUserId: adminId,
+      targetUserId: acceptedUser.id,
+    });
+    await consumePasswordResetToken({
+      rawToken: reset.rawToken,
+      newPassword: "RotatedPass!2026",
+    });
+
+    expect(await authenticateUser(inviteeEmail, "FieldUser!2026")).toBeNull();
+    const reauthed = await authenticateUser(inviteeEmail, "RotatedPass!2026");
+    expect(reauthed?.email).toBe(inviteeEmail);
   });
 });

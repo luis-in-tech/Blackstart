@@ -52,6 +52,7 @@ Blackstart helps Philippine Distribution Utilities stabilize struggling rural El
 | **Feeder Triage** | `/dashboard/feeders` | Isolation Forest disaggregation separating Technical Overload from Non-Technical Pilferage, with hardened rural EC CSV ETL and ERC bleed ranking. |
 | **Capital Tranches** | `/dashboard/tranches` | Performance-gated provincial CAPEX milestones that auto-lock when billing confidence drops below `95.0%` or rolling DSL misses targets, plus ERC audit export. |
 | **Field PWA** | `/field` | Offline-first IndexedDB companion for provincial linemen to log GPS-tagged inspections in zero-signal areas and reconcile via idempotent UUID sync. |
+| **Members** | `/dashboard/members` | Organization access governance: single-use teammate invitations, role & org-admin controls, password reset links, and account deactivation. |
 
 ---
 

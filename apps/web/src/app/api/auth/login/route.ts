@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { attachSessionCookies, verifyCsrfAndOrigin } from "@/lib/auth";
-import { authenticateUser, recordSecurityAuditEvent } from "@/lib/auth-store";
+import {
+  AccountDeactivatedError,
+  authenticateUser,
+  recordSecurityAuditEvent,
+} from "@/lib/auth-store";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { signSessionToken } from "@/lib/session-token";
 
@@ -53,6 +57,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       organizationId: user.organizationId,
       organizationName: user.organizationName,
       role: user.role,
+      isOrgAdmin: user.isOrgAdmin,
     });
 
     await recordSecurityAuditEvent({
@@ -66,6 +71,9 @@ export async function POST(request: Request): Promise<NextResponse> {
     attachSessionCookies(response, token);
     return response;
   } catch (error: unknown) {
+    if (error instanceof AccountDeactivatedError) {
+      return NextResponse.json({ error: error.message }, { status: 403 });
+    }
     console.error("Login error:", error);
     return NextResponse.json(
       { error: "Authentication service error. Please try again." },

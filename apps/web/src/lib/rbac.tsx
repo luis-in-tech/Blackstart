@@ -12,6 +12,7 @@ export interface AuthenticatedUser {
   organizationId: string;
   organizationName: string;
   role: BlackstartRole;
+  isOrgAdmin: boolean;
 }
 
 export const BLACKSTART_ROLES: ReadonlyArray<{

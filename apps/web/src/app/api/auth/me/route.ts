@@ -16,6 +16,7 @@ export async function GET(): Promise<NextResponse> {
         organizationId: session.organizationId,
         organizationName: session.organizationName,
         role: session.role,
+        isOrgAdmin: session.isOrgAdmin,
       },
     },
     { status: 200 },

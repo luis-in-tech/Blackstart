@@ -18,6 +18,7 @@ export const SessionClaimsSchema = z.object({
   organizationId: z.uuid(),
   organizationName: z.string().min(1).max(120),
   role: AuthRoleSchema,
+  isOrgAdmin: z.boolean().default(false),
   iat: z.number().int(),
   exp: z.number().int(),
 });
@@ -86,7 +87,7 @@ async function importHmacKey(): Promise<CryptoKey> {
  * Sign a session payload using HMAC-SHA256 via Web Crypto API.
  */
 export async function signSessionToken(
-  claims: Omit<SessionClaims, "iat" | "exp">,
+  claims: Omit<SessionClaims, "iat" | "exp" | "isOrgAdmin"> & { isOrgAdmin?: boolean },
   ttlSeconds = SESSION_TTL_SECONDS,
 ): Promise<string> {
   const nowSec = Math.floor(Date.now() / 1000);
