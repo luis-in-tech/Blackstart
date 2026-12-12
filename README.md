@@ -19,6 +19,22 @@ Blackstart helps Philippine Distribution Utilities stabilize struggling rural El
 
 ---
 
+## System Demo
+
+![Blackstart Interactive Walkthrough](docs/media/blackstart-demo.gif)
+
+### Module Screenshots
+
+| Macro Shield (100% Pax Silica Stress) | Feeder Triage & RA 10173 ETL |
+| :---: | :---: |
+| ![Macro Shield](docs/media/macro-shield.png) | ![Feeder Triage](docs/media/feeders-triage.png) |
+
+| Capital Tranche Gate Locks | Offline-First Field Auditor PWA |
+| :---: | :---: |
+| ![Capital Tranches](docs/media/capital-tranches.png) | ![Field PWA](docs/media/field-pwa.png) |
+
+---
+
 ## Live Deployments
 
 | Service | Purpose | Live URL | Health Check |
@@ -91,3 +107,4 @@ Starts PostgreSQL 18 (auto-applies `db/migrations/`), the FastAPI analytics engi
 ## Demo Access
 
 Visit [`/login`](https://blackstart-iota.vercel.app/login) and click **Fill Demo Executive Credentials** (or **Instant Demo Sign In**) to enter the sandbox as the pre-seeded executive user (`ceo@meralco-blackstart.ph`), or provision a scoped operator role via [`/signup`](https://blackstart-iota.vercel.app/signup).
+

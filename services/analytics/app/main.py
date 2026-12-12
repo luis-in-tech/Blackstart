@@ -63,7 +63,12 @@ async def security_and_internal_auth_middleware(
 def _render_status_page() -> str:
     """Render a self-contained dark-mode status page for browser visitors."""
     console_url = html.escape(settings.web_console_url, quote=True)
-    timezone_label = html.escape(settings.tz)
+    raw_tz = settings.tz.strip()
+    timezone_label = (
+        "Asia/Manila (UTC+8)"
+        if not raw_tz or raw_tz.startswith(":") or raw_tz.upper() == "UTC"
+        else html.escape(raw_tz)
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
