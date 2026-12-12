@@ -3,8 +3,9 @@ import Link from "next/link";
 import { BlackstartLogo } from "@/components/BlackstartLogo";
 import { disaggregateFeedersFallback } from "@/lib/domain-engines";
 import {
+  ERC_CAP_CLUSTER_1_PCT,
+  ERC_CAP_CLUSTER_2_PCT,
   ERC_CAP_CLUSTER_3_PCT,
-  ERC_CAP_CLUSTER_4_PCT,
   formatPHPCompact,
   MERALCO_BENCHMARK_DSL_PCT,
   MERALCO_RETAIL_RATE_PHP_KWH,
@@ -159,15 +160,21 @@ export default function ExecutiveEntryPage() {
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-text-muted">ERC Cluster 3 cap</dt>
+                <dt className="text-text-muted">ERC Cluster 1 cap</dt>
                 <dd className="tabular-nums-mono font-semibold text-text-primary">
-                  {ERC_CAP_CLUSTER_3_PCT}%
+                  {ERC_CAP_CLUSTER_1_PCT}%
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-text-muted">ERC Cluster 4 cap</dt>
+                <dt className="text-text-muted">ERC Cluster 2 cap</dt>
                 <dd className="tabular-nums-mono font-semibold text-text-primary">
-                  {ERC_CAP_CLUSTER_4_PCT}%
+                  {ERC_CAP_CLUSTER_2_PCT}%
+                </dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-text-muted">ERC Cluster 3 cap</dt>
+                <dd className="tabular-nums-mono font-semibold text-text-primary">
+                  {ERC_CAP_CLUSTER_3_PCT}%
                 </dd>
               </div>
             </dl>
@@ -347,7 +354,7 @@ export default function ExecutiveEntryPage() {
                 </p>
               </div>
               <p className="tabular-nums-mono text-xs text-text-muted">
-                Cluster 3 cap: {ERC_CAP_CLUSTER_3_PCT}% · Cluster 4 cap: {ERC_CAP_CLUSTER_4_PCT}%
+                Cluster 1 cap: {ERC_CAP_CLUSTER_1_PCT}% · Cluster 2 cap: {ERC_CAP_CLUSTER_2_PCT}% · Cluster 3 cap: {ERC_CAP_CLUSTER_3_PCT}%
               </p>
             </div>
 

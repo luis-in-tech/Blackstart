@@ -20,6 +20,12 @@ import {
   listErcSignoffs,
 } from "@/lib/erc-signoffs-store";
 import {
+  createMacroRun,
+  listGateEvaluations,
+  listMacroRuns,
+  recordGateEvaluation,
+} from "@/lib/governance-store";
+import {
   acceptInvitationByToken,
   consumePasswordResetToken,
   createOrganizationInvitation,
@@ -28,8 +34,14 @@ import {
   lookupInvitationByToken,
   updateOrganizationMember,
 } from "@/lib/members-store";
-import { DEFAULT_ORGANIZATION_ID } from "@/lib/ph-format";
-import { SAMPLE_MESSY_EC_CSV } from "@/lib/ph-grid-data";
+import {
+  DEFAULT_ORGANIZATION_ID,
+  ERC_CAP_CLUSTER_1_PCT,
+  ERC_CAP_CLUSTER_2_PCT,
+  ERC_CAP_CLUSTER_3_PCT,
+} from "@/lib/ph-format";
+import { PARTNER_ECS, SAMPLE_MESSY_EC_CSV } from "@/lib/ph-grid-data";
+import { evaluateTranches } from "@/lib/tranche-evaluation";
 import { hashConsumerAccount } from "@/lib/privacy";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { signSessionToken, verifySessionToken } from "@/lib/session-token";
@@ -274,5 +286,90 @@ describe("Blackstart Domain & Security Engines", () => {
         ipAddress: "127.0.0.1",
       }),
     ).rejects.toBeInstanceOf(DuplicateSignoffError);
+  });
+
+  it("enforces memo-aligned ERC Cluster 1/2/3 caps and Luzon coordinates on PARTNER_ECS", () => {
+    expect(ERC_CAP_CLUSTER_1_PCT).toBe(12.0);
+    expect(ERC_CAP_CLUSTER_2_PCT).toBe(10.25);
+    expect(ERC_CAP_CLUSTER_3_PCT).toBe(8.25);
+
+    const soreco = PARTNER_ECS.find((ec) => ec.ecCode === "SORECO-II");
+    expect(soreco?.ercCluster).toBe("Cluster 2");
+    expect(soreco?.ercCapPct).toBe(ERC_CAP_CLUSTER_2_PCT);
+
+    for (const ec of PARTNER_ECS) {
+      expect(["Cluster 1", "Cluster 2", "Cluster 3"]).toContain(ec.ercCluster);
+      expect(ec.latitude).toBeGreaterThan(12.0);
+      expect(ec.latitude).toBeLessThan(17.0);
+      expect(ec.longitude).toBeGreaterThan(120.0);
+      expect(ec.longitude).toBeLessThan(125.0);
+    }
+  });
+
+  it("evaluates JV tranches consistently under live, confidence, and collection overrides", () => {
+    const live = evaluateTranches({ confidenceOverride: null, collectionOverride: null });
+    expect(live).toHaveLength(7);
+    expect(live.some((row) => row.gate.status === "RELEASED")).toBe(true);
+    expect(live.some((row) => row.gate.status === "GATE_LOCKED")).toBe(true);
+
+    const lowConfidence = evaluateTranches({ confidenceOverride: 89.5, collectionOverride: null });
+    expect(lowConfidence.every((row) => row.gate.status === "GATE_LOCKED")).toBe(true);
+
+    const lowCollection = evaluateTranches({ confidenceOverride: 97.5, collectionOverride: 91.5 });
+    expect(lowCollection.every((row) => row.gate.status === "GATE_LOCKED")).toBe(true);
+    expect(
+      lowCollection.every((row) =>
+        row.gate.reasons.some((reason) => reason.includes("Collection Efficiency")),
+      ),
+    ).toBe(true);
+  });
+
+  it("persists and lists macro stress scenario runs scoped by tenant", async () => {
+    const params = {
+      fuel_shock_pct: 24,
+      pax_silica_grid_tap_pct: 60,
+      el_nino_hydro_derating_pct: 20,
+      psa_hedging_coverage_pct: 70,
+      iterations: 1000,
+      seed: 42,
+    };
+    const simResult = runDeterministicMacroStress(params);
+
+    const created = await createMacroRun({
+      organizationId: DEFAULT_ORGANIZATION_ID,
+      label: "Q4 Stress Baseline",
+      params,
+      result: simResult,
+      createdBy: "8b1e3c44-91a1-4f5b-b0f4-2135a4b10001",
+      createdByName: "Elena Reyes-Santos",
+    });
+
+    expect(created.label).toBe("Q4 Stress Baseline");
+    expect(created.paxSilicaDrawMw).toBe(simResult.pax_silica_draw_mw);
+
+    const runs = await listMacroRuns(DEFAULT_ORGANIZATION_ID, 10);
+    expect(runs[0]?.id).toBe(created.id);
+    expect(runs[0]?.capexP50Php).toBe(simResult.capex_p50_php);
+  });
+
+  it("records grouped tranche gate evaluations and computes release/lock totals", async () => {
+    const simulated = evaluateTranches({ confidenceOverride: 97.5, collectionOverride: 91.5 });
+    const evaluation = await recordGateEvaluation({
+      organizationId: DEFAULT_ORGANIZATION_ID,
+      tranches: simulated,
+      scenario: "SIMULATED",
+      scenarioNote: "Collection floor breach test",
+      decidedBy: "8b1e3c44-91a1-4f5b-b0f4-2135a4b10001",
+      decidedByName: "Elena Reyes-Santos",
+    });
+
+    expect(evaluation.scenario).toBe("SIMULATED");
+    expect(evaluation.releasedCount).toBe(0);
+    expect(evaluation.lockedCount).toBe(simulated.length);
+    expect(evaluation.lockedPhp).toBeGreaterThan(0);
+
+    const list = await listGateEvaluations(DEFAULT_ORGANIZATION_ID, 10);
+    expect(list[0]?.evaluationId).toBe(evaluation.evaluationId);
+    expect(list[0]?.rows).toHaveLength(simulated.length);
   });
 });

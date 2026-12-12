@@ -2,9 +2,9 @@
 
 import { useId, useState } from "react";
 import { Download, Lock, Printer, ShieldCheck } from "lucide-react";
-import { evaluateTrancheGate } from "@/lib/domain-engines";
 import { formatManilaTimestamp, formatPHP, formatPHPCompact } from "@/lib/ph-format";
-import { JV_CAPITAL_TRANCHES } from "@/lib/ph-grid-data";
+import { evaluateTranches } from "@/lib/tranche-evaluation";
+import { TrancheDecisionLog } from "@/components/TrancheDecisionLog";
 
 export function TrancheGovernanceClient() {
   const headingId = useId();
@@ -14,23 +14,13 @@ export function TrancheGovernanceClient() {
   const [simulatedConfidenceOverride, setSimulatedConfidenceOverride] = useState<number | null>(
     null,
   );
+  const [simulatedCollectionOverride, setSimulatedCollectionOverride] = useState<number | null>(
+    null,
+  );
 
-  const evaluatedRows = JV_CAPITAL_TRANCHES.map((tranche) => {
-    const effectiveConfidence =
-      simulatedConfidenceOverride !== null
-        ? simulatedConfidenceOverride
-        : tranche.dataConfidenceScore;
-    const gate = evaluateTrancheGate(
-      effectiveConfidence,
-      tranche.rolling3MoDslPct,
-      tranche.targetDslPct,
-      tranche.minConfidenceScore,
-    );
-    return {
-      ...tranche,
-      effectiveConfidence,
-      gate,
-    };
+  const evaluatedRows = evaluateTranches({
+    confidenceOverride: simulatedConfidenceOverride,
+    collectionOverride: simulatedCollectionOverride,
   });
 
   const totalAnnualRecoveredPhp = evaluatedRows.reduce(
@@ -53,6 +43,7 @@ export function TrancheGovernanceClient() {
         targetDslPct: row.targetDslPct,
         rolling3MoDslPct: row.rolling3MoDslPct,
         dataConfidenceScore: row.effectiveConfidence,
+        collectionEfficiencyPct: row.effectiveCollection,
         gateStatus: row.gate.status,
         gateReasons: row.gate.reasons,
       })),
@@ -78,8 +69,8 @@ export function TrancheGovernanceClient() {
             JV Management Contract Milestones &amp; Automated Gate Locks
           </h1>
           <p className="mt-1 text-sm text-text-muted">
-            Programmatically locks provincial CAPEX disbursements when EC Data Confidence &lt; 95%
-            or 3-month rolling DSL misses contracted targets.
+            Programmatically locks provincial CAPEX disbursements when EC Data Confidence &lt; 95%,
+            Collection Efficiency &lt; 95%, or 3-month rolling DSL misses contracted targets.
           </p>
         </div>
 
@@ -182,6 +173,38 @@ export function TrancheGovernanceClient() {
               Simulate 97.5% Audit Pass
             </button>
           </div>
+
+          <div className="mt-5 border-t border-border-hairline pt-4">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-text-primary">
+              Collection Efficiency Gate Simulator
+            </h3>
+            <p className="mt-1 text-xs text-text-muted">
+              Locks capital tranches whenever cooperative billing collection drops below 95.0%.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setSimulatedCollectionOverride(null)}
+                className="border border-border-strong bg-white px-3 py-1.5 font-mono text-xs text-text-primary hover:border-cyan-live"
+              >
+                Use Live Collection Scores
+              </button>
+              <button
+                type="button"
+                onClick={() => setSimulatedCollectionOverride(91.5)}
+                className="border border-red-bleed/45 bg-red-bleed/10 px-3 py-1.5 font-mono text-xs text-red-bleed hover:bg-red-bleed/20"
+              >
+                Simulate 91.5% (Force Lock)
+              </button>
+              <button
+                type="button"
+                onClick={() => setSimulatedCollectionOverride(96.5)}
+                className="border border-emerald-stable/45 bg-emerald-stable/10 px-3 py-1.5 font-mono text-xs text-emerald-stable hover:bg-emerald-stable/20"
+              >
+                Simulate 96.5% Collection Pass
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -207,6 +230,7 @@ export function TrancheGovernanceClient() {
                 <th className="py-2.5 pr-4">ALLOCATION (PHP)</th>
                 <th className="py-2.5 pr-4">ROLLING DSL / TARGET</th>
                 <th className="py-2.5 pr-4">CONFIDENCE</th>
+                <th className="py-2.5 pr-4">COLLECTION</th>
                 <th className="py-2.5 pr-4">GATE STATUS</th>
                 <th className="py-2.5 pr-2">RULE EVALUATION</th>
               </tr>
@@ -232,6 +256,9 @@ export function TrancheGovernanceClient() {
                   <td data-label="Confidence" className="tabular-nums-mono py-2.5 pr-4">
                     {row.effectiveConfidence.toFixed(1)}%
                   </td>
+                  <td data-label="Collection" className="tabular-nums-mono py-2.5 pr-4">
+                    {row.effectiveCollection.toFixed(1)}%
+                  </td>
                   <td data-label="Gate" className="py-2.5 pr-4 font-mono">
                     {row.gate.status === "RELEASED" ? (
                       <span className="inline-flex items-center gap-1 text-emerald-stable">
@@ -256,6 +283,11 @@ export function TrancheGovernanceClient() {
           </table>
         </div>
       </div>
+
+      <TrancheDecisionLog
+        confidenceOverride={simulatedConfidenceOverride}
+        collectionOverride={simulatedCollectionOverride}
+      />
     </section>
   );
 }

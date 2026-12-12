@@ -16,6 +16,7 @@ import { getCsrfHeaders } from "@/lib/csrf-client";
 import { runDeterministicMacroStress } from "@/lib/domain-engines";
 import { formatPHPCompact } from "@/lib/ph-format";
 import { MacroStressResponseSchema, type MacroStressResponse } from "@/lib/schemas";
+import { MacroScenarioPanel } from "@/components/MacroScenarioPanel";
 
 const INITIAL_PARAMS = {
   fuel_shock_pct: 18,
@@ -365,6 +366,23 @@ export function MacroShieldClient() {
           </div>
         </div>
       </div>
+
+      <MacroScenarioPanel
+        currentParams={{
+          fuel_shock_pct: fuelShockPct,
+          pax_silica_grid_tap_pct: paxSilicaTapPct,
+          el_nino_hydro_derating_pct: hydroDeratePct,
+          psa_hedging_coverage_pct: psaHedgingPct,
+          iterations: 1000,
+          seed: 42,
+        }}
+        onLoadParams={(params) => {
+          setFuelShockPct(params.fuel_shock_pct);
+          setPaxSilicaTapPct(params.pax_silica_grid_tap_pct);
+          setHydroDeratePct(params.el_nino_hydro_derating_pct);
+          setPsaHedgingPct(params.psa_hedging_coverage_pct);
+        }}
+      />
 
       {/* Native <dialog> ILP Dispatch Advisory Modal (modern-web-guidance dialog) */}
       <dialog

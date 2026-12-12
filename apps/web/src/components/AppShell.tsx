@@ -309,7 +309,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   {currentRoleMeta.scopeSummary}
                 </span>
                 <span className="tabular-nums-mono text-[11px]">
-                  ERC BENCHMARK: 5.72% · CLUSTER 3: 8.25% · CLUSTER 4: 10.25%
+                  ERC BENCHMARK: 5.72% · ERC CAPS C1: 12% · C2: 10.25% · C3: 8.25%
                 </span>
               </div>
             </div>
