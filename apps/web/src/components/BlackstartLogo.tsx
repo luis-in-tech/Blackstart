@@ -24,33 +24,20 @@ export function BlackstartLogo({
         className={`${iconBoxClass} shrink-0`}
       >
         <rect
-          x="1"
-          y="1"
-          width="30"
-          height="30"
-          fill="#1B2A38"
-          stroke="#39424E"
+          x="0.5"
+          y="0.5"
+          width="31"
+          height="31"
+          className="fill-panel stroke-border-strong"
           strokeWidth="1"
         />
         <path
-          d="M9 7.5V24.5"
-          stroke="#FFFFFF"
-          strokeWidth="2.6"
-          strokeLinecap="square"
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M6 5H21.5L25 8.5V13.5L22.5 15.5L26 18.5V23.5L22.5 27H6V5ZM11.5 9.5V13.2H19.5V9.5H11.5ZM11.5 18V22.5H20.5V18H11.5Z"
+          className="fill-text-primary"
         />
-        <path
-          d="M11.5 8.5H18L20.5 10.75V13.75L18 15.5H11.5"
-          stroke="#0095DA"
-          strokeWidth="2.3"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M11.5 15.5H19L22 18V21.5L19 23.5H11.5"
-          stroke="#0095DA"
-          strokeWidth="2.3"
-          strokeLinejoin="round"
-        />
-        <circle cx="23.5" cy="8.5" r="2.2" fill="#F2A900" />
+        <rect x="24" y="5" width="2.5" height="6" className="fill-cyan-live" />
       </svg>
 
       <span className="flex flex-col leading-tight">
