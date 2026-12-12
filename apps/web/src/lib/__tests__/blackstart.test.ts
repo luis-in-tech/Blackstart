@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { hashPassword, verifyPassword } from "@/lib/auth";
 import { AccountDeactivatedError, authenticateUser } from "@/lib/auth-store";
@@ -8,6 +9,16 @@ import {
   runDeterministicMacroStress,
   sanitizeCell,
 } from "@/lib/domain-engines";
+import {
+  buildErcReport,
+  canonicalErcReportFigures,
+  currentManilaReportPeriod,
+} from "@/lib/erc-report";
+import {
+  createErcSignoff,
+  DuplicateSignoffError,
+  listErcSignoffs,
+} from "@/lib/erc-signoffs-store";
 import {
   acceptInvitationByToken,
   consumePasswordResetToken,
@@ -208,5 +219,60 @@ describe("Blackstart Domain & Security Engines", () => {
     expect(await authenticateUser(inviteeEmail, "FieldUser!2026")).toBeNull();
     const reauthed = await authenticateUser(inviteeEmail, "RotatedPass!2026");
     expect(reauthed?.email).toBe(inviteeEmail);
+  });
+
+  it("builds deterministic ERC segregation report, enforces collection gate, and produces stable canonical figures", () => {
+    const report = buildErcReport();
+    expect(report.rows).toHaveLength(3);
+    expect(report.topFeeders).toHaveLength(10);
+    expect(report.tranches).toHaveLength(7);
+    expect(report.portfolioDsl).toBeGreaterThan(14);
+    expect(report.lockedAllocation).toBeGreaterThan(0);
+
+    expect(canonicalErcReportFigures("2026-12")).toBe(canonicalErcReportFigures("2026-12"));
+    expect(currentManilaReportPeriod(new Date("2026-12-12T03:00:00Z"))).toBe("2026-12");
+
+    const collectionGate = evaluateTrancheGate(97.0, 11.0, 12.0, 95.0, {
+      collectionEfficiencyPct: 91.0,
+      minCollectionEfficiencyPct: 95.0,
+    });
+    expect(collectionGate.status).toBe("GATE_LOCKED");
+    expect(collectionGate.reasons.some((reason) => reason.includes("Collection Efficiency"))).toBe(true);
+  });
+
+  it("records append-only ERC sign-offs and rejects duplicate slot signatures per period", async () => {
+    const digest = createHash("sha256")
+      .update(canonicalErcReportFigures("2026-12"), "utf8")
+      .digest("hex");
+    expect(digest).toMatch(/^[0-9a-f]{64}$/);
+
+    const created = await createErcSignoff({
+      organizationId: DEFAULT_ORGANIZATION_ID,
+      reportPeriod: "2026-12",
+      slot: "PREPARED",
+      signerUserId: "8b1e3c44-91a1-4f5b-b0f4-2135a4b10002",
+      signerName: "Marco Villanueva",
+      signerRole: "Field Auditor",
+      reportDigest: digest,
+      ipAddress: "127.0.0.1",
+    });
+    expect(created.slot).toBe("PREPARED");
+
+    const listed = await listErcSignoffs(DEFAULT_ORGANIZATION_ID, "2026-12");
+    expect(listed).toHaveLength(1);
+    expect(listed[0]?.reportDigest).toBe(digest);
+
+    await expect(
+      createErcSignoff({
+        organizationId: DEFAULT_ORGANIZATION_ID,
+        reportPeriod: "2026-12",
+        slot: "PREPARED",
+        signerUserId: "8b1e3c44-91a1-4f5b-b0f4-2135a4b10002",
+        signerName: "Marco Villanueva",
+        signerRole: "Field Auditor",
+        reportDigest: digest,
+        ipAddress: "127.0.0.1",
+      }),
+    ).rejects.toBeInstanceOf(DuplicateSignoffError);
   });
 });

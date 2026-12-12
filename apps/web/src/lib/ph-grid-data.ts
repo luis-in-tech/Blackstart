@@ -23,6 +23,8 @@ export interface CapitalTrancheMilestone {
   rolling3MoDslPct: number;
   dataConfidenceScore: number;
   minConfidenceScore: number;
+  collectionEfficiencyPct: number;
+  minCollectionEfficiencyPct: number;
   annualRecoverablePhp: number;
 }
 
@@ -112,6 +114,8 @@ export const JV_CAPITAL_TRANCHES: ReadonlyArray<CapitalTrancheMilestone> = [
     rolling3MoDslPct: 18.6,
     dataConfidenceScore: 91.4,
     minConfidenceScore: 95.0,
+    collectionEfficiencyPct: 88.7,
+    minCollectionEfficiencyPct: 95.0,
     annualRecoverablePhp: 148_500_000,
   },
   {
@@ -125,6 +129,8 @@ export const JV_CAPITAL_TRANCHES: ReadonlyArray<CapitalTrancheMilestone> = [
     rolling3MoDslPct: 18.6,
     dataConfidenceScore: 91.4,
     minConfidenceScore: 95.0,
+    collectionEfficiencyPct: 88.7,
+    minCollectionEfficiencyPct: 95.0,
     annualRecoverablePhp: 312_000_000,
   },
   {
@@ -138,6 +144,8 @@ export const JV_CAPITAL_TRANCHES: ReadonlyArray<CapitalTrancheMilestone> = [
     rolling3MoDslPct: 18.6,
     dataConfidenceScore: 91.4,
     minConfidenceScore: 95.0,
+    collectionEfficiencyPct: 88.7,
+    minCollectionEfficiencyPct: 95.0,
     annualRecoverablePhp: 445_000_000,
   },
   {
@@ -151,6 +159,8 @@ export const JV_CAPITAL_TRANCHES: ReadonlyArray<CapitalTrancheMilestone> = [
     rolling3MoDslPct: 16.1,
     dataConfidenceScore: 96.8,
     minConfidenceScore: 95.0,
+    collectionEfficiencyPct: 96.2,
+    minCollectionEfficiencyPct: 95.0,
     annualRecoverablePhp: 134_200_000,
   },
   {
@@ -164,6 +174,8 @@ export const JV_CAPITAL_TRANCHES: ReadonlyArray<CapitalTrancheMilestone> = [
     rolling3MoDslPct: 16.1,
     dataConfidenceScore: 96.8,
     minConfidenceScore: 95.0,
+    collectionEfficiencyPct: 96.2,
+    minCollectionEfficiencyPct: 95.0,
     annualRecoverablePhp: 288_400_000,
   },
   {
@@ -177,6 +189,8 @@ export const JV_CAPITAL_TRANCHES: ReadonlyArray<CapitalTrancheMilestone> = [
     rolling3MoDslPct: 13.9,
     dataConfidenceScore: 97.9,
     minConfidenceScore: 95.0,
+    collectionEfficiencyPct: 97.4,
+    minCollectionEfficiencyPct: 95.0,
     annualRecoverablePhp: 118_900_000,
   },
   {
@@ -190,6 +204,8 @@ export const JV_CAPITAL_TRANCHES: ReadonlyArray<CapitalTrancheMilestone> = [
     rolling3MoDslPct: 13.9,
     dataConfidenceScore: 97.9,
     minConfidenceScore: 95.0,
+    collectionEfficiencyPct: 97.4,
+    minCollectionEfficiencyPct: 95.0,
     annualRecoverablePhp: 256_000_000,
   },
 ];

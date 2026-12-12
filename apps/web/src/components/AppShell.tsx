@@ -7,6 +7,7 @@ import {
   Activity,
   ArrowRight,
   Compass,
+  FileCheck2,
   GitBranch,
   Layers,
   LogOut,
@@ -26,6 +27,7 @@ const WORKSPACE_LINKS = [
   { href: "/dashboard/macro-shield", label: "Macro Shield", sub: "Pax Silica & Monte Carlo", icon: ShieldAlert },
   { href: "/dashboard/feeders", label: "Feeder Triage", sub: "Isolation Forest & CSV ETL", icon: Activity },
   { href: "/dashboard/tranches", label: "Capital Tranches", sub: "Gate Locks & ROI", icon: GitBranch },
+  { href: "/dashboard/erc-report", label: "ERC Report", sub: "Loss Segregation & Sign-Off", icon: FileCheck2 },
   { href: "/field", label: "Field PWA", sub: "Offline IndexedDB Sync", icon: WifiOff },
   { href: "/dashboard/members", label: "Members", sub: "Invitations & Roles", icon: Users },
 ] as const;
@@ -144,12 +146,12 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative flex min-h-screen bg-obsidian text-text-primary">
-      <div className="fixed inset-0 z-0 opacity-45">
+      <div className="fixed inset-0 z-0 opacity-45 print:hidden">
         <AntigravityGridCanvas mode="backdrop" showControls={false} />
       </div>
 
       {/* Desktop Left Sidebar Rail */}
-      <aside className="relative z-20 hidden w-68 shrink-0 flex-col justify-between border-r border-[rgba(148,163,184,0.14)] bg-obsidian/88 p-5 backdrop-blur-xl lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto">
+      <aside className="relative z-20 hidden w-68 shrink-0 flex-col justify-between border-r border-[rgba(148,163,184,0.14)] bg-obsidian/88 p-5 backdrop-blur-xl lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto print:hidden lg:print:hidden">
         <div className="space-y-7">
           <Link href="/" className="flex items-center gap-3 px-1">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-live/45 bg-cyan-live/12 text-cyan-live">
@@ -237,7 +239,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Main Workspace Area */}
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 border-b border-[rgba(148,163,184,0.12)] bg-obsidian/80 backdrop-blur-xl">
+        <header className="sticky top-0 z-20 border-b border-[rgba(148,163,184,0.12)] bg-obsidian/80 backdrop-blur-xl print:hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 lg:px-10">
             <div className="flex items-center gap-3">
               <button
@@ -364,7 +366,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           )}
         </header>
 
-        <div className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
+        <div className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 lg:px-10 lg:py-10 print:max-w-none print:p-0">
           {children}
         </div>
       </div>

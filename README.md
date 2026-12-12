@@ -51,6 +51,7 @@ Blackstart helps Philippine Distribution Utilities stabilize struggling rural El
 | **Macro Shield** | `/dashboard/macro-shield` | 1,000-path Monte Carlo simulation for LNG/coal shocks, El Niño hydro derating, and 3 GW Pax Silica Luzon grid draws, plus ILP dispatch advisories. |
 | **Feeder Triage** | `/dashboard/feeders` | Isolation Forest disaggregation separating Technical Overload from Non-Technical Pilferage, with hardened rural EC CSV ETL and ERC bleed ranking. |
 | **Capital Tranches** | `/dashboard/tranches` | Performance-gated provincial CAPEX milestones that auto-lock when billing confidence drops below `95.0%` or rolling DSL misses targets, plus ERC audit export. |
+| **ERC Report** | `/dashboard/erc-report` | Technical vs. non-technical loss segregation filing, PDF print export, and append-only SHA-256 executive sign-offs. |
 | **Field PWA** | `/field` | Offline-first IndexedDB companion for provincial linemen to log GPS-tagged inspections in zero-signal areas and reconcile via idempotent UUID sync. |
 | **Members** | `/dashboard/members` | Organization access governance: single-use teammate invitations, role & org-admin controls, password reset links, and account deactivation. |
 

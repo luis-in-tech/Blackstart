@@ -150,3 +150,27 @@ dialog::backdrop {
     margin-inline-end: 0.35rem;
   }
 }
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  .glass-panel,
+  .glass-card {
+    background: transparent;
+    border-color: #94a3b8;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .table-region {
+    overflow: visible;
+    container-type: normal;
+  }
+}
