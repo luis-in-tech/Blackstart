@@ -12,8 +12,8 @@ export function BlackstartLogo({
   const iconBoxClass = size === "sm" ? "h-8 w-8" : "h-9 w-9";
   const wordmarkClass =
     size === "sm"
-      ? "text-xs font-semibold tracking-[0.14em] text-text-primary"
-      : "text-sm font-semibold tracking-[0.14em] text-text-primary";
+      ? "font-display text-sm font-bold tracking-[0.06em] text-[#182026]"
+      : "font-display text-base font-bold tracking-[0.06em] text-[#182026]";
 
   return (
     <span className="inline-flex items-center gap-3">
@@ -23,41 +23,32 @@ export function BlackstartLogo({
         aria-hidden="true"
         className={`${iconBoxClass} shrink-0`}
       >
-        <rect
-          x="1"
-          y="1"
-          width="30"
-          height="30"
-          rx="7"
-          fill="#0B1220"
-          stroke="#1E293B"
-          strokeWidth="1.5"
-        />
+        <rect x="1" y="1" width="30" height="30" rx="4" fill="#1B2A38" />
         <path
           d="M9 7.5V24.5"
-          stroke="#F1F5F9"
-          strokeWidth="2.5"
+          stroke="#FFFFFF"
+          strokeWidth="2.6"
           strokeLinecap="square"
         />
         <path
           d="M11.5 8.5H18L20.5 10.75V13.75L18 15.5H11.5"
-          stroke="#22D3EE"
-          strokeWidth="2.2"
+          stroke="#0095DA"
+          strokeWidth="2.3"
           strokeLinejoin="round"
         />
         <path
           d="M11.5 15.5H19L22 18V21.5L19 23.5H11.5"
-          stroke="#22D3EE"
-          strokeWidth="2.2"
+          stroke="#0095DA"
+          strokeWidth="2.3"
           strokeLinejoin="round"
         />
-        <circle cx="23.5" cy="8.5" r="2.1" fill="#10B981" />
+        <circle cx="23.5" cy="8.5" r="2.2" fill="#F2A900" />
       </svg>
 
       <span className="flex flex-col leading-tight">
         <span className={wordmarkClass}>BLACKSTART</span>
         {showSubtitle && (
-          <span className="mt-0.5 text-[11px] font-normal text-text-muted">{subtitle}</span>
+          <span className="mt-0.5 text-xs font-normal text-[#52606D]">{subtitle}</span>
         )}
       </span>
     </span>

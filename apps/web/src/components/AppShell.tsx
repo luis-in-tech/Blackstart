@@ -29,6 +29,14 @@ const WORKSPACE_LINKS = [
   { href: "/dashboard/members", label: "Members", sub: "Invitations & Roles", icon: Users },
 ] as const;
 
+const PROGRAM_NAV_LINKS = [
+  { href: "/", label: "Overview", exact: true },
+  { href: "/#architecture", label: "Workflows", exact: false },
+  { href: "/#ec-portfolio", label: "Portfolio", exact: false },
+  { href: "/#security", label: "Controls", exact: false },
+  { href: "/dashboard/erc-report", label: "ERC Filing", exact: true },
+] as const;
+
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { user, activeRole, setActiveRole, logout } = useBlackstartRbac();
@@ -57,62 +65,82 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   if (isPublicRoute) {
     return (
-      <div className="relative min-h-screen bg-obsidian text-text-primary">
-        <header className="sticky top-0 z-30 border-b border-[rgba(148,163,184,0.12)] bg-obsidian/92 backdrop-blur-md">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-            <Link href="/" className="inline-flex items-center">
-              <BlackstartLogo size="md" />
-            </Link>
+      <div className="min-h-screen bg-obsidian text-text-primary">
+        <header className="print:hidden">
+          {/* Tier 1: White Institutional Brand Bar */}
+          <div className="border-b border-[#D5DCE3] bg-white">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+              <Link href="/" className="inline-flex items-center">
+                <BlackstartLogo size="md" />
+              </Link>
 
-            <nav aria-label="Public navigation" className="hidden items-center gap-7 text-sm md:flex">
-              <Link href="/#architecture" className="text-text-muted transition-colors hover:text-text-primary">
-                Workflows
-              </Link>
-              <Link href="/#ec-portfolio" className="text-text-muted transition-colors hover:text-text-primary">
-                Portfolio
-              </Link>
-              <Link href="/#security" className="text-text-muted transition-colors hover:text-text-primary">
-                Controls
-              </Link>
-            </nav>
+              <div className="flex items-center gap-2.5">
+                {user !== null ? (
+                  <>
+                    <Link
+                      href="/dashboard/macro-shield"
+                      className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#006CA8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#00588A]"
+                    >
+                      <span>Open console</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void logout();
+                      }}
+                      className="rounded-[3px] border border-[#BFC8D1] bg-white px-3.5 py-2 text-xs font-medium text-[#52606D] transition-colors hover:bg-[#F4F5F3] hover:text-[#182026]"
+                    >
+                      Sign out
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      href="/login"
+                      className="rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-xs font-semibold text-[#182026] transition-colors hover:bg-[#F4F5F3]"
+                    >
+                      Sign in
+                    </Link>
+                    <Link
+                      href="/signup"
+                      className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#006CA8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#00588A]"
+                    >
+                      <span>Create account</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
 
-            <div className="flex items-center gap-2.5">
-              {user !== null ? (
-                <>
-                  <Link
-                    href="/dashboard/macro-shield"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-live px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-cyan-live/90"
-                  >
-                    <span>Open console</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void logout();
-                    }}
-                    className="rounded-lg border border-[rgba(148,163,184,0.22)] bg-surface px-3 py-2 text-xs font-medium text-text-muted hover:text-text-primary"
-                  >
-                    Sign out
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className="rounded-lg border border-[rgba(148,163,184,0.22)] bg-surface px-4 py-2 text-xs font-semibold text-text-primary transition-colors hover:border-cyan-live/45"
-                  >
-                    Sign in
-                  </Link>
-                  <Link
-                    href="/signup"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-live px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-cyan-live/90"
-                  >
-                    <span>Create account</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </>
-              )}
+          {/* Tier 2: Warm Stone Program Band */}
+          <div className="border-b border-[#D5DCE3] bg-[#ECEEEB]">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 sm:px-8">
+              <span className="py-2.5 font-display text-lg font-semibold tracking-tight text-[#2B3640]">
+                Grid Capital Governance
+              </span>
+
+              <nav aria-label="Program navigation" className="flex flex-wrap items-center">
+                {PROGRAM_NAV_LINKS.map((item) => {
+                  const isActive = item.exact && pathname === item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className={
+                        isActive
+                          ? "bg-[#5B6770] px-4 py-3 text-sm font-medium text-white"
+                          : "px-4 py-3 text-sm font-medium text-[#2B3640] transition-colors hover:bg-[#DFE3E7]"
+                      }
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
             </div>
           </div>
         </header>
@@ -123,70 +151,77 @@ export function AppShell({ children }: { children: ReactNode }) {
   }
 
   const currentRoleMeta = BLACKSTART_ROLES.find((item) => item.role === activeRole);
+  const activeWorkspaceItem = WORKSPACE_LINKS.find((item) => pathname.startsWith(item.href));
 
   return (
-    <div className="relative flex min-h-screen bg-obsidian text-text-primary">
+    <div className="flex min-h-screen bg-white text-text-primary">
       {/* Desktop Left Sidebar Rail */}
-      <aside className="relative z-20 hidden w-68 shrink-0 flex-col justify-between border-r border-[rgba(148,163,184,0.14)] bg-obsidian p-5 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto print:hidden lg:print:hidden">
-        <div className="space-y-7">
+      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-[#D5DCE3] bg-white p-5 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto print:hidden lg:print:hidden">
+        <div className="space-y-6">
           <Link href="/" className="inline-flex items-center px-1">
             <BlackstartLogo size="sm" subtitle="Governance Console" />
           </Link>
 
-          <nav aria-label="Workspace modules" className="space-y-1.5">
-            <div className="px-2 pb-1 font-mono text-[10px] tracking-widest text-text-muted">
+          <nav aria-label="Workspace modules">
+            <div className="px-1 pb-2 font-mono text-[10px] tracking-widest text-[#52606D]">
               MODULES
             </div>
-            {WORKSPACE_LINKS.map((item) => {
-              const Icon = item.icon;
-              const isActive = pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={
-                    isActive
-                      ? "flex items-start gap-3 rounded-xl border border-cyan-live/40 bg-cyan-live/12 px-3.5 py-3 text-text-primary"
-                      : "flex items-start gap-3 rounded-xl border border-transparent px-3.5 py-3 text-text-muted transition-colors hover:border-[rgba(148,163,184,0.14)] hover:bg-surface/80 hover:text-text-primary"
-                  }
-                >
-                  <Icon
-                    className={`mt-0.5 h-4 w-4 shrink-0 ${isActive ? "text-cyan-live" : "text-text-muted"}`}
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <div className="text-xs font-semibold">{item.label}</div>
-                    <div className="mt-0.5 text-[11px] text-text-muted">{item.sub}</div>
-                  </div>
-                </Link>
-              );
-            })}
+            <div className="divide-y divide-[#E6EBF0] border-t border-b border-[#E6EBF0]">
+              {WORKSPACE_LINKS.map((item) => {
+                const Icon = item.icon;
+                const isActive = pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={
+                      isActive
+                        ? "flex items-start gap-3 border-l-[3px] border-l-[#006CA8] bg-[#EAF4FB] px-3 py-3 text-[#00588A]"
+                        : "flex items-start gap-3 border-l-[3px] border-l-transparent px-3 py-3 text-[#182026] transition-colors hover:bg-[#F4F5F3] hover:text-[#006CA8]"
+                    }
+                  >
+                    <Icon
+                      className={`mt-0.5 h-4 w-4 shrink-0 ${
+                        isActive ? "text-[#006CA8]" : "text-[#52606D]"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <div className={`text-xs ${isActive ? "font-semibold" : "font-medium"}`}>
+                        {item.label}
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-[#52606D]">{item.sub}</div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
 
             <Link
               href="/"
-              className="mt-4 flex items-center gap-3 rounded-xl border border-transparent px-3.5 py-2.5 text-xs text-text-muted transition-colors hover:border-[rgba(148,163,184,0.14)] hover:text-text-primary"
+              className="mt-4 flex items-center gap-2.5 px-2.5 py-2 text-xs text-[#52606D] transition-colors hover:text-[#006CA8]"
             >
               <Compass className="h-4 w-4" aria-hidden="true" />
-              <span>Public Executive Overview</span>
+              <span>Public Overview</span>
             </Link>
           </nav>
         </div>
 
-        <div className="space-y-3 border-t border-[rgba(148,163,184,0.12)] pt-4">
-          <div className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-surface/85 p-3.5">
-            <div className="flex items-center justify-between gap-2 text-[11px] text-text-muted">
+        <div className="space-y-2.5 border-t border-[#D5DCE3] pt-4">
+          <div className="rounded-[3px] border border-[#D5DCE3] bg-[#F4F5F3] p-3">
+            <div className="flex items-center justify-between gap-2 text-[11px] text-[#52606D]">
               <span>Signed in</span>
               {user?.isOrgAdmin === true && (
-                <span className="rounded border border-cyan-live/35 bg-cyan-live/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-live">
+                <span className="rounded-[2px] border border-[#006CA8]/35 bg-[#EAF4FB] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#00588A]">
                   Admin
                 </span>
               )}
             </div>
-            <div className="mt-1.5 truncate text-xs font-semibold text-text-primary">
+            <div className="mt-1 truncate text-xs font-semibold text-[#182026]">
               {user?.fullName ?? "Executive Session"}
             </div>
-            <div className="truncate font-mono text-[11px] text-text-muted">
+            <div className="truncate font-mono text-[11px] text-[#52606D]">
               {user?.email ?? "Authenticated Tenant"}
             </div>
           </div>
@@ -196,25 +231,25 @@ export function AppShell({ children }: { children: ReactNode }) {
             onClick={() => {
               void logout();
             }}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[rgba(148,163,184,0.18)] bg-surface px-3.5 py-2.5 text-xs font-medium text-text-muted transition-colors hover:border-red-bleed/45 hover:text-red-bleed"
+            className="flex w-full items-center justify-center gap-2 rounded-[3px] border border-[#BFC8D1] bg-white px-3.5 py-2 text-xs font-medium text-[#52606D] transition-colors hover:border-[#C4322B]/50 hover:text-[#C4322B]"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Sign Out</span>
+            <span>Sign out</span>
           </button>
         </div>
       </aside>
 
       {/* Main Workspace Area */}
-      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 border-b border-[rgba(148,163,184,0.12)] bg-obsidian/80 backdrop-blur-xl print:hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 lg:px-10">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-20 border-b border-[#D5DCE3] bg-[#F4F5F3] print:hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 lg:px-10">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 aria-label="Toggle workspace menu"
                 aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(148,163,184,0.2)] bg-surface text-text-primary lg:hidden"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#BFC8D1] bg-white text-[#182026] lg:hidden"
               >
                 {mobileMenuOpen ? (
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -223,7 +258,21 @@ export function AppShell({ children }: { children: ReactNode }) {
                 )}
               </button>
 
-              <span className="tabular-nums-mono text-xs text-text-muted">
+              <nav aria-label="Breadcrumb" className="hidden items-center gap-1.5 text-xs text-[#52606D] md:flex">
+                <Link href="/" className="text-[#006CA8] hover:underline">
+                  Home
+                </Link>
+                <span aria-hidden="true">»</span>
+                <span>Console</span>
+                {activeWorkspaceItem !== undefined && (
+                  <>
+                    <span aria-hidden="true">»</span>
+                    <span className="font-medium text-[#182026]">{activeWorkspaceItem.label}</span>
+                  </>
+                )}
+              </nav>
+
+              <span className="tabular-nums-mono text-xs text-[#52606D]">
                 {manilaClock}
               </span>
             </div>
@@ -236,7 +285,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 id="rbac-role-select"
                 value={activeRole}
                 onChange={(event) => setActiveRole(event.target.value as BlackstartRole)}
-                className="rounded-lg border border-[rgba(148,163,184,0.22)] bg-surface px-3 py-1.5 font-mono text-xs text-text-primary"
+                className="rounded-[3px] border border-[#BFC8D1] bg-white px-3 py-1.5 font-mono text-xs text-[#182026]"
               >
                 {BLACKSTART_ROLES.map((entry) => (
                   <option key={entry.role} value={entry.role}>
@@ -248,10 +297,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           {currentRoleMeta !== undefined && (
-            <div className="border-t border-[rgba(148,163,184,0.08)] bg-surface/65 px-5 py-1.5 text-xs text-text-muted lg:px-10">
+            <div className="border-t border-[#E6EBF0] bg-white px-5 py-1.5 text-xs text-[#52606D] lg:px-10">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span>
-                  <strong className="font-mono text-cyan-live">{currentRoleMeta.badge}</strong> —{" "}
+                  <strong className="font-mono text-[#006CA8]">{currentRoleMeta.badge}</strong> —{" "}
                   {currentRoleMeta.scopeSummary}
                 </span>
                 <span className="tabular-nums-mono text-[11px]">
@@ -264,7 +313,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {mobileMenuOpen && (
             <nav
               aria-label="Mobile workspace navigation"
-              className="border-t border-[rgba(148,163,184,0.14)] bg-surface p-4 lg:hidden"
+              className="border-t border-[#D5DCE3] bg-white p-4 lg:hidden"
             >
               <div className="grid gap-2 sm:grid-cols-2">
                 {WORKSPACE_LINKS.map((item) => {
@@ -277,8 +326,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                       onClick={() => setMobileMenuOpen(false)}
                       className={
                         isActive
-                          ? "flex items-center gap-2.5 rounded-lg border border-cyan-live/45 bg-cyan-live/15 px-3 py-2.5 text-xs font-semibold text-cyan-live"
-                          : "flex items-center gap-2.5 rounded-lg border border-[rgba(148,163,184,0.14)] bg-obsidian px-3 py-2.5 text-xs text-text-primary"
+                          ? "flex items-center gap-2.5 rounded-[3px] border border-[#006CA8] bg-[#EAF4FB] px-3 py-2.5 text-xs font-semibold text-[#00588A]"
+                          : "flex items-center gap-2.5 rounded-[3px] border border-[#D5DCE3] bg-[#F4F5F3] px-3 py-2.5 text-xs text-[#182026]"
                       }
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
@@ -288,17 +337,17 @@ export function AppShell({ children }: { children: ReactNode }) {
                 })}
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(148,163,184,0.14)] pt-3">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#D5DCE3] pt-3">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-text-primary">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#182026]">
                     <span className="truncate">{user?.fullName ?? "Executive Session"}</span>
                     {user?.isOrgAdmin === true && (
-                      <span className="rounded border border-cyan-live/45 bg-cyan-live/12 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-cyan-live">
-                        ADMIN
+                      <span className="rounded-[2px] border border-[#006CA8]/35 bg-[#EAF4FB] px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#00588A]">
+                        Admin
                       </span>
                     )}
                   </div>
-                  <div className="truncate font-mono text-[11px] text-text-muted">
+                  <div className="truncate font-mono text-[11px] text-[#52606D]">
                     {user?.email ?? "Authenticated Tenant"}
                   </div>
                 </div>
@@ -307,7 +356,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <Link
                     href="/"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-lg border border-[rgba(148,163,184,0.18)] bg-obsidian px-3 py-2 text-xs text-text-muted hover:text-text-primary"
+                    className="rounded-[3px] border border-[#BFC8D1] bg-white px-3 py-2 text-xs text-[#52606D] hover:text-[#182026]"
                   >
                     Overview
                   </Link>
@@ -317,10 +366,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                       setMobileMenuOpen(false);
                       void logout();
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-red-bleed/45 bg-red-bleed/10 px-3 py-2 text-xs font-medium text-red-bleed"
+                    className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#C4322B]/45 bg-[#FDF2F2] px-3 py-2 text-xs font-medium text-[#C4322B]"
                   >
                     <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Sign Out</span>
+                    <span>Sign out</span>
                   </button>
                 </div>
               </div>

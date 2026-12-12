@@ -82,13 +82,13 @@ export function ResetPasswordClient({ token }: { token: string }) {
   }
 
   return (
-    <div className="glass-panel w-full max-w-md rounded-2xl p-7 sm:p-9">
-      <div className="inline-flex items-center gap-2 rounded-full border border-cyan-live/35 bg-cyan-live/10 px-3 py-1 font-mono text-[11px] text-cyan-live">
+    <div className="glass-panel w-full max-w-md rounded-[3px] p-7 sm:p-9">
+      <div className="inline-flex items-center gap-2 rounded-[3px] border border-cyan-live/35 bg-[#EAF4FB] px-3 py-1 font-mono text-[11px] text-cyan-live">
         <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
         <span>SINGLE-USE PASSWORD RESET</span>
       </div>
 
-      <h1 id={headingId} className="mt-4 text-2xl font-bold tracking-tight text-text-primary">
+      <h1 id={headingId} className="mt-4 font-display text-2xl font-bold tracking-tight text-text-primary">
         Set New Password
       </h1>
 
@@ -102,7 +102,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
           </div>
           <Link
             href="/login"
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian hover:bg-cyan-live/90"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[3px] bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#00588A]"
           >
             <span>Sign In with New Password</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -168,13 +168,13 @@ export function ResetPasswordClient({ token }: { token: string }) {
                   setConfirmPassword(e.target.value);
                   if (errorMessage !== null) setErrorMessage(null);
                 }}
-                className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/50"
+                className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-[#006CA8]"
               />
             </div>
 
             <div role="status" aria-live="polite">
               {errorMessage !== null && (
-                <div className="rounded-xl border border-red-bleed/50 bg-red-bleed/12 px-4 py-2.5 text-xs text-red-bleed">
+                <div className="rounded-[3px] border border-red-bleed/50 bg-red-bleed/10 px-4 py-2.5 text-xs text-red-bleed">
                   {errorMessage}
                 </div>
               )}
@@ -183,7 +183,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-cyan-live px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-live/90 disabled:opacity-60"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[3px] bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00588A] disabled:opacity-60"
             >
               <span>{submitting ? "Updating Password..." : "Update Password"}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -194,3 +194,4 @@ export function ResetPasswordClient({ token }: { token: string }) {
     </div>
   );
 }
+

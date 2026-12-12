@@ -90,7 +90,7 @@ export function PasswordStrengthField({
         aria-describedby={helpId}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/50"
+        className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-[#006CA8]"
       />
 
       <div className="flex items-center justify-between gap-3 pt-1">
@@ -103,7 +103,7 @@ export function PasswordStrengthField({
                   ? strength.score >= 4
                     ? "bg-emerald-stable"
                     : "bg-cyan-live"
-                  : "bg-[rgba(148,163,184,0.18)]"
+                  : "bg-[#E2E8F0]"
               }`}
             />
           ))}
@@ -115,10 +115,10 @@ export function PasswordStrengthField({
         {rules.map((rule) => (
           <span
             key={rule.label}
-            className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] ${
+            className={`inline-flex items-center gap-1 rounded-[3px] border px-2 py-0.5 font-mono text-[10px] ${
               rule.met
                 ? "border-emerald-stable/40 bg-emerald-stable/12 text-emerald-stable"
-                : "border-[rgba(148,163,184,0.18)] bg-obsidian/70 text-text-muted"
+                : "border-[#D5DCE3] bg-surface text-text-muted"
             }`}
           >
             {rule.met && <Check className="h-2.5 w-2.5" aria-hidden="true" />}
@@ -129,3 +129,4 @@ export function PasswordStrengthField({
     </div>
   );
 }
+

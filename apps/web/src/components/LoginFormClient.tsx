@@ -70,7 +70,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
   }
 
   return (
-    <div className="glass-panel w-full max-w-md rounded-xl p-7 sm:p-9">
+    <div className="glass-panel w-full max-w-md rounded-[3px] p-7 sm:p-9">
       <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-text-primary">
         Sign in to Blackstart
       </h1>
@@ -109,7 +109,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
               if (errorMessage !== null) setErrorMessage(null);
             }}
             aria-invalid={errorMessage !== null ? "true" : undefined}
-            className="min-h-12 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted/50"
+            className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-[#006CA8]"
           />
         </div>
 
@@ -153,7 +153,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
               setDemoFilled(false);
               if (errorMessage !== null) setErrorMessage(null);
             }}
-            className="min-h-12 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted/50"
+            className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-[#006CA8]"
           />
           <span id={passwordConstraintId} className="text-[11px] text-text-muted">
             Use your corporate credentials, or use the demo account below.
@@ -177,7 +177,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-live/90 disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[3px] bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-[#00588A] disabled:opacity-60"
         >
           <span>{submitting ? "Verifying credentials..." : "Sign in"}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -188,7 +188,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
             type="button"
             disabled={submitting}
             onClick={handleFillDemo}
-            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[rgba(148,163,184,0.22)] bg-surface px-3 py-2 font-mono text-[11px] text-text-primary transition-colors hover:border-cyan-live/45 disabled:opacity-60"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[3px] border border-[#BFC8D1] bg-white px-3 py-2 font-mono text-[11px] text-text-primary transition-colors hover:bg-surface disabled:opacity-60"
           >
             <KeyRound className="h-3.5 w-3.5 shrink-0 text-cyan-live" aria-hidden="true" />
             <span>Fill demo credentials</span>
@@ -200,14 +200,14 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
             onClick={() => {
               void handleInstantDemoSignIn();
             }}
-            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-emerald-stable/40 bg-emerald-stable/10 px-3 py-2 font-mono text-[11px] font-semibold text-emerald-stable transition-colors hover:bg-emerald-stable/20 disabled:opacity-60"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[3px] border border-[#0F7B4F]/45 bg-[#0F7B4F]/10 px-3 py-2 font-mono text-[11px] font-semibold text-emerald-stable transition-colors hover:bg-[#0F7B4F]/18 disabled:opacity-60"
           >
             <span>Instant demo sign in</span>
           </button>
         </div>
       </form>
 
-      <p className="mt-6 border-t border-[rgba(148,163,184,0.12)] pt-5 text-center text-xs text-text-muted">
+      <p className="mt-6 border-t border-[#D5DCE3] pt-5 text-center text-xs text-text-muted">
         Need operator credentials?{" "}
         <Link href="/signup" className="font-semibold text-cyan-live hover:underline">
           Create an account

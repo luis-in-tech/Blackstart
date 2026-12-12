@@ -97,7 +97,7 @@ export function SignupFormClient() {
   ] as const;
 
   return (
-    <div className="glass-panel w-full max-w-lg rounded-xl p-7 sm:p-9">
+    <div className="glass-panel w-full max-w-lg rounded-[3px] p-7 sm:p-9">
       <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-text-primary">
         Create account
       </h1>
@@ -132,7 +132,7 @@ export function SignupFormClient() {
               setFullName(e.target.value);
               if (errorMessage !== null) setErrorMessage(null);
             }}
-            className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/50"
+            className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-[#006CA8]"
           />
         </div>
 
@@ -157,7 +157,7 @@ export function SignupFormClient() {
                 setEmail(e.target.value);
                 if (errorMessage !== null) setErrorMessage(null);
               }}
-              className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/50"
+              className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-[#006CA8]"
             />
           </div>
 
@@ -177,7 +177,7 @@ export function SignupFormClient() {
                 setOrganizationName(e.target.value);
                 if (errorMessage !== null) setErrorMessage(null);
               }}
-              className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
+              className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary focus:border-[#006CA8]"
             />
           </div>
         </div>
@@ -192,7 +192,7 @@ export function SignupFormClient() {
             aria-describedby={roleHelpId}
             value={role}
             onChange={(e) => setRole(e.target.value as BlackstartRole)}
-            className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
+            className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary focus:border-[#006CA8]"
           >
             {BLACKSTART_ROLES.map((item) => (
               <option key={item.role} value={item.role}>
@@ -247,7 +247,7 @@ export function SignupFormClient() {
               setPassword(e.target.value);
               if (errorMessage !== null) setErrorMessage(null);
             }}
-            className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/50"
+            className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-[#006CA8]"
           />
 
           <div className="flex items-center justify-between gap-3 pt-1">
@@ -260,7 +260,7 @@ export function SignupFormClient() {
                       ? strength.score >= 4
                         ? "bg-emerald-stable"
                         : "bg-cyan-live"
-                      : "bg-[rgba(148,163,184,0.18)]"
+                      : "bg-[#E2E8F0]"
                   }`}
                 />
               ))}
@@ -272,10 +272,10 @@ export function SignupFormClient() {
             {passwordRules.map((rule) => (
               <span
                 key={rule.label}
-                className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] ${
+                className={`inline-flex items-center gap-1 rounded-[3px] border px-2 py-0.5 font-mono text-[10px] ${
                   rule.met
                     ? "border-emerald-stable/40 bg-emerald-stable/12 text-emerald-stable"
-                    : "border-[rgba(148,163,184,0.18)] bg-obsidian/70 text-text-muted"
+                    : "border-[#D5DCE3] bg-surface text-text-muted"
                 }`}
               >
                 {rule.met && <Check className="h-2.5 w-2.5" aria-hidden="true" />}
@@ -287,7 +287,7 @@ export function SignupFormClient() {
 
         <div role="status" aria-live="polite">
           {errorMessage !== null && (
-            <div className="rounded-xl border border-red-bleed/50 bg-red-bleed/12 px-4 py-2.5 text-xs text-red-bleed">
+            <div className="rounded-[3px] border border-red-bleed/50 bg-red-bleed/10 px-4 py-2.5 text-xs text-red-bleed">
               {errorMessage}
             </div>
           )}
@@ -296,14 +296,14 @@ export function SignupFormClient() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-cyan-live px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-live/90 disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[3px] bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-[#00588A] disabled:opacity-60"
         >
-          <span>{submitting ? "Provisioning Account..." : "Create Account & Launch"}</span>
+          <span>{submitting ? "Creating account..." : "Create account"}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </form>
 
-      <p className="mt-6 border-t border-[rgba(148,163,184,0.12)] pt-5 text-center text-xs text-text-muted">
+      <p className="mt-6 border-t border-[#D5DCE3] pt-5 text-center text-xs text-text-muted">
         Already provisioned?{" "}
         <Link href="/login" className="font-semibold text-cyan-live hover:underline">
           Sign in to your workspace
