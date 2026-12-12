@@ -69,7 +69,7 @@ export function TrancheGovernanceClient() {
 
   return (
     <section aria-labelledby={headingId} className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#D5DCE3] pb-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-5 sm:flex-row sm:items-center">
         <div>
           <span className="font-mono text-xs text-cyan-live">
             MODULE D · PERFORMANCE-GATED CAPITAL TRANCHE GOVERNANCE
@@ -87,7 +87,7 @@ export function TrancheGovernanceClient() {
           <button
             type="button"
             onClick={handleExportErcReport}
-            className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#006CA8] bg-[#006CA8] px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-[#00588A]"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-cyan-live bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-accent-hover"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Export ERC Audit JSON</span>
@@ -95,7 +95,7 @@ export function TrancheGovernanceClient() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#BFC8D1] bg-white px-3.5 py-2 font-mono text-xs text-text-primary hover:bg-surface"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-border-strong bg-white px-3.5 py-2 font-mono text-xs text-text-primary hover:bg-surface"
           >
             <Printer className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Print Summary</span>
@@ -105,7 +105,7 @@ export function TrancheGovernanceClient() {
 
       {/* First-Year ROI Calculator + Gate Lock Override Simulator */}
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className="rounded-[3px] border border-[#D5DCE3] bg-surface p-5 lg:col-span-7">
+        <div className="rounded-sm border border-border-hairline bg-surface p-5 lg:col-span-7">
           <h2 className="text-sm font-semibold text-text-primary">
             First-Year Turnaround ROI Calculator (PHP)
           </h2>
@@ -126,24 +126,24 @@ export function TrancheGovernanceClient() {
               step={5_000_000}
               value={softwareCapexOutlayPhp}
               onChange={(e) => setSoftwareCapexOutlayPhp(Number(e.target.value))}
-              className="mt-2 w-full accent-[#006CA8]"
+              className="mt-2 w-full accent-cyan-live"
             />
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-[3px] border border-[#D5DCE3] bg-white p-3.5">
+            <div className="rounded-sm border border-border-hairline bg-white p-3.5">
               <div className="font-mono text-[11px] text-text-muted">RECOVERABLE LOSS CASHFLOW</div>
               <div className="tabular-nums-mono mt-1 text-lg font-bold text-emerald-stable">
                 {formatPHPCompact(totalAnnualRecoveredPhp)}/yr
               </div>
             </div>
-            <div className="rounded-[3px] border border-[#D5DCE3] bg-white p-3.5">
+            <div className="rounded-sm border border-border-hairline bg-white p-3.5">
               <div className="font-mono text-[11px] text-text-muted">NET YEAR-1 GAIN</div>
               <div className="tabular-nums-mono mt-1 text-lg font-bold text-cyan-live">
                 {formatPHPCompact(netFirstYearGainPhp)}
               </div>
             </div>
-            <div className="rounded-[3px] border border-[#D5DCE3] bg-white p-3.5">
+            <div className="rounded-sm border border-border-hairline bg-white p-3.5">
               <div className="font-mono text-[11px] text-text-muted">ROI MULTIPLE</div>
               <div className="tabular-nums-mono mt-1 text-lg font-bold text-text-primary">
                 {roiMultiple.toFixed(2)}x
@@ -152,7 +152,7 @@ export function TrancheGovernanceClient() {
           </div>
         </div>
 
-        <div className="rounded-[3px] border border-[#D5DCE3] bg-surface p-5 lg:col-span-5">
+        <div className="rounded-sm border border-border-hairline bg-surface p-5 lg:col-span-5">
           <h2 className="text-sm font-semibold text-text-primary">
             Audit Gate Confidence Simulator
           </h2>
@@ -163,21 +163,21 @@ export function TrancheGovernanceClient() {
             <button
               type="button"
               onClick={() => setSimulatedConfidenceOverride(null)}
-              className="rounded-[3px] border border-[#BFC8D1] bg-white px-3 py-1.5 font-mono text-xs text-text-primary hover:border-cyan-live"
+              className="rounded-sm border border-border-strong bg-white px-3 py-1.5 font-mono text-xs text-text-primary hover:border-cyan-live"
             >
               Use Live EC Scores
             </button>
             <button
               type="button"
               onClick={() => setSimulatedConfidenceOverride(89.5)}
-              className="rounded-[3px] border border-red-bleed/45 bg-red-bleed/10 px-3 py-1.5 font-mono text-xs text-red-bleed hover:bg-red-bleed/20"
+              className="rounded-sm border border-red-bleed/45 bg-red-bleed/10 px-3 py-1.5 font-mono text-xs text-red-bleed hover:bg-red-bleed/20"
             >
               Simulate 89.5% (Force Lock)
             </button>
             <button
               type="button"
               onClick={() => setSimulatedConfidenceOverride(97.5)}
-              className="rounded-[3px] border border-emerald-stable/45 bg-emerald-stable/10 px-3 py-1.5 font-mono text-xs text-emerald-stable hover:bg-emerald-stable/20"
+              className="rounded-sm border border-emerald-stable/45 bg-emerald-stable/10 px-3 py-1.5 font-mono text-xs text-emerald-stable hover:bg-emerald-stable/20"
             >
               Simulate 97.5% Audit Pass
             </button>
@@ -186,7 +186,7 @@ export function TrancheGovernanceClient() {
       </div>
 
       {/* Responsive Tranche Governance Table */}
-      <div className="rounded-[3px] border border-[#D5DCE3] bg-white p-5">
+      <div className="rounded-sm border border-border-hairline bg-white p-5">
         <div
           tabIndex={0}
           role="region"
@@ -201,7 +201,7 @@ export function TrancheGovernanceClient() {
               Partner EC Tranche Disbursement Matrix
             </caption>
             <thead>
-              <tr className="border-b border-[#D5DCE3] bg-[#ECEEEB] font-mono text-[11px] text-text-muted">
+              <tr className="border-b border-border-hairline bg-surface-elevated font-mono text-[11px] text-text-muted">
                 <th className="py-2.5 pl-2 pr-4">EC</th>
                 <th className="py-2.5 pr-4">MILESTONE</th>
                 <th className="py-2.5 pr-4">ALLOCATION (PHP)</th>
@@ -215,7 +215,7 @@ export function TrancheGovernanceClient() {
               {evaluatedRows.map((row) => (
                 <tr
                   key={row.id}
-                  className="border-b border-[#E6EBF0] text-text-primary hover:bg-[#F4F5F3]/70"
+                  className="border-b border-border-subtle text-text-primary hover:bg-surface/70"
                 >
                   <th scope="row" className="py-2.5 pr-4 font-mono font-semibold text-cyan-live">
                     {row.ecCode}

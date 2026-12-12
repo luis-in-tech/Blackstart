@@ -12,8 +12,8 @@ export function BlackstartLogo({
   const iconBoxClass = size === "sm" ? "h-8 w-8" : "h-9 w-9";
   const wordmarkClass =
     size === "sm"
-      ? "font-display text-sm font-bold tracking-[0.06em] text-[#182026]"
-      : "font-display text-base font-bold tracking-[0.06em] text-[#182026]";
+      ? "font-display text-sm font-bold tracking-wider text-text-primary"
+      : "font-display text-base font-bold tracking-wider text-text-primary";
 
   return (
     <span className="inline-flex items-center gap-3">
@@ -48,7 +48,7 @@ export function BlackstartLogo({
       <span className="flex flex-col leading-tight">
         <span className={wordmarkClass}>BLACKSTART</span>
         {showSubtitle && (
-          <span className="mt-0.5 text-xs font-normal text-[#52606D]">{subtitle}</span>
+          <span className="mt-0.5 text-xs font-normal text-text-muted">{subtitle}</span>
         )}
       </span>
     </span>

@@ -96,8 +96,8 @@ export function InviteAcceptClient({ token }: { token: string }) {
   const roleMeta = BLACKSTART_ROLES.find((entry) => entry.role === invite?.role);
 
   return (
-    <div className="glass-panel w-full max-w-md rounded-[3px] p-7 sm:p-9">
-      <div className="inline-flex items-center gap-2 rounded-[3px] border border-cyan-live/35 bg-[#EAF4FB] px-3 py-1 font-mono text-[11px] text-cyan-live">
+    <div className="glass-panel w-full max-w-md rounded-sm p-7 sm:p-9">
+      <div className="inline-flex items-center gap-2 rounded-sm border border-cyan-live/35 bg-accent-soft px-3 py-1 font-mono text-[11px] text-cyan-live">
         <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
         <span>ORGANIZATION INVITATION</span>
       </div>
@@ -142,7 +142,7 @@ export function InviteAcceptClient({ token }: { token: string }) {
             <strong className="text-text-primary">{invite.organizationName}</strong>.
           </p>
 
-          <dl className="mt-5 space-y-2 rounded-[3px] border border-[#D5DCE3] bg-surface p-3.5 text-xs">
+          <dl className="mt-5 space-y-2 rounded-sm border border-border-hairline bg-surface p-3.5 text-xs">
             <div className="flex justify-between gap-2">
               <dt className="text-text-muted">Invited Email</dt>
               <dd className="font-mono font-semibold text-cyan-live">{invite.email}</dd>
@@ -152,7 +152,7 @@ export function InviteAcceptClient({ token }: { token: string }) {
               <dd className="font-semibold text-text-primary">{invite.role}</dd>
             </div>
             {roleMeta !== undefined && (
-              <p className="border-t border-[#D5DCE3] pt-2 text-[11px] text-text-muted">
+              <p className="border-t border-border-hairline pt-2 text-[11px] text-text-muted">
                 {roleMeta.scopeSummary}
               </p>
             )}
@@ -178,7 +178,7 @@ export function InviteAcceptClient({ token }: { token: string }) {
                 autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-[#006CA8]"
+                className="min-h-11 rounded-sm border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
               />
             </div>
 
@@ -202,7 +202,7 @@ export function InviteAcceptClient({ token }: { token: string }) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[3px] bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#00588A] disabled:opacity-60"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-sm bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
             >
               <span>{submitting ? "Activating Account..." : "Accept Invitation & Sign In"}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -110,13 +110,13 @@ export function ErcSignoffPanel() {
           return (
             <div
               key={spec.slot}
-              className="glass-card rounded-[3px] p-4 print:rounded-none print:border-gray-400 print:bg-transparent"
+              className="glass-card rounded-sm p-4 print:rounded-none print:border-gray-400 print:bg-transparent"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-text-muted print:text-black">
                   {spec.title}
                 </span>
-                <span className="rounded-[2px] border border-[#D5DCE3] bg-surface px-2 py-0.5 font-mono text-[10px] text-cyan-live print:border-gray-400 print:bg-transparent print:text-black">
+                <span className="rounded-xs border border-border-hairline bg-surface px-2 py-0.5 font-mono text-[10px] text-cyan-live print:border-gray-400 print:bg-transparent print:text-black">
                   {spec.role}
                 </span>
               </div>
@@ -133,7 +133,7 @@ export function ErcSignoffPanel() {
                       void handleSign(spec.slot);
                     }}
                     disabled={busySlot !== null}
-                    className="inline-flex items-center gap-1.5 rounded-[3px] bg-cyan-live px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#00588A] disabled:opacity-50 print:hidden"
+                    className="inline-flex items-center gap-1.5 rounded-sm bg-cyan-live px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-50 print:hidden"
                   >
                     <PenLine className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>
@@ -149,7 +149,7 @@ export function ErcSignoffPanel() {
                 )}
               </div>
 
-              <div className="mt-2 border-b border-[#94A3B8] print:border-black" />
+              <div className="mt-2 border-b border-slate-400 print:border-black" />
 
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted print:text-black">
                 <span>{spec.label}</span>
@@ -201,7 +201,7 @@ export function ErcSignoffPanel() {
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-[#D5DCE3] bg-surface px-4 py-3 text-xs text-text-muted print:rounded-none print:border-gray-400 print:bg-transparent print:text-black">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-border-hairline bg-surface px-4 py-3 text-xs text-text-muted print:rounded-none print:border-gray-400 print:bg-transparent print:text-black">
         {state === null ? (
           <span className="font-mono">Loading append-only sign-off ledger…</span>
         ) : (
@@ -221,7 +221,7 @@ export function ErcSignoffPanel() {
               · Each signatory block accepts one submission per period from its assigned role.
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFC8D1] bg-white px-2.5 py-1 font-mono text-[11px] text-text-primary print:border-gray-400 print:bg-transparent print:text-black">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-white px-2.5 py-1 font-mono text-[11px] text-text-primary print:border-gray-400 print:bg-transparent print:text-black">
               {state.storage === "postgres" ? (
                 <Database className="h-3.5 w-3.5 text-emerald-stable" aria-hidden="true" />
               ) : (

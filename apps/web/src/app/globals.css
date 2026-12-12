@@ -5,13 +5,21 @@
   --color-surface: #F4F5F3;
   --color-surface-elevated: #ECEEEB;
   --color-border-hairline: #D5DCE3;
+  --color-border-strong: #BFC8D1;
+  --color-border-subtle: #E6EBF0;
   --color-cyan-live: #006CA8;
+  --color-accent-hover: #00588A;
+  --color-accent-soft: #EAF4FB;
   --color-indigo-sync: #3B5B8A;
   --color-emerald-stable: #0F7B4F;
   --color-amber-alert: #B45309;
   --color-red-bleed: #C4322B;
+  --color-red-soft: #FDF2F2;
   --color-text-primary: #182026;
   --color-text-muted: #52606D;
+  --color-ink-slate: #2B3640;
+  --color-tab-active: #5B6770;
+  --color-tab-hover: #DFE3E7;
 
   --font-display: var(--font-barlow), "Segoe UI", system-ui, sans-serif;
   --font-sans: var(--font-ibm-plex-sans), "Segoe UI", system-ui, -apple-system, sans-serif;

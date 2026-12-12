@@ -8,8 +8,9 @@ export default async function AcceptInvitePage({
   const { token } = await params;
 
   return (
-    <main className="mx-auto flex min-h-[calc(100vh-76px)] max-w-7xl items-center justify-center px-5 py-12 sm:px-8">
+    <main className="mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-5 py-12 sm:px-8">
       <InviteAcceptClient token={token} />
     </main>
   );
 }
+

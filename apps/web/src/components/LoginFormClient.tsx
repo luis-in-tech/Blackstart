@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 import { ArrowRight, Eye, EyeOff, KeyRound } from "lucide-react";
 import { useBlackstartRbac } from "@/lib/rbac";
@@ -9,6 +10,7 @@ const DEMO_EMAIL = "ceo@meralco-blackstart.ph";
 const DEMO_PASSWORD = "Blackstart!2026";
 
 export function LoginFormClient({ nextPath }: { nextPath: string }) {
+  const router = useRouter();
   const headingId = useId();
   const emailId = useId();
   const passwordId = useId();
@@ -42,7 +44,8 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
       }
 
       await refreshSession();
-      window.location.assign(nextPath);
+      router.push(nextPath);
+      router.refresh();
     } catch {
       setErrorMessage("Network error while authenticating. Please retry.");
     } finally {
@@ -70,7 +73,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
   }
 
   return (
-    <div className="glass-panel w-full max-w-md rounded-[3px] p-7 sm:p-9">
+    <div className="glass-panel w-full max-w-md rounded-sm p-7 sm:p-9">
       <h1 id={headingId} className="text-2xl font-semibold tracking-tight text-text-primary">
         Sign in to Blackstart
       </h1>
@@ -109,7 +112,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
               if (errorMessage !== null) setErrorMessage(null);
             }}
             aria-invalid={errorMessage !== null ? "true" : undefined}
-            className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-[#006CA8]"
+            className="min-h-11 rounded-sm border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
           />
         </div>
 
@@ -153,7 +156,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
               setDemoFilled(false);
               if (errorMessage !== null) setErrorMessage(null);
             }}
-            className="min-h-11 rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-[#006CA8]"
+            className="min-h-11 rounded-sm border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
           />
           <span id={passwordConstraintId} className="text-[11px] text-text-muted">
             Use your corporate credentials, or use the demo account below.
@@ -177,7 +180,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[3px] bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-[#00588A] disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-sm bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-accent-hover disabled:opacity-60"
         >
           <span>{submitting ? "Verifying credentials..." : "Sign in"}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -188,7 +191,7 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
             type="button"
             disabled={submitting}
             onClick={handleFillDemo}
-            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[3px] border border-[#BFC8D1] bg-white px-3 py-2 font-mono text-[11px] text-text-primary transition-colors hover:bg-surface disabled:opacity-60"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-sm border border-border-strong bg-white px-3 py-2 font-mono text-[11px] text-text-primary transition-colors hover:bg-surface disabled:opacity-60"
           >
             <KeyRound className="h-3.5 w-3.5 shrink-0 text-cyan-live" aria-hidden="true" />
             <span>Fill demo credentials</span>
@@ -200,14 +203,14 @@ export function LoginFormClient({ nextPath }: { nextPath: string }) {
             onClick={() => {
               void handleInstantDemoSignIn();
             }}
-            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[3px] border border-[#0F7B4F]/45 bg-[#0F7B4F]/10 px-3 py-2 font-mono text-[11px] font-semibold text-emerald-stable transition-colors hover:bg-[#0F7B4F]/18 disabled:opacity-60"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-sm border border-emerald-stable/45 bg-emerald-stable/10 px-3 py-2 font-mono text-[11px] font-semibold text-emerald-stable transition-colors hover:bg-emerald-stable/20 disabled:opacity-60"
           >
             <span>Instant demo sign in</span>
           </button>
         </div>
       </form>
 
-      <p className="mt-6 border-t border-[#D5DCE3] pt-5 text-center text-xs text-text-muted">
+      <p className="mt-6 border-t border-border-hairline pt-5 text-center text-xs text-text-muted">
         Need operator credentials?{" "}
         <Link href="/signup" className="font-semibold text-cyan-live hover:underline">
           Create an account

@@ -65,10 +65,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   if (isPublicRoute) {
     return (
-      <div className="min-h-screen bg-obsidian text-text-primary">
+      <div className="flex min-h-screen flex-col bg-obsidian text-text-primary">
         <header className="print:hidden">
           {/* Tier 1: White Institutional Brand Bar */}
-          <div className="border-b border-[#D5DCE3] bg-white">
+          <div className="border-b border-border-hairline bg-white">
             <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
               <Link href="/" className="inline-flex items-center">
                 <BlackstartLogo size="md" />
@@ -79,7 +79,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <>
                     <Link
                       href="/dashboard/macro-shield"
-                      className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#006CA8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#00588A]"
+                      className="inline-flex items-center gap-1.5 rounded-sm bg-cyan-live px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
                     >
                       <span>Open console</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       onClick={() => {
                         void logout();
                       }}
-                      className="rounded-[3px] border border-[#BFC8D1] bg-white px-3.5 py-2 text-xs font-medium text-[#52606D] transition-colors hover:bg-[#F4F5F3] hover:text-[#182026]"
+                      className="rounded-sm border border-border-strong bg-white px-3.5 py-2 text-xs font-medium text-text-muted transition-colors hover:bg-surface hover:text-text-primary"
                     >
                       Sign out
                     </button>
@@ -98,13 +98,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <>
                     <Link
                       href="/login"
-                      className="rounded-[3px] border border-[#BFC8D1] bg-white px-4 py-2 text-xs font-semibold text-[#182026] transition-colors hover:bg-[#F4F5F3]"
+                      className="rounded-sm border border-border-strong bg-white px-4 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-surface"
                     >
                       Sign in
                     </Link>
                     <Link
                       href="/signup"
-                      className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#006CA8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#00588A]"
+                      className="inline-flex items-center gap-1.5 rounded-sm bg-cyan-live px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
                     >
                       <span>Create account</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -116,9 +116,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           {/* Tier 2: Warm Stone Program Band */}
-          <div className="border-b border-[#D5DCE3] bg-[#ECEEEB]">
+          <div className="border-b border-border-hairline bg-surface-elevated">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 sm:px-8">
-              <span className="py-2.5 font-display text-lg font-semibold tracking-tight text-[#2B3640]">
+              <span className="py-2.5 font-display text-lg font-semibold tracking-tight text-ink-slate">
                 Grid Capital Governance
               </span>
 
@@ -132,8 +132,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                       aria-current={isActive ? "page" : undefined}
                       className={
                         isActive
-                          ? "bg-[#5B6770] px-4 py-3 text-sm font-medium text-white"
-                          : "px-4 py-3 text-sm font-medium text-[#2B3640] transition-colors hover:bg-[#DFE3E7]"
+                          ? "bg-tab-active px-4 py-3 text-sm font-medium text-white"
+                          : "px-4 py-3 text-sm font-medium text-ink-slate transition-colors hover:bg-tab-hover"
                       }
                     >
                       {item.label}
@@ -145,7 +145,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <div>{children}</div>
+        <div className="flex flex-1 flex-col">{children}</div>
       </div>
     );
   }
@@ -156,17 +156,17 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen bg-white text-text-primary">
       {/* Desktop Left Sidebar Rail */}
-      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-[#D5DCE3] bg-white p-5 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto print:hidden lg:print:hidden">
+      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-border-hairline bg-white p-5 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto print:hidden">
         <div className="space-y-6">
           <Link href="/" className="inline-flex items-center px-1">
             <BlackstartLogo size="sm" subtitle="Governance Console" />
           </Link>
 
           <nav aria-label="Workspace modules">
-            <div className="px-1 pb-2 font-mono text-[10px] tracking-widest text-[#52606D]">
+            <div className="px-1 pb-2 font-mono text-[10px] tracking-widest text-text-muted">
               MODULES
             </div>
-            <div className="divide-y divide-[#E6EBF0] border-t border-b border-[#E6EBF0]">
+            <div className="divide-y divide-border-subtle border-y border-border-subtle">
               {WORKSPACE_LINKS.map((item) => {
                 const Icon = item.icon;
                 const isActive = pathname.startsWith(item.href);
@@ -177,13 +177,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                     aria-current={isActive ? "page" : undefined}
                     className={
                       isActive
-                        ? "flex items-start gap-3 border-l-[3px] border-l-[#006CA8] bg-[#EAF4FB] px-3 py-3 text-[#00588A]"
-                        : "flex items-start gap-3 border-l-[3px] border-l-transparent px-3 py-3 text-[#182026] transition-colors hover:bg-[#F4F5F3] hover:text-[#006CA8]"
+                        ? "flex items-start gap-3 border-l-3 border-l-cyan-live bg-accent-soft px-3 py-3 text-accent-hover"
+                        : "flex items-start gap-3 border-l-3 border-l-transparent px-3 py-3 text-text-primary transition-colors hover:bg-surface hover:text-cyan-live"
                     }
                   >
                     <Icon
                       className={`mt-0.5 h-4 w-4 shrink-0 ${
-                        isActive ? "text-[#006CA8]" : "text-[#52606D]"
+                        isActive ? "text-cyan-live" : "text-text-muted"
                       }`}
                       aria-hidden="true"
                     />
@@ -191,7 +191,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       <div className={`text-xs ${isActive ? "font-semibold" : "font-medium"}`}>
                         {item.label}
                       </div>
-                      <div className="mt-0.5 text-[11px] text-[#52606D]">{item.sub}</div>
+                      <div className="mt-0.5 text-[11px] text-text-muted">{item.sub}</div>
                     </div>
                   </Link>
                 );
@@ -200,7 +200,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
             <Link
               href="/"
-              className="mt-4 flex items-center gap-2.5 px-2.5 py-2 text-xs text-[#52606D] transition-colors hover:text-[#006CA8]"
+              className="mt-4 flex items-center gap-2.5 px-2.5 py-2 text-xs text-text-muted transition-colors hover:text-cyan-live"
             >
               <Compass className="h-4 w-4" aria-hidden="true" />
               <span>Public Overview</span>
@@ -208,20 +208,20 @@ export function AppShell({ children }: { children: ReactNode }) {
           </nav>
         </div>
 
-        <div className="space-y-2.5 border-t border-[#D5DCE3] pt-4">
-          <div className="rounded-[3px] border border-[#D5DCE3] bg-[#F4F5F3] p-3">
-            <div className="flex items-center justify-between gap-2 text-[11px] text-[#52606D]">
+        <div className="space-y-2.5 border-t border-border-hairline pt-4">
+          <div className="rounded-sm border border-border-hairline bg-surface p-3">
+            <div className="flex items-center justify-between gap-2 text-[11px] text-text-muted">
               <span>Signed in</span>
               {user?.isOrgAdmin === true && (
-                <span className="rounded-[2px] border border-[#006CA8]/35 bg-[#EAF4FB] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#00588A]">
+                <span className="rounded-xs border border-cyan-live/35 bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] font-semibold text-accent-hover">
                   Admin
                 </span>
               )}
             </div>
-            <div className="mt-1 truncate text-xs font-semibold text-[#182026]">
+            <div className="mt-1 truncate text-xs font-semibold text-text-primary">
               {user?.fullName ?? "Executive Session"}
             </div>
-            <div className="truncate font-mono text-[11px] text-[#52606D]">
+            <div className="truncate font-mono text-[11px] text-text-muted">
               {user?.email ?? "Authenticated Tenant"}
             </div>
           </div>
@@ -231,7 +231,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             onClick={() => {
               void logout();
             }}
-            className="flex w-full items-center justify-center gap-2 rounded-[3px] border border-[#BFC8D1] bg-white px-3.5 py-2 text-xs font-medium text-[#52606D] transition-colors hover:border-[#C4322B]/50 hover:text-[#C4322B]"
+            className="flex w-full items-center justify-center gap-2 rounded-sm border border-border-strong bg-white px-3.5 py-2 text-xs font-medium text-text-muted transition-colors hover:border-red-bleed/50 hover:text-red-bleed"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Sign out</span>
@@ -241,7 +241,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Main Workspace Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 border-b border-[#D5DCE3] bg-[#F4F5F3] print:hidden">
+        <header className="sticky top-0 z-20 border-b border-border-hairline bg-surface print:hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 lg:px-10">
             <div className="flex items-center gap-3">
               <button
@@ -249,7 +249,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 aria-label="Toggle workspace menu"
                 aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-[3px] border border-[#BFC8D1] bg-white text-[#182026] lg:hidden"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border-strong bg-white text-text-primary lg:hidden"
               >
                 {mobileMenuOpen ? (
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -258,8 +258,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 )}
               </button>
 
-              <nav aria-label="Breadcrumb" className="hidden items-center gap-1.5 text-xs text-[#52606D] md:flex">
-                <Link href="/" className="text-[#006CA8] hover:underline">
+              <nav aria-label="Breadcrumb" className="hidden items-center gap-1.5 text-xs text-text-muted md:flex">
+                <Link href="/" className="text-cyan-live hover:underline">
                   Home
                 </Link>
                 <span aria-hidden="true">»</span>
@@ -267,12 +267,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {activeWorkspaceItem !== undefined && (
                   <>
                     <span aria-hidden="true">»</span>
-                    <span className="font-medium text-[#182026]">{activeWorkspaceItem.label}</span>
+                    <span className="font-medium text-text-primary">{activeWorkspaceItem.label}</span>
                   </>
                 )}
               </nav>
 
-              <span className="tabular-nums-mono text-xs text-[#52606D]">
+              <span className="tabular-nums-mono text-xs text-text-muted">
                 {manilaClock}
               </span>
             </div>
@@ -285,7 +285,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 id="rbac-role-select"
                 value={activeRole}
                 onChange={(event) => setActiveRole(event.target.value as BlackstartRole)}
-                className="rounded-[3px] border border-[#BFC8D1] bg-white px-3 py-1.5 font-mono text-xs text-[#182026]"
+                className="rounded-sm border border-border-strong bg-white px-3 py-1.5 font-mono text-xs text-text-primary"
               >
                 {BLACKSTART_ROLES.map((entry) => (
                   <option key={entry.role} value={entry.role}>
@@ -297,10 +297,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           {currentRoleMeta !== undefined && (
-            <div className="border-t border-[#E6EBF0] bg-white px-5 py-1.5 text-xs text-[#52606D] lg:px-10">
+            <div className="border-t border-border-subtle bg-white px-5 py-1.5 text-xs text-text-muted lg:px-10">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span>
-                  <strong className="font-mono text-[#006CA8]">{currentRoleMeta.badge}</strong> —{" "}
+                  <strong className="font-mono text-cyan-live">{currentRoleMeta.badge}</strong> —{" "}
                   {currentRoleMeta.scopeSummary}
                 </span>
                 <span className="tabular-nums-mono text-[11px]">
@@ -313,7 +313,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {mobileMenuOpen && (
             <nav
               aria-label="Mobile workspace navigation"
-              className="border-t border-[#D5DCE3] bg-white p-4 lg:hidden"
+              className="border-t border-border-hairline bg-white p-4 lg:hidden"
             >
               <div className="grid gap-2 sm:grid-cols-2">
                 {WORKSPACE_LINKS.map((item) => {
@@ -326,8 +326,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                       onClick={() => setMobileMenuOpen(false)}
                       className={
                         isActive
-                          ? "flex items-center gap-2.5 rounded-[3px] border border-[#006CA8] bg-[#EAF4FB] px-3 py-2.5 text-xs font-semibold text-[#00588A]"
-                          : "flex items-center gap-2.5 rounded-[3px] border border-[#D5DCE3] bg-[#F4F5F3] px-3 py-2.5 text-xs text-[#182026]"
+                          ? "flex items-center gap-2.5 rounded-sm border border-cyan-live bg-accent-soft px-3 py-2.5 text-xs font-semibold text-accent-hover"
+                          : "flex items-center gap-2.5 rounded-sm border border-border-hairline bg-surface px-3 py-2.5 text-xs text-text-primary"
                       }
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
@@ -337,17 +337,17 @@ export function AppShell({ children }: { children: ReactNode }) {
                 })}
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#D5DCE3] pt-3">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border-hairline pt-3">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#182026]">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-text-primary">
                     <span className="truncate">{user?.fullName ?? "Executive Session"}</span>
                     {user?.isOrgAdmin === true && (
-                      <span className="rounded-[2px] border border-[#006CA8]/35 bg-[#EAF4FB] px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#00588A]">
+                      <span className="rounded-xs border border-cyan-live/35 bg-accent-soft px-1.5 py-0.5 font-mono text-[9px] font-semibold text-accent-hover">
                         Admin
                       </span>
                     )}
                   </div>
-                  <div className="truncate font-mono text-[11px] text-[#52606D]">
+                  <div className="truncate font-mono text-[11px] text-text-muted">
                     {user?.email ?? "Authenticated Tenant"}
                   </div>
                 </div>
@@ -356,7 +356,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <Link
                     href="/"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-[3px] border border-[#BFC8D1] bg-white px-3 py-2 text-xs text-[#52606D] hover:text-[#182026]"
+                    className="rounded-sm border border-border-strong bg-white px-3 py-2 text-xs text-text-muted hover:text-text-primary"
                   >
                     Overview
                   </Link>
@@ -366,7 +366,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       setMobileMenuOpen(false);
                       void logout();
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#C4322B]/45 bg-[#FDF2F2] px-3 py-2 text-xs font-medium text-[#C4322B]"
+                    className="inline-flex items-center gap-1.5 rounded-sm border border-red-bleed/45 bg-red-soft px-3 py-2 text-xs font-medium text-red-bleed"
                   >
                     <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Sign out</span>

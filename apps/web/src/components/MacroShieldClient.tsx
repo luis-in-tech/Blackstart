@@ -104,7 +104,7 @@ export function MacroShieldClient() {
 
   return (
     <section aria-labelledby={headingId} className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#D5DCE3] pb-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-border-hairline pb-5 sm:flex-row sm:items-center">
         <div>
           <span className="font-mono text-xs text-cyan-live">
             MODULE B · EXECUTIVE MACRO &amp; PAX SILICA STRESS MODELING
@@ -119,10 +119,10 @@ export function MacroShieldClient() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="tabular-nums-mono rounded-[3px] border border-[#D5DCE3] bg-surface px-3 py-1.5 text-xs text-text-muted">
+          <span className="tabular-nums-mono rounded-sm border border-border-hairline bg-surface px-3 py-1.5 text-xs text-text-muted">
             {loading ? "SIMULATING..." : `${result.iterations.toLocaleString()} MONTE CARLO PATHS`}
           </span>
-          <span className="tabular-nums-mono rounded-[3px] border border-[#3B5B8A]/35 bg-[#EAF4FB] px-3 py-1.5 text-xs text-[#00588A]">
+          <span className="tabular-nums-mono rounded-sm border border-indigo-sync/35 bg-accent-soft px-3 py-1.5 text-xs text-accent-hover">
             {result.engine_source ?? "fastapi-monte-carlo"}
           </span>
         </div>
@@ -172,8 +172,8 @@ export function MacroShieldClient() {
 
       {/* Sliders + Safe CAPEX KPI */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-5 rounded-[3px] border border-[#D5DCE3] bg-surface p-5 lg:col-span-5">
-          <div className="flex items-center gap-2 border-b border-[#D5DCE3] pb-3">
+        <div className="space-y-5 rounded-sm border border-border-hairline bg-surface p-5 lg:col-span-5">
+          <div className="flex items-center gap-2 border-b border-border-hairline pb-3">
             <Sliders className="h-4 w-4 text-cyan-live" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-text-primary">Macro Stress Parameters</h2>
           </div>
@@ -196,7 +196,7 @@ export function MacroShieldClient() {
                 step={1}
                 value={fuelShockPct}
                 onChange={(e) => setFuelShockPct(Number(e.target.value))}
-                className="mt-2 w-full accent-[#006CA8]"
+                className="mt-2 w-full accent-cyan-live"
               />
             </div>
 
@@ -217,7 +217,7 @@ export function MacroShieldClient() {
                 step={5}
                 value={paxSilicaTapPct}
                 onChange={(e) => setPaxSilicaTapPct(Number(e.target.value))}
-                className="mt-2 w-full accent-[#006CA8]"
+                className="mt-2 w-full accent-cyan-live"
               />
               <p className="mt-1 text-[11px] text-text-muted">
                 0% = 100% on-site BCDA dedicated generation · 100% = full 3,000 MW Luzon draw.
@@ -239,7 +239,7 @@ export function MacroShieldClient() {
                 step={1}
                 value={hydroDeratePct}
                 onChange={(e) => setHydroDeratePct(Number(e.target.value))}
-                className="mt-2 w-full accent-[#006CA8]"
+                className="mt-2 w-full accent-cyan-live"
               />
             </div>
 
@@ -258,7 +258,7 @@ export function MacroShieldClient() {
                 step={1}
                 value={psaHedgingPct}
                 onChange={(e) => setPsaHedgingPct(Number(e.target.value))}
-                className="mt-2 w-full accent-[#006CA8]"
+                className="mt-2 w-full accent-cyan-live"
               />
             </div>
           </div>
@@ -267,7 +267,7 @@ export function MacroShieldClient() {
         {/* CAPEX KPI + Monte Carlo Fan Chart */}
         <div className="space-y-5 lg:col-span-7">
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-[3px] border border-[#006CA8]/40 bg-[#EAF4FB] p-4 sm:col-span-2">
+            <div className="rounded-sm border border-cyan-live/40 bg-accent-soft p-4 sm:col-span-2">
               <div className="font-mono text-xs text-cyan-live">
                 SAFE PROVINCIAL CAPEX CEILING (P50)
               </div>
@@ -281,7 +281,7 @@ export function MacroShieldClient() {
               </div>
             </div>
 
-            <div className="rounded-[3px] border border-[#D5DCE3] bg-surface p-4">
+            <div className="rounded-sm border border-border-hairline bg-surface p-4">
               <div className="font-mono text-xs text-text-muted">ILP DISPATCH STANDBY</div>
               <div className="tabular-nums-mono mt-2 text-2xl font-bold text-amber-alert">
                 {result.ilp_dispatch_advisory_mw} MW
@@ -292,7 +292,7 @@ export function MacroShieldClient() {
             </div>
           </div>
 
-          <div className="rounded-[3px] border border-[#D5DCE3] bg-white p-5">
+          <div className="rounded-sm border border-border-hairline bg-white p-5">
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-semibold text-text-primary">
@@ -369,7 +369,7 @@ export function MacroShieldClient() {
       <dialog
         ref={dialogRef}
         aria-labelledby={modalTitleId}
-        className="m-auto w-full max-w-lg rounded-[3px] border border-[#BFC8D1] bg-white p-6 text-text-primary shadow-xl"
+        className="m-auto w-full max-w-lg rounded-sm border border-border-strong bg-white p-6 text-text-primary shadow-xl"
       >
         <h1 id={modalTitleId} className="text-lg font-bold text-amber-alert">
           NGCP / DU Interruptible Load Program (ILP) Dispatch Advisory
@@ -382,7 +382,7 @@ export function MacroShieldClient() {
           under {paxSilicaTapPct}% Pax Silica grid draw.
         </p>
 
-        <dl className="mt-4 space-y-2 rounded-[3px] border border-[#D5DCE3] bg-surface p-4 text-xs">
+        <dl className="mt-4 space-y-2 rounded-sm border border-border-hairline bg-surface p-4 text-xs">
           <div className="flex justify-between">
             <dt className="text-text-muted">Recommended ILP De-Loading</dt>
             <dd className="tabular-nums-mono font-semibold text-amber-alert">
