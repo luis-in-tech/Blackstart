@@ -173,7 +173,7 @@ export function FieldPwaClient() {
             onClick={() => {
               void handleSyncQueue();
             }}
-            className="inline-flex items-center gap-2 bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
+            className="inline-flex items-center gap-2 bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-50"
           >
             <RefreshCw className="size-3.5" aria-hidden="true" />
             <span>Sync Queue ({pendingCount})</span>
@@ -199,7 +199,7 @@ export function FieldPwaClient() {
               required
               value={feederCode}
               onChange={(e) => setFeederCode(e.target.value)}
-              className="min-h-11 border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
+              className="min-h-11 border border-border-strong bg-panel px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
             />
           </div>
 
@@ -214,7 +214,7 @@ export function FieldPwaClient() {
               required
               value={poleTag}
               onChange={(e) => setPoleTag(e.target.value)}
-              className="min-h-11 border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
+              className="min-h-11 border border-border-strong bg-panel px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
             />
           </div>
 
@@ -227,7 +227,7 @@ export function FieldPwaClient() {
               name="anomaly_category"
               value={category}
               onChange={(e) => setCategory(e.target.value as (typeof ANOMALY_OPTIONS)[number])}
-              className="min-h-11 border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
+              className="min-h-11 border border-border-strong bg-panel px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
             >
               {ANOMALY_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -247,7 +247,7 @@ export function FieldPwaClient() {
                 type="text"
                 value={latitude}
                 onChange={(e) => setLatitude(e.target.value)}
-                className="min-h-11 border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
+                className="min-h-11 border border-border-strong bg-panel px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
               />
             </div>
             <div className="flex flex-col gap-1.5">
@@ -259,7 +259,7 @@ export function FieldPwaClient() {
                 type="text"
                 value={longitude}
                 onChange={(e) => setLongitude(e.target.value)}
-                className="min-h-11 border border-border-strong bg-white px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
+                className="min-h-11 border border-border-strong bg-panel px-3 py-2 font-mono text-sm text-text-primary focus:border-cyan-live"
               />
             </div>
           </div>
@@ -273,13 +273,13 @@ export function FieldPwaClient() {
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="border border-border-strong bg-white px-3 py-2 text-sm text-text-primary focus:border-cyan-live"
+              className="border border-border-strong bg-panel px-3 py-2 text-sm text-text-primary focus:border-cyan-live"
             />
           </div>
 
           <button
             type="submit"
-            className="min-h-11 w-full bg-cyan-live px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover"
+            className="min-h-11 w-full bg-cyan-live px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover"
           >
             Log Offline Inspection (IndexedDB)
           </button>
@@ -309,7 +309,7 @@ export function FieldPwaClient() {
               {records.map((rec) => (
                 <li
                   key={rec.id}
-                  className="border border-border-hairline bg-white/94 p-3.5"
+                  className="border border-border-hairline bg-panel/94 p-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs font-semibold text-cyan-live">

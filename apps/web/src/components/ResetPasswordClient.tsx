@@ -102,7 +102,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
           </div>
           <Link
             href="/login"
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover"
           >
             <span>Sign In with New Password</span>
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -168,7 +168,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
                   setConfirmPassword(e.target.value);
                   if (errorMessage !== null) setErrorMessage(null);
                 }}
-                className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
+                className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
               />
             </div>
 
@@ -183,7 +183,7 @@ export function ResetPasswordClient({ token }: { token: string }) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
             >
               <span>{submitting ? "Updating Password..." : "Update Password"}</span>
               <ArrowRight className="size-4" aria-hidden="true" />

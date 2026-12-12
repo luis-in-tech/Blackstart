@@ -5,6 +5,7 @@ import { Crosshair, MapPin } from "lucide-react";
 import { formatPHP, formatPHPCompact } from "@/lib/ph-format";
 import { PARTNER_ECS } from "@/lib/ph-grid-data";
 import type { DisaggregatedFeederResult } from "@/lib/schemas";
+import { useBlackstartTheme } from "@/lib/theme";
 
 interface FeederBleedMapProps {
   feeders: ReadonlyArray<DisaggregatedFeederResult>;
@@ -46,14 +47,17 @@ function hashCode(value: string): number {
   return hash >>> 0;
 }
 
-function driverColorHex(driver: DisaggregatedFeederResult["dominant_driver"]): string {
+function driverColorHex(
+  driver: DisaggregatedFeederResult["dominant_driver"],
+  isDark: boolean,
+): string {
   switch (driver) {
     case "NON_TECHNICAL_PILFERAGE":
-      return "#C4322B";
+      return isDark ? "#F25F5C" : "#C4322B";
     case "TECHNICAL_OVERLOAD":
-      return "#B45309";
+      return isDark ? "#F0A92D" : "#B45309";
     case "WITHIN_ERC_CAP":
-      return "#0F7B4F";
+      return isDark ? "#23C184" : "#0F7B4F";
   }
 }
 
@@ -108,9 +112,41 @@ const LUZON_LAND_POINTS = (
 const CLARK_ANCHOR = projectLatLon(15.185, 120.56);
 
 export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
+  const { theme } = useBlackstartTheme();
+  const isDark = theme === "dark";
   const gridPatternId = useId();
   const [selectedEcFilter, setSelectedEcFilter] = useState<string>("ALL");
   const [selectedFeederCode, setSelectedFeederCode] = useState<string | null>(null);
+
+  const svgColors = isDark
+    ? {
+        grid: "#1B2027",
+        landFill: "#111418",
+        landStroke: "#39424E",
+        tie: "#2CA9E1",
+        clarkFill: "#0B0D10",
+        clarkStroke: "#7AA2D4",
+        subFill: "#F3F5F7",
+        subStroke: "#0B0D10",
+        subLabel: "#F3F5F7",
+        subMeta: "#9AA6B4",
+        markerStroke: "#050505",
+        focusStroke: "#F3F5F7",
+      }
+    : {
+        grid: "#E6EBF0",
+        landFill: "#F4F5F3",
+        landStroke: "#BFC8D1",
+        tie: "#006CA8",
+        clarkFill: "#FFFFFF",
+        clarkStroke: "#3B5B8A",
+        subFill: "#182026",
+        subStroke: "#FFFFFF",
+        subLabel: "#182026",
+        subMeta: "#52606D",
+        markerStroke: "#FFFFFF",
+        focusStroke: "#182026",
+      };
 
   const ecMap = new Map(PARTNER_ECS.map((ec) => [ec.ecCode, ec]));
 
@@ -133,7 +169,7 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
       x: pos.x,
       y: pos.y,
       markerSize,
-      color: driverColorHex(feeder.dominant_driver),
+      color: driverColorHex(feeder.dominant_driver, isDark),
     };
   });
 
@@ -168,7 +204,7 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
   const topThreeHotspots = sortedByBleed.slice(0, 3);
 
   return (
-    <div className="border border-border-hairline bg-white/94 p-5">
+    <div className="border border-border-hairline bg-panel/94 p-5">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border-hairline pb-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-cyan-live">
@@ -209,7 +245,7 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
         <div className="border border-border-hairline bg-surface/90 p-3 lg:col-span-8">
           <svg
             viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-            className="h-auto w-full border border-border-subtle bg-white"
+            className="h-auto w-full border border-border-subtle bg-panel"
             role="img"
             aria-label="Luzon and Bicol electric cooperative feeder bleed schematic map"
           >
@@ -223,7 +259,7 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
                 <path
                   d="M 32 0 L 0 0 0 32"
                   fill="none"
-                  stroke="#E6EBF0"
+                  stroke={svgColors.grid}
                   strokeWidth="0.75"
                 />
               </pattern>
@@ -234,8 +270,8 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
             {/* Stylized Luzon-Bicol shoreline backdrop */}
             <polygon
               points={LUZON_LAND_POINTS}
-              fill="#F4F5F3"
-              stroke="#BFC8D1"
+              fill={svgColors.landFill}
+              stroke={svgColors.landStroke}
               strokeWidth="1.25"
             />
 
@@ -247,8 +283,8 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
                 y1={CLARK_ANCHOR.y}
                 x2={node.x}
                 y2={node.y}
-                stroke="#006CA8"
-                strokeOpacity="0.28"
+                stroke={svgColors.tie}
+                strokeOpacity="0.32"
                 strokeWidth="1.2"
                 strokeDasharray="4 4"
               />
@@ -258,14 +294,14 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
             <g>
               <polygon
                 points={`${CLARK_ANCHOR.x},${CLARK_ANCHOR.y - 6} ${CLARK_ANCHOR.x + 6},${CLARK_ANCHOR.y} ${CLARK_ANCHOR.x},${CLARK_ANCHOR.y + 6} ${CLARK_ANCHOR.x - 6},${CLARK_ANCHOR.y}`}
-                fill="#FFFFFF"
-                stroke="#3B5B8A"
+                fill={svgColors.clarkFill}
+                stroke={svgColors.clarkStroke}
                 strokeWidth="1.5"
               />
               <text
                 x={CLARK_ANCHOR.x - 8}
                 y={CLARK_ANCHOR.y + 16}
-                fill="#3B5B8A"
+                fill={svgColors.clarkStroke}
                 fontSize="9"
                 fontFamily="monospace"
                 textAnchor="middle"
@@ -283,8 +319,8 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
                   width="32"
                   height="32"
                   fill="none"
-                  stroke="#006CA8"
-                  strokeOpacity="0.35"
+                  stroke={svgColors.tie}
+                  strokeOpacity="0.4"
                   strokeDasharray="2 2"
                 />
                 <rect
@@ -292,14 +328,14 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
                   y={node.y - 4}
                   width="8"
                   height="8"
-                  fill="#182026"
-                  stroke="#FFFFFF"
+                  fill={svgColors.subFill}
+                  stroke={svgColors.subStroke}
                   strokeWidth="1.2"
                 />
                 <text
                   x={node.x + 12}
                   y={node.y - 10}
-                  fill="#182026"
+                  fill={svgColors.subLabel}
                   fontSize="10"
                   fontWeight="700"
                   fontFamily="monospace"
@@ -309,7 +345,7 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
                 <text
                   x={node.x + 12}
                   y={node.y + 2}
-                  fill="#52606D"
+                  fill={svgColors.subMeta}
                   fontSize="9"
                   fontFamily="monospace"
                 >
@@ -346,7 +382,7 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
                       width={pt.markerSize + 8}
                       height={pt.markerSize + 8}
                       fill="none"
-                      stroke="#182026"
+                      stroke={svgColors.focusStroke}
                       strokeWidth="1.5"
                     />
                   )}
@@ -357,7 +393,7 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
                     height={pt.markerSize}
                     fill={pt.color}
                     fillOpacity={isFocused ? 0.95 : 0.78}
-                    stroke="#FFFFFF"
+                    stroke={svgColors.markerStroke}
                     strokeWidth="1"
                   />
                 </g>
@@ -469,7 +505,7 @@ export function FeederBleedMap({ feeders }: FeederBleedMapProps) {
                     className={`flex w-full items-center justify-between border px-3 py-2 text-left text-xs transition-colors ${
                       active
                         ? "border-cyan-live bg-accent-soft"
-                        : "border-border-hairline bg-white hover:border-border-strong"
+                        : "border-border-hairline bg-panel hover:border-border-strong"
                     }`}
                   >
                     <div>

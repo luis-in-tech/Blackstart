@@ -3,6 +3,7 @@ import { Barlow, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/AppShell";
 import { RbacProvider } from "@/lib/rbac";
+import { ThemeProvider } from "@/lib/theme";
 import "./globals.css";
 
 const barlow = Barlow({
@@ -35,6 +36,8 @@ export const metadata: Metadata = {
     "Loss disaggregation, liquidity stress modeling, and performance-gated capital governance for Philippine rural electric cooperatives.",
 };
 
+const THEME_BOOTSTRAP_SCRIPT = `(function(){try{var t=localStorage.getItem("blackstart-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -43,12 +46,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${barlow.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
+      </head>
       <body className="min-h-screen bg-obsidian text-text-primary antialiased">
-        <RbacProvider>
-          <AppShell>{children}</AppShell>
-        </RbacProvider>
+        <ThemeProvider>
+          <RbacProvider>
+            <AppShell>{children}</AppShell>
+          </RbacProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

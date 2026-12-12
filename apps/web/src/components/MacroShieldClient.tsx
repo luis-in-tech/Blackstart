@@ -16,6 +16,7 @@ import { getCsrfHeaders } from "@/lib/csrf-client";
 import { runDeterministicMacroStress } from "@/lib/domain-engines";
 import { formatPHPCompact } from "@/lib/ph-format";
 import { MacroStressResponseSchema, type MacroStressResponse } from "@/lib/schemas";
+import { useBlackstartTheme } from "@/lib/theme";
 import { MacroScenarioPanel } from "@/components/MacroScenarioPanel";
 
 const INITIAL_PARAMS = {
@@ -30,9 +31,37 @@ const INITIAL_PARAMS = {
 const emptySubscribe = () => () => {};
 
 export function MacroShieldClient() {
+  const { theme } = useBlackstartTheme();
+  const isDark = theme === "dark";
   const headingId = useId();
   const modalTitleId = useId();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+
+  const chartPalette = isDark
+    ? {
+        grid: "#242A32",
+        axis: "#9AA6B4",
+        tooltipBg: "#0B0D10",
+        tooltipBorder: "#39424E",
+        tooltipText: "#F3F5F7",
+        p90Stroke: "#7AA2D4",
+        p90Fill: "rgba(122, 162, 212, 0.16)",
+        p10Stroke: "#F0A92D",
+        p10Fill: "rgba(240, 169, 45, 0.12)",
+        p50Stroke: "#2CA9E1",
+      }
+    : {
+        grid: "#E2E8F0",
+        axis: "#52606D",
+        tooltipBg: "#FFFFFF",
+        tooltipBorder: "#CBD5E1",
+        tooltipText: "#182026",
+        p90Stroke: "#3B5B8A",
+        p90Fill: "rgba(59, 91, 138, 0.14)",
+        p10Stroke: "#B45309",
+        p10Fill: "rgba(180, 83, 9, 0.10)",
+        p50Stroke: "#006CA8",
+      };
 
   const [fuelShockPct, setFuelShockPct] = useState(INITIAL_PARAMS.fuel_shock_pct);
   const [paxSilicaTapPct, setPaxSilicaTapPct] = useState(INITIAL_PARAMS.pax_silica_grid_tap_pct);
@@ -293,7 +322,7 @@ export function MacroShieldClient() {
             </div>
           </div>
 
-          <div className="border border-border-hairline bg-white/94 p-5">
+          <div className="border border-border-hairline bg-panel/94 p-5">
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-semibold text-text-primary">
@@ -313,44 +342,44 @@ export function MacroShieldClient() {
                     data={result.fan_series}
                     margin={{ top: 10, right: 16, left: 0, bottom: 0 }}
                   >
-                    <CartesianGrid stroke="#E2E8F0" strokeDasharray="3 3" />
+                    <CartesianGrid stroke={chartPalette.grid} strokeDasharray="3 3" />
                     <XAxis
                       dataKey="month_label"
-                      stroke="#52606D"
-                      tick={{ fontSize: 11, fill: "#52606D" }}
+                      stroke={chartPalette.axis}
+                      tick={{ fontSize: 11, fill: chartPalette.axis }}
                     />
                     <YAxis
-                      stroke="#52606D"
-                      tick={{ fontSize: 11, fill: "#52606D" }}
+                      stroke={chartPalette.axis}
+                      tick={{ fontSize: 11, fill: chartPalette.axis }}
                       unit="B"
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#FFFFFF",
-                        borderColor: "#CBD5E1",
+                        backgroundColor: chartPalette.tooltipBg,
+                        borderColor: chartPalette.tooltipBorder,
                         borderRadius: 0,
-                        color: "#182026",
+                        color: chartPalette.tooltipText,
                         fontSize: "12px",
                       }}
                     />
                     <Area
                       type="monotone"
                       dataKey="p90_liquidity_php_b"
-                      stroke="#3B5B8A"
-                      fill="rgba(59, 91, 138, 0.14)"
+                      stroke={chartPalette.p90Stroke}
+                      fill={chartPalette.p90Fill}
                       name="P90 Reserve (₱B)"
                     />
                     <Area
                       type="monotone"
                       dataKey="p10_liquidity_php_b"
-                      stroke="#B45309"
-                      fill="rgba(180, 83, 9, 0.10)"
+                      stroke={chartPalette.p10Stroke}
+                      fill={chartPalette.p10Fill}
                       name="P10 Stress (₱B)"
                     />
                     <Line
                       type="monotone"
                       dataKey="p50_liquidity_php_b"
-                      stroke="#006CA8"
+                      stroke={chartPalette.p50Stroke}
                       strokeWidth={2.5}
                       dot={false}
                       name="P50 Median (₱B)"
@@ -388,7 +417,7 @@ export function MacroShieldClient() {
       <dialog
         ref={dialogRef}
         aria-labelledby={modalTitleId}
-        className="m-auto w-full max-w-lg border border-border-strong bg-white p-6 text-text-primary shadow-xl"
+        className="m-auto w-full max-w-lg border border-border-strong bg-panel p-6 text-text-primary shadow-xl"
       >
         <h1 id={modalTitleId} className="text-lg font-bold text-amber-alert">
           NGCP / DU Interruptible Load Program (ILP) Dispatch Advisory
@@ -427,7 +456,7 @@ export function MacroShieldClient() {
             type="submit"
             value="close"
             autoFocus
-            className="bg-cyan-live px-4 py-2 text-xs font-semibold text-obsidian hover:bg-cyan-live/90"
+            className="bg-cyan-live px-4 py-2 text-xs font-semibold text-on-accent hover:bg-accent-hover"
           >
             Acknowledge Advisory
           </button>

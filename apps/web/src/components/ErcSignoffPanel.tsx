@@ -133,7 +133,7 @@ export function ErcSignoffPanel() {
                       void handleSign(spec.slot);
                     }}
                     disabled={busySlot !== null}
-                    className="inline-flex items-center gap-1.5 bg-cyan-live px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-50 print:hidden"
+                    className="inline-flex items-center gap-1.5 bg-cyan-live px-3.5 py-2 text-xs font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-50 print:hidden"
                   >
                     <PenLine className="size-3.5" aria-hidden="true" />
                     <span>
@@ -149,7 +149,7 @@ export function ErcSignoffPanel() {
                 )}
               </div>
 
-              <div className="mt-2 border-b border-slate-400 print:border-black" />
+              <div className="mt-2 border-b border-border-strong print:border-black" />
 
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted print:text-black">
                 <span>{spec.label}</span>
@@ -221,7 +221,7 @@ export function ErcSignoffPanel() {
               · Each signatory block accepts one submission per period from its assigned role.
             </div>
 
-            <span className="inline-flex items-center gap-1.5 border border-border-strong bg-white px-2.5 py-1 font-mono text-[11px] text-text-primary print:border-gray-400 print:bg-transparent print:text-black">
+            <span className="inline-flex items-center gap-1.5 border border-border-strong bg-panel px-2.5 py-1 font-mono text-[11px] text-text-primary print:border-gray-400 print:bg-transparent print:text-black">
               {state.storage === "postgres" ? (
                 <Database className="size-3.5 text-emerald-stable" aria-hidden="true" />
               ) : (

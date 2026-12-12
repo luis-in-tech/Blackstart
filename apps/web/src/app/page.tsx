@@ -84,7 +84,7 @@ export default function ExecutiveEntryPage() {
         {/* Left Section Index Rail (NREL Pattern) */}
         <aside className="hidden w-60 shrink-0 lg:block">
           <nav aria-label="Section index">
-            <ul className="divide-y divide-border-subtle border-y border-border-subtle bg-white/85 text-sm">
+            <ul className="divide-y divide-border-subtle border-y border-border-subtle bg-panel/85 text-sm">
               <li>
                 <a
                   href="#overview"
@@ -210,13 +210,13 @@ export default function ExecutiveEntryPage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/signup"
-                className="inline-flex items-center bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+                className="inline-flex items-center bg-cyan-live px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
               >
                 Create account
               </Link>
               <Link
                 href="/login"
-                className="inline-flex items-center border border-border-strong bg-white px-5 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-surface"
+                className="inline-flex items-center border border-border-strong bg-panel px-5 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-surface"
               >
                 Sign in
               </Link>
@@ -276,7 +276,7 @@ export default function ExecutiveEntryPage() {
               </div>
             </div>
 
-            <div className="table-region overflow-x-auto border border-border-hairline bg-white/94">
+            <div className="table-region overflow-x-auto border border-border-hairline bg-panel/94">
               <table className="w-full border-collapse text-left text-xs text-text-primary">
                 <thead>
                   <tr className="border-b border-border-hairline bg-surface-elevated font-mono text-[11px] text-ink-slate">
@@ -358,7 +358,7 @@ export default function ExecutiveEntryPage() {
               </p>
             </div>
 
-            <div className="table-region overflow-x-auto border border-border-hairline bg-white/94">
+            <div className="table-region overflow-x-auto border border-border-hairline bg-panel/94">
               <table className="w-full border-collapse text-left text-xs text-text-primary">
                 <thead>
                   <tr className="border-b border-border-hairline bg-surface-elevated font-mono text-[11px] text-ink-slate">

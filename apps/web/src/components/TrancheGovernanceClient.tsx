@@ -78,7 +78,7 @@ export function TrancheGovernanceClient() {
           <button
             type="button"
             onClick={handleExportErcReport}
-            className="inline-flex items-center gap-1.5 border border-cyan-live bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-accent-hover"
+            className="inline-flex items-center gap-1.5 border border-cyan-live bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-on-accent hover:bg-accent-hover"
           >
             <Download className="size-3.5" aria-hidden="true" />
             <span>Export ERC Audit JSON</span>
@@ -86,7 +86,7 @@ export function TrancheGovernanceClient() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 border border-border-strong bg-white px-3.5 py-2 font-mono text-xs text-text-primary hover:bg-surface"
+            className="inline-flex items-center gap-1.5 border border-border-strong bg-panel px-3.5 py-2 font-mono text-xs text-text-primary hover:bg-surface"
           >
             <Printer className="size-3.5" aria-hidden="true" />
             <span>Print Summary</span>
@@ -122,19 +122,19 @@ export function TrancheGovernanceClient() {
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="border border-border-hairline bg-white/94 p-3.5">
+            <div className="border border-border-hairline bg-panel/94 p-3.5">
               <div className="font-mono text-[11px] text-text-muted">RECOVERABLE LOSS CASHFLOW</div>
               <div className="tabular-nums-mono mt-1 text-lg font-bold text-emerald-stable">
                 {formatPHPCompact(totalAnnualRecoveredPhp)}/yr
               </div>
             </div>
-            <div className="border border-border-hairline bg-white/94 p-3.5">
+            <div className="border border-border-hairline bg-panel/94 p-3.5">
               <div className="font-mono text-[11px] text-text-muted">NET YEAR-1 GAIN</div>
               <div className="tabular-nums-mono mt-1 text-lg font-bold text-cyan-live">
                 {formatPHPCompact(netFirstYearGainPhp)}
               </div>
             </div>
-            <div className="border border-border-hairline bg-white/94 p-3.5">
+            <div className="border border-border-hairline bg-panel/94 p-3.5">
               <div className="font-mono text-[11px] text-text-muted">ROI MULTIPLE</div>
               <div className="tabular-nums-mono mt-1 text-lg font-bold text-text-primary">
                 {roiMultiple.toFixed(2)}x
@@ -154,7 +154,7 @@ export function TrancheGovernanceClient() {
             <button
               type="button"
               onClick={() => setSimulatedConfidenceOverride(null)}
-              className="border border-border-strong bg-white px-3 py-1.5 font-mono text-xs text-text-primary hover:border-cyan-live"
+              className="border border-border-strong bg-panel px-3 py-1.5 font-mono text-xs text-text-primary hover:border-cyan-live"
             >
               Use Live EC Scores
             </button>
@@ -185,7 +185,7 @@ export function TrancheGovernanceClient() {
               <button
                 type="button"
                 onClick={() => setSimulatedCollectionOverride(null)}
-                className="border border-border-strong bg-white px-3 py-1.5 font-mono text-xs text-text-primary hover:border-cyan-live"
+                className="border border-border-strong bg-panel px-3 py-1.5 font-mono text-xs text-text-primary hover:border-cyan-live"
               >
                 Use Live Collection Scores
               </button>
@@ -209,7 +209,7 @@ export function TrancheGovernanceClient() {
       </div>
 
       {/* Responsive Tranche Governance Table */}
-      <div className="border border-border-hairline bg-white/94 p-5">
+      <div className="border border-border-hairline bg-panel/94 p-5">
         <div
           tabIndex={0}
           role="region"

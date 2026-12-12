@@ -135,7 +135,7 @@ export function SignupFormClient() {
               setFullName(e.target.value);
               if (errorMessage !== null) setErrorMessage(null);
             }}
-            className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
+            className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
           />
         </div>
 
@@ -160,7 +160,7 @@ export function SignupFormClient() {
                 setEmail(e.target.value);
                 if (errorMessage !== null) setErrorMessage(null);
               }}
-              className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
+              className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
             />
           </div>
 
@@ -180,7 +180,7 @@ export function SignupFormClient() {
                 setOrganizationName(e.target.value);
                 if (errorMessage !== null) setErrorMessage(null);
               }}
-              className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary focus:border-cyan-live"
+              className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary focus:border-cyan-live"
             />
           </div>
         </div>
@@ -195,7 +195,7 @@ export function SignupFormClient() {
             aria-describedby={roleHelpId}
             value={role}
             onChange={(e) => setRole(e.target.value as BlackstartRole)}
-            className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary focus:border-cyan-live"
+            className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary focus:border-cyan-live"
           >
             {BLACKSTART_ROLES.map((item) => (
               <option key={item.role} value={item.role}>
@@ -250,7 +250,7 @@ export function SignupFormClient() {
               setPassword(e.target.value);
               if (errorMessage !== null) setErrorMessage(null);
             }}
-            className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
+            className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
           />
 
           <div className="flex items-center justify-between gap-3 pt-1">
@@ -263,7 +263,7 @@ export function SignupFormClient() {
                       ? strength.score >= 4
                         ? "bg-emerald-stable"
                         : "bg-cyan-live"
-                      : "bg-slate-200"
+                      : "bg-border-strong"
                   }`}
                 />
               ))}
@@ -299,7 +299,7 @@ export function SignupFormClient() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-accent-hover disabled:opacity-60"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
         >
           <span>{submitting ? "Creating account..." : "Create account"}</span>
           <ArrowRight className="size-4" aria-hidden="true" />

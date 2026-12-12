@@ -178,7 +178,7 @@ export function InviteAcceptClient({ token }: { token: string }) {
                 autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
+                className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
               />
             </div>
 
@@ -202,7 +202,7 @@ export function InviteAcceptClient({ token }: { token: string }) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
             >
               <span>{submitting ? "Activating Account..." : "Accept Invitation & Sign In"}</span>
               <ArrowRight className="size-4" aria-hidden="true" />

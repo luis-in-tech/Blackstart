@@ -115,7 +115,7 @@ export function TrancheDecisionLog({
   }
 
   return (
-    <div className="border border-border-hairline bg-white/94 p-5">
+    <div className="border border-border-hairline bg-panel/94 p-5">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border-hairline pb-4">
         <div>
           <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-cyan-live">
@@ -165,14 +165,14 @@ export function TrancheDecisionLog({
               value={scenarioNote}
               onChange={(e) => setScenarioNote(e.target.value)}
               placeholder="e.g., Q4 SORECO-II metering verification review"
-              className="mt-1 w-full border border-border-strong bg-white px-3 py-2 text-xs text-text-primary outline-none focus:border-cyan-live"
+              className="mt-1 w-full border border-border-strong bg-panel px-3 py-2 text-xs text-text-primary outline-none focus:border-cyan-live"
             />
           </div>
 
           <button
             type="submit"
             disabled={recording}
-            className="inline-flex items-center justify-center gap-1.5 border border-cyan-live bg-cyan-live px-4 py-2 font-mono text-xs font-semibold text-white hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-1.5 border border-cyan-live bg-cyan-live px-4 py-2 font-mono text-xs font-semibold text-on-accent hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             <ClipboardCheck className="size-3.5" aria-hidden="true" />
             <span>{recording ? "Recording..." : "Record Gate Snapshot"}</span>
@@ -237,14 +237,14 @@ export function TrancheDecisionLog({
                     onClick={() =>
                       setExpandedEvalId(isExpanded ? null : item.evaluationId)
                     }
-                    className="border border-border-strong bg-white px-3 py-1 font-mono text-[11px] text-text-primary hover:border-cyan-live hover:text-cyan-live"
+                    className="border border-border-strong bg-panel px-3 py-1 font-mono text-[11px] text-text-primary hover:border-cyan-live hover:text-cyan-live"
                   >
                     {isExpanded ? "Hide Breakdown" : `Inspect (${item.rows.length})`}
                   </button>
                 </div>
 
                 {isExpanded ? (
-                  <div className="overflow-x-auto border-t border-border-hairline bg-white px-4 py-3">
+                  <div className="overflow-x-auto border-t border-border-hairline bg-panel px-4 py-3">
                     <table className="w-full border-collapse text-left text-xs">
                       <thead>
                         <tr className="border-b border-border-hairline font-mono text-[11px] text-text-muted">

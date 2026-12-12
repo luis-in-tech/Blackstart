@@ -114,7 +114,7 @@ export function ErcReportClient() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+            className="inline-flex items-center gap-1.5 bg-cyan-live px-3.5 py-2 font-mono text-xs font-semibold text-on-accent transition-colors hover:bg-accent-hover"
           >
             <Printer className="size-3.5" aria-hidden="true" />
             <span>Save as PDF / Print</span>
@@ -122,7 +122,7 @@ export function ErcReportClient() {
           <button
             type="button"
             onClick={handleExportFilingJson}
-            className="inline-flex items-center gap-1.5 border border-border-strong bg-white px-3.5 py-2 font-mono text-xs font-medium text-text-primary transition-colors hover:bg-surface"
+            className="inline-flex items-center gap-1.5 border border-border-strong bg-panel px-3.5 py-2 font-mono text-xs font-medium text-text-primary transition-colors hover:bg-surface"
           >
             <Download className="size-3.5" aria-hidden="true" />
             <span>Export ERC Filing JSON</span>
@@ -218,7 +218,7 @@ export function ErcReportClient() {
         <h2 id={`${headingId}-seg`} className="text-lg font-semibold text-text-primary print:text-black">
           1. Loss segregation by electric cooperative
         </h2>
-        <div className="table-region overflow-x-auto border border-border-hairline bg-white/94 print:border-gray-400 print:bg-transparent">
+        <div className="table-region overflow-x-auto border border-border-hairline bg-panel/94 print:border-gray-400 print:bg-transparent">
           <table className="w-full border-collapse text-left text-xs text-text-primary print:text-black">
             <thead>
               <tr>
@@ -284,7 +284,7 @@ export function ErcReportClient() {
         <h2 id={`${headingId}-top`} className="text-lg font-semibold text-text-primary print:text-black">
           2. Top 10 feeders by unrecovered cost (priority CAPEX targets)
         </h2>
-        <div className="table-region overflow-x-auto border border-border-hairline bg-white/94 print:border-gray-400 print:bg-transparent">
+        <div className="table-region overflow-x-auto border border-border-hairline bg-panel/94 print:border-gray-400 print:bg-transparent">
           <table className="w-full border-collapse text-left text-xs text-text-primary print:text-black">
             <thead>
               <tr>
@@ -329,7 +329,7 @@ export function ErcReportClient() {
         <h2 id={`${headingId}-gates`} className="text-lg font-semibold text-text-primary print:text-black">
           3. Capital tranche gate status
         </h2>
-        <div className="table-region overflow-x-auto border border-border-hairline bg-white/94 print:border-gray-400 print:bg-transparent">
+        <div className="table-region overflow-x-auto border border-border-hairline bg-panel/94 print:border-gray-400 print:bg-transparent">
           <table className="w-full border-collapse text-left text-xs text-text-primary print:text-black">
             <thead>
               <tr>

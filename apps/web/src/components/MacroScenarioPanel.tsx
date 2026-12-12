@@ -116,7 +116,7 @@ export function MacroScenarioPanel({ currentParams, onLoadParams }: MacroScenari
   }
 
   return (
-    <div className="border border-border-hairline bg-white/94 p-5">
+    <div className="border border-border-hairline bg-panel/94 p-5">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border-hairline pb-4">
         <div>
           <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-cyan-live">
@@ -164,14 +164,14 @@ export function MacroScenarioPanel({ currentParams, onLoadParams }: MacroScenari
               value={label}
               onChange={(e) => setLabel(e.target.value)}
               placeholder="e.g., El Niño 25% + Pax Silica 60% Tap + 65% PSA"
-              className="mt-1 w-full border border-border-strong bg-white px-3 py-2 text-xs text-text-primary outline-none focus:border-cyan-live"
+              className="mt-1 w-full border border-border-strong bg-panel px-3 py-2 text-xs text-text-primary outline-none focus:border-cyan-live"
             />
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center justify-center gap-1.5 border border-cyan-live bg-cyan-live px-4 py-2 font-mono text-xs font-semibold text-white hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-1.5 border border-cyan-live bg-cyan-live px-4 py-2 font-mono text-xs font-semibold text-on-accent hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             <BookmarkPlus className="size-3.5" aria-hidden="true" />
             <span>{saving ? "Saving..." : "Save Snapshot"}</span>
@@ -254,7 +254,7 @@ export function MacroScenarioPanel({ currentParams, onLoadParams }: MacroScenari
                     <button
                       type="button"
                       onClick={() => onLoadParams(run.params)}
-                      className="inline-flex items-center gap-1 border border-border-strong bg-white px-2.5 py-1 font-mono text-[11px] text-text-primary hover:border-cyan-live hover:text-cyan-live"
+                      className="inline-flex items-center gap-1 border border-border-strong bg-panel px-2.5 py-1 font-mono text-[11px] text-text-primary hover:border-cyan-live hover:text-cyan-live"
                     >
                       <Play className="size-3" aria-hidden="true" />
                       <span>Load</span>

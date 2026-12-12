@@ -43,6 +43,7 @@ import {
 import { PARTNER_ECS, SAMPLE_MESSY_EC_CSV } from "@/lib/ph-grid-data";
 import { evaluateTranches } from "@/lib/tranche-evaluation";
 import { hashConsumerAccount } from "@/lib/privacy";
+import { DEFAULT_THEME, normalizeTheme } from "@/lib/theme";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { signSessionToken, verifySessionToken } from "@/lib/session-token";
 
@@ -371,5 +372,14 @@ describe("Blackstart Domain & Security Engines", () => {
     const list = await listGateEvaluations(DEFAULT_ORGANIZATION_ID, 10);
     expect(list[0]?.evaluationId).toBe(evaluation.evaluationId);
     expect(list[0]?.rows).toHaveLength(simulated.length);
+  });
+
+  it("defaults to dark (black) theme and normalizes valid light/dark values", () => {
+    expect(DEFAULT_THEME).toBe("dark");
+    expect(normalizeTheme(null)).toBe("dark");
+    expect(normalizeTheme(undefined)).toBe("dark");
+    expect(normalizeTheme("invalid")).toBe("dark");
+    expect(normalizeTheme("dark")).toBe("dark");
+    expect(normalizeTheme("light")).toBe("light");
   });
 });

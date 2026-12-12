@@ -90,7 +90,7 @@ export function PasswordStrengthField({
         aria-describedby={helpId}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="min-h-11 border border-border-strong bg-white px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
+        className="min-h-11 border border-border-strong bg-panel px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-cyan-live"
       />
 
       <div className="flex items-center justify-between gap-3 pt-1">
@@ -103,7 +103,7 @@ export function PasswordStrengthField({
                   ? strength.score >= 4
                     ? "bg-emerald-stable"
                     : "bg-cyan-live"
-                  : "bg-slate-200"
+                  : "bg-border-strong"
               }`}
             />
           ))}

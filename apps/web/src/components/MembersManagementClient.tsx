@@ -307,7 +307,7 @@ export function MembersManagementClient() {
                   onClick={() => {
                     void handleCopyUrl(issuedBanner.url);
                   }}
-                  className="inline-flex items-center gap-1.5 bg-cyan-live px-3 py-1.5 font-mono text-xs font-semibold text-obsidian hover:bg-cyan-live/90"
+                  className="inline-flex items-center gap-1.5 bg-cyan-live px-3 py-1.5 font-mono text-xs font-semibold text-on-accent hover:bg-accent-hover"
                 >
                   {copiedUrl ? (
                     <>
@@ -325,13 +325,13 @@ export function MembersManagementClient() {
                   type="button"
                   aria-label="Dismiss link banner"
                   onClick={() => setIssuedBanner(null)}
-                  className="border border-border-strong bg-white p-1.5 text-text-muted hover:text-text-primary"
+                  className="border border-border-strong bg-panel p-1.5 text-text-muted hover:text-text-primary"
                 >
                   <X className="size-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
-            <div className="mt-3 overflow-x-auto border border-border-hairline bg-white px-3 py-2 font-mono text-xs text-text-primary">
+            <div className="mt-3 overflow-x-auto border border-border-hairline bg-panel px-3 py-2 font-mono text-xs text-text-primary">
               {issuedBanner.url}
             </div>
           </div>
@@ -369,7 +369,7 @@ export function MembersManagementClient() {
               placeholder="teammate@ec-partner.ph"
               value={inviteEmail}
               onChange={(e) => setInviteEmail(e.target.value)}
-              className="min-h-11 border border-border-strong bg-white px-3.5 py-2 text-sm text-text-primary placeholder:text-text-muted/60 disabled:opacity-50"
+              className="min-h-11 border border-border-strong bg-panel px-3.5 py-2 text-sm text-text-primary placeholder:text-text-muted/60 disabled:opacity-50"
             />
           </div>
 
@@ -382,7 +382,7 @@ export function MembersManagementClient() {
               disabled={!isOrgAdmin || submittingInvite}
               value={inviteRole}
               onChange={(e) => setInviteRole(e.target.value as BlackstartRole)}
-              className="min-h-11 border border-border-strong bg-white px-3.5 py-2 text-sm text-text-primary disabled:opacity-50"
+              className="min-h-11 border border-border-strong bg-panel px-3.5 py-2 text-sm text-text-primary disabled:opacity-50"
             >
               {BLACKSTART_ROLES.map((entry) => (
                 <option key={entry.role} value={entry.role}>
@@ -396,7 +396,7 @@ export function MembersManagementClient() {
             <button
               type="submit"
               disabled={!isOrgAdmin || submittingInvite}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-cyan-live/90 disabled:opacity-50"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 bg-cyan-live px-4 py-2 text-xs font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-50"
             >
               <UserPlus className="size-3.5 shrink-0" aria-hidden="true" />
               <span>{submittingInvite ? "Creating..." : "Create Invitation"}</span>
@@ -406,7 +406,7 @@ export function MembersManagementClient() {
       </form>
 
       {/* Members Roster */}
-      <div className="border border-border-hairline bg-white/94 p-5">
+      <div className="border border-border-hairline bg-panel/94 p-5">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-base font-semibold text-text-primary">Members</h2>
           <span className="font-mono text-xs text-text-muted">
@@ -466,7 +466,7 @@ export function MembersManagementClient() {
                                   role: e.target.value as BlackstartRole,
                                 });
                               }}
-                              className="border border-border-strong bg-white px-2.5 py-1.5 text-xs text-text-primary disabled:opacity-50"
+                              className="border border-border-strong bg-panel px-2.5 py-1.5 text-xs text-text-primary disabled:opacity-50"
                             >
                               {BLACKSTART_ROLES.map((entry) => (
                                 <option key={entry.role} value={entry.role}>
@@ -521,7 +521,7 @@ export function MembersManagementClient() {
                                   isOrgAdmin: !member.isOrgAdmin,
                                 });
                               }}
-                              className="inline-flex items-center gap-1.5 border border-border-strong bg-white px-2.5 py-1.5 font-mono text-[11px] text-text-primary transition-colors hover:border-cyan-live disabled:opacity-50"
+                              className="inline-flex items-center gap-1.5 border border-border-strong bg-panel px-2.5 py-1.5 font-mono text-[11px] text-text-primary transition-colors hover:border-cyan-live disabled:opacity-50"
                             >
                               <ShieldCheck className="size-3.5 text-cyan-live" aria-hidden="true" />
                               <span>{member.isOrgAdmin ? "Remove admin" : "Make admin"}</span>
@@ -533,7 +533,7 @@ export function MembersManagementClient() {
                               onClick={() => {
                                 void handleIssueResetLink(member);
                               }}
-                              className="inline-flex items-center gap-1.5 border border-border-strong bg-white px-2.5 py-1.5 font-mono text-[11px] text-text-primary transition-colors hover:border-cyan-live disabled:opacity-50"
+                              className="inline-flex items-center gap-1.5 border border-border-strong bg-panel px-2.5 py-1.5 font-mono text-[11px] text-text-primary transition-colors hover:border-cyan-live disabled:opacity-50"
                             >
                               <KeyRound className="size-3.5 text-cyan-live" aria-hidden="true" />
                               <span>Reset link</span>
@@ -595,7 +595,7 @@ export function MembersManagementClient() {
               return (
                 <li
                   key={inv.id}
-                  className="flex flex-wrap items-center justify-between gap-3 border border-border-hairline bg-white px-4 py-3 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-3 border border-border-hairline bg-panel px-4 py-3 text-xs"
                 >
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="font-mono font-semibold text-text-primary">{inv.email}</span>

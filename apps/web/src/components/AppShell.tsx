@@ -11,7 +11,9 @@ import {
   GitBranch,
   LogOut,
   Menu,
+  Moon,
   ShieldAlert,
+  Sun,
   Users,
   WifiOff,
   X,
@@ -20,6 +22,7 @@ import { AntigravityGridCanvas } from "@/components/AntigravityGridCanvas";
 import { BlackstartLogo } from "@/components/BlackstartLogo";
 import { formatManilaTimestamp } from "@/lib/ph-format";
 import { BLACKSTART_ROLES, useBlackstartRbac, type BlackstartRole } from "@/lib/rbac";
+import { useBlackstartTheme } from "@/lib/theme";
 
 const WORKSPACE_LINKS = [
   { href: "/dashboard/macro-shield", label: "Macro Shield", sub: "Pax Silica & Monte Carlo", icon: ShieldAlert },
@@ -37,6 +40,45 @@ const PROGRAM_NAV_LINKS = [
   { href: "/#security", label: "Controls", exact: false },
   { href: "/dashboard/erc-report", label: "ERC Filing", exact: true },
 ] as const;
+
+function ThemeSwitcher() {
+  const { theme, setTheme } = useBlackstartTheme();
+
+  return (
+    <div
+      role="group"
+      aria-label="Color theme"
+      className="inline-flex border border-border-strong bg-panel font-mono text-[11px]"
+    >
+      <button
+        type="button"
+        aria-pressed={theme === "dark"}
+        onClick={() => setTheme("dark")}
+        className={`inline-flex items-center gap-1 px-2.5 py-1.5 transition-colors ${
+          theme === "dark"
+            ? "bg-cyan-live font-semibold text-on-accent"
+            : "text-text-muted hover:bg-surface hover:text-text-primary"
+        }`}
+      >
+        <Moon className="size-3" aria-hidden="true" />
+        <span>Black</span>
+      </button>
+      <button
+        type="button"
+        aria-pressed={theme === "light"}
+        onClick={() => setTheme("light")}
+        className={`inline-flex items-center gap-1 border-l border-border-strong px-2.5 py-1.5 transition-colors ${
+          theme === "light"
+            ? "bg-cyan-live font-semibold text-on-accent"
+            : "text-text-muted hover:bg-surface hover:text-text-primary"
+        }`}
+      >
+        <Sun className="size-3" aria-hidden="true" />
+        <span>White</span>
+      </button>
+    </div>
+  );
+}
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -70,19 +112,20 @@ export function AppShell({ children }: { children: ReactNode }) {
         <AntigravityGridCanvas mode="backdrop" showControls={true} />
 
         <header className="relative z-20 print:hidden">
-          {/* Tier 1: White Institutional Brand Bar */}
-          <div className="border-b border-border-hairline bg-white/95">
-            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+          {/* Tier 1: Institutional Brand Bar */}
+          <div className="border-b border-border-hairline bg-panel/95">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
               <Link href="/" className="inline-flex items-center">
                 <BlackstartLogo size="md" />
               </Link>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <ThemeSwitcher />
                 {user !== null ? (
                   <>
                     <Link
                       href="/dashboard/macro-shield"
-                      className="inline-flex items-center gap-1.5 bg-cyan-live px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+                      className="inline-flex items-center gap-1.5 bg-cyan-live px-4 py-2 text-xs font-semibold text-on-accent transition-colors hover:bg-accent-hover"
                     >
                       <span>Open console</span>
                       <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -92,7 +135,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       onClick={() => {
                         void logout();
                       }}
-                      className="border border-border-strong bg-white px-3.5 py-2 text-xs font-medium text-text-muted transition-colors hover:bg-surface hover:text-text-primary"
+                      className="border border-border-strong bg-panel px-3.5 py-2 text-xs font-medium text-text-muted transition-colors hover:bg-surface hover:text-text-primary"
                     >
                       Sign out
                     </button>
@@ -101,13 +144,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <>
                     <Link
                       href="/login"
-                      className="border border-border-strong bg-white px-4 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-surface"
+                      className="border border-border-strong bg-panel px-4 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-surface"
                     >
                       Sign in
                     </Link>
                     <Link
                       href="/signup"
-                      className="inline-flex items-center gap-1.5 bg-cyan-live px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+                      className="inline-flex items-center gap-1.5 bg-cyan-live px-4 py-2 text-xs font-semibold text-on-accent transition-colors hover:bg-accent-hover"
                     >
                       <span>Create account</span>
                       <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -118,7 +161,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          {/* Tier 2: Warm Stone Program Band */}
+          {/* Tier 2: Program Band */}
           <div className="border-b border-border-hairline bg-surface-elevated/95">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 sm:px-8">
               <span className="py-2.5 font-display text-lg font-semibold tracking-tight text-ink-slate">
@@ -135,7 +178,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       aria-current={isActive ? "page" : undefined}
                       className={
                         isActive
-                          ? "bg-tab-active px-4 py-3 text-sm font-medium text-white"
+                          ? "bg-tab-active px-4 py-3 text-sm font-medium text-tab-active-text"
                           : "px-4 py-3 text-sm font-medium text-ink-slate transition-colors hover:bg-tab-hover"
                       }
                     >
@@ -161,7 +204,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <AntigravityGridCanvas mode="backdrop" showControls={true} />
 
       {/* Desktop Left Sidebar Rail */}
-      <aside className="relative z-20 hidden w-64 shrink-0 flex-col justify-between border-r border-border-hairline bg-white/94 p-5 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto print:hidden">
+      <aside className="relative z-20 hidden w-64 shrink-0 flex-col justify-between border-r border-border-hairline bg-panel/94 p-5 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto print:hidden">
         <div className="space-y-6">
           <Link href="/" className="inline-flex items-center px-1">
             <BlackstartLogo size="sm" subtitle="Governance Console" />
@@ -236,7 +279,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             onClick={() => {
               void logout();
             }}
-            className="flex w-full items-center justify-center gap-2 border border-border-strong bg-white px-3.5 py-2 text-xs font-medium text-text-muted transition-colors hover:border-red-bleed/50 hover:text-red-bleed"
+            className="flex w-full items-center justify-center gap-2 border border-border-strong bg-panel px-3.5 py-2 text-xs font-medium text-text-muted transition-colors hover:border-red-bleed/50 hover:text-red-bleed"
           >
             <LogOut className="size-3.5" aria-hidden="true" />
             <span>Sign out</span>
@@ -254,7 +297,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 aria-label="Toggle workspace menu"
                 aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="inline-flex size-9 items-center justify-center border border-border-strong bg-white text-text-primary lg:hidden"
+                className="inline-flex size-9 items-center justify-center border border-border-strong bg-panel text-text-primary lg:hidden"
               >
                 {mobileMenuOpen ? (
                   <X className="size-4" aria-hidden="true" />
@@ -282,7 +325,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               </span>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <ThemeSwitcher />
               <label htmlFor="rbac-role-select" className="sr-only">
                 Active Governance View
               </label>
@@ -290,7 +334,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 id="rbac-role-select"
                 value={activeRole}
                 onChange={(event) => setActiveRole(event.target.value as BlackstartRole)}
-                className="border border-border-strong bg-white px-3 py-1.5 font-mono text-xs text-text-primary"
+                className="border border-border-strong bg-panel px-3 py-1.5 font-mono text-xs text-text-primary"
               >
                 {BLACKSTART_ROLES.map((entry) => (
                   <option key={entry.role} value={entry.role}>
@@ -302,7 +346,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           {currentRoleMeta !== undefined && (
-            <div className="border-t border-border-subtle bg-white/94 px-5 py-1.5 text-xs text-text-muted lg:px-10">
+            <div className="border-t border-border-subtle bg-panel/94 px-5 py-1.5 text-xs text-text-muted lg:px-10">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span>
                   <strong className="font-mono text-cyan-live">{currentRoleMeta.badge}</strong> —{" "}
@@ -318,7 +362,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {mobileMenuOpen && (
             <nav
               aria-label="Mobile workspace navigation"
-              className="border-t border-border-hairline bg-white p-4 lg:hidden"
+              className="border-t border-border-hairline bg-panel p-4 lg:hidden"
             >
               <div className="grid gap-2 sm:grid-cols-2">
                 {WORKSPACE_LINKS.map((item) => {
@@ -361,7 +405,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <Link
                     href="/"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="border border-border-strong bg-white px-3 py-2 text-xs text-text-muted hover:text-text-primary"
+                    className="border border-border-strong bg-panel px-3 py-2 text-xs text-text-muted hover:text-text-primary"
                   >
                     Overview
                   </Link>
