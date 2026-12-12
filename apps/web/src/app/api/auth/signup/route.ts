@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { attachSessionCookies, verifyCsrfAndOrigin } from "@/lib/auth";
-import { createUserAccount } from "@/lib/auth-store";
+import { createUserAccount, recordSecurityAuditEvent } from "@/lib/auth-store";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { AuthRoleSchema, signSessionToken } from "@/lib/session-token";
 
@@ -35,18 +35,24 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
 
+  let rawBody: unknown;
   try {
-    const rawBody: unknown = await request.json();
-    const parsed = SignupPayloadSchema.safeParse(rawBody);
-    if (!parsed.success) {
-      const firstIssue = parsed.error.issues[0];
-      return NextResponse.json(
-        { error: firstIssue ? firstIssue.message : "Invalid sign-up payload." },
-        { status: 400 },
-      );
-    }
+    rawBody = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+  }
 
-    const user = createUserAccount(parsed.data);
+  const parsed = SignupPayloadSchema.safeParse(rawBody);
+  if (!parsed.success) {
+    const firstIssue = parsed.error.issues[0];
+    return NextResponse.json(
+      { error: firstIssue ? firstIssue.message : "Invalid sign-up payload." },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const user = await createUserAccount(parsed.data);
     const token = await signSessionToken({
       sub: user.id,
       email: user.email,
@@ -56,11 +62,20 @@ export async function POST(request: Request): Promise<NextResponse> {
       role: user.role,
     });
 
+    await recordSecurityAuditEvent({
+      organizationId: user.organizationId,
+      actorUserId: user.id,
+      eventType: "signup_success",
+      ipAddress: clientIp,
+    });
+
     const response = NextResponse.json({ user }, { status: 201 });
     attachSessionCookies(response, token);
     return response;
   } catch (error: unknown) {
+    console.error("Signup error:", error);
     const message = error instanceof Error ? error.message : "Unable to register account.";
-    return NextResponse.json({ error: message }, { status: 409 });
+    const status = message.toLowerCase().includes("already exists") ? 409 : 500;
+    return NextResponse.json({ error: message }, { status });
   }
 }

@@ -2,21 +2,33 @@
 
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
-import { ArrowRight, Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { BLACKSTART_ROLES, useBlackstartRbac, type BlackstartRole } from "@/lib/rbac";
 
-function evaluatePasswordStrength(password: string): {
+function evaluatePasswordRules(password: string): {
+  minLength: boolean;
+  mixedCase: boolean;
+  hasNumber: boolean;
+  hasSymbol: boolean;
   score: number;
   label: string;
 } {
-  let score = 0;
-  if (password.length >= 10) score += 1;
-  if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score += 1;
-  if (/[0-9]/.test(password)) score += 1;
-  if (/[^A-Za-z0-9]/.test(password)) score += 1;
+  const minLength = password.length >= 10;
+  const mixedCase = /[A-Z]/.test(password) && /[a-z]/.test(password);
+  const hasNumber = /[0-9]/.test(password);
+  const hasSymbol = /[^A-Za-z0-9]/.test(password);
 
+  const score = [minLength, mixedCase, hasNumber, hasSymbol].filter(Boolean).length;
   const labels = ["Weak", "Fair", "Good", "Strong", "Hardened"] as const;
-  return { score, label: labels[score] ?? "Weak" };
+
+  return {
+    minLength,
+    mixedCase,
+    hasNumber,
+    hasSymbol,
+    score,
+    label: labels[score] ?? "Weak",
+  };
 }
 
 export function SignupFormClient() {
@@ -25,6 +37,7 @@ export function SignupFormClient() {
   const emailId = useId();
   const orgId = useId();
   const roleId = useId();
+  const roleHelpId = useId();
   const passwordId = useId();
   const passwordHelpId = useId();
   const toggleWarningId = useId();
@@ -40,7 +53,8 @@ export function SignupFormClient() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const strength = evaluatePasswordStrength(password);
+  const strength = evaluatePasswordRules(password);
+  const selectedRoleMeta = BLACKSTART_ROLES.find((item) => item.role === role);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
@@ -75,11 +89,18 @@ export function SignupFormClient() {
     }
   }
 
+  const passwordRules = [
+    { label: "10+ chars", met: strength.minLength },
+    { label: "Upper & lower", met: strength.mixedCase },
+    { label: "Number", met: strength.hasNumber },
+    { label: "Symbol", met: strength.hasSymbol },
+  ] as const;
+
   return (
     <div className="glass-panel w-full max-w-lg rounded-2xl p-7 sm:p-9">
       <div className="inline-flex items-center gap-2 rounded-full border border-cyan-live/35 bg-cyan-live/10 px-3 py-1 font-mono text-[11px] text-cyan-live">
         <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>SCRYPT + MULTI-TENANT RLS PROVISIONING</span>
+        <span>NEW OPERATOR ACCOUNT</span>
       </div>
 
       <h1 id={headingId} className="mt-4 text-2xl font-bold tracking-tight text-text-primary">
@@ -107,12 +128,16 @@ export function SignupFormClient() {
             name="fullName"
             type="text"
             required
+            placeholder="Juan Dela Cruz"
             autoComplete="name"
             maxLength={120}
             enterKeyHint="next"
             value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
+            onChange={(e) => {
+              setFullName(e.target.value);
+              if (errorMessage !== null) setErrorMessage(null);
+            }}
+            className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/50"
           />
         </div>
 
@@ -126,14 +151,18 @@ export function SignupFormClient() {
               name="email"
               type="email"
               required
+              placeholder="juan@ec-partner.ph"
               autoComplete="email"
               autoCorrect="off"
               autoCapitalize="none"
               spellCheck={false}
               enterKeyHint="next"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (errorMessage !== null) setErrorMessage(null);
+              }}
+              className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/50"
             />
           </div>
 
@@ -149,7 +178,10 @@ export function SignupFormClient() {
               autoComplete="organization"
               enterKeyHint="next"
               value={organizationName}
-              onChange={(e) => setOrganizationName(e.target.value)}
+              onChange={(e) => {
+                setOrganizationName(e.target.value);
+                if (errorMessage !== null) setErrorMessage(null);
+              }}
               className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
             />
           </div>
@@ -162,6 +194,7 @@ export function SignupFormClient() {
           <select
             id={roleId}
             name="role"
+            aria-describedby={roleHelpId}
             value={role}
             onChange={(e) => setRole(e.target.value as BlackstartRole)}
             className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
@@ -172,6 +205,11 @@ export function SignupFormClient() {
               </option>
             ))}
           </select>
+          {selectedRoleMeta !== undefined && (
+            <p id={roleHelpId} className="text-[11px] text-text-muted">
+              {selectedRoleMeta.scopeSummary}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -204,6 +242,7 @@ export function SignupFormClient() {
             type={showPassword ? "text" : "password"}
             required
             minLength={10}
+            placeholder="Create a strong password"
             autoComplete="new-password"
             enterKeyHint="done"
             aria-describedby={passwordHelpId}
@@ -213,7 +252,7 @@ export function SignupFormClient() {
               setPassword(e.target.value);
               if (errorMessage !== null) setErrorMessage(null);
             }}
-            className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary"
+            className="min-h-11 rounded-xl border border-[rgba(148,163,184,0.22)] bg-obsidian/90 px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/50"
           />
 
           <div className="flex items-center justify-between gap-3 pt-1">
@@ -234,9 +273,21 @@ export function SignupFormClient() {
             <span className="font-mono text-[11px] text-text-muted">{strength.label}</span>
           </div>
 
-          <span id={passwordHelpId} className="text-[11px] text-text-muted">
-            Minimum 10 characters with uppercase, lowercase, number, and symbol.
-          </span>
+          <div id={passwordHelpId} className="flex flex-wrap gap-1.5 pt-0.5">
+            {passwordRules.map((rule) => (
+              <span
+                key={rule.label}
+                className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] ${
+                  rule.met
+                    ? "border-emerald-stable/40 bg-emerald-stable/12 text-emerald-stable"
+                    : "border-[rgba(148,163,184,0.18)] bg-obsidian/70 text-text-muted"
+                }`}
+              >
+                {rule.met && <Check className="h-2.5 w-2.5" aria-hidden="true" />}
+                <span>{rule.label}</span>
+              </span>
+            ))}
+          </div>
         </div>
 
         <div role="status" aria-live="polite">
